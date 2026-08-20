@@ -1,0 +1,1369 @@
+/* ============================================================================
+   SXE THEME v2.22.0 — "Dark Premium / Glass"
+   ----------------------------------------------------------------------------
+   Camada de tema única para os dois sites (Steam e Eneba) e para o popup.
+   Carregada POR ÚLTIMO no manifest, então vence a cascata sem precisar
+   reescrever os 180 KB de CSS legado de styles.css / eneba.css.
+
+   Organização:
+     1. Tokens (cor, superfície, raio, sombra, tipografia, movimento)
+     2. Primitivas (superfície de vidro, pills, botões, foco)
+     3. Painéis laterais (Steam + Eneba)
+     4. Selos/cards nas listagens
+     5. Card compacto de previsão (novo componente)
+     6. Painel do jogo individual (ordem/hierarquia)
+     7. Diálogos e overlays
+     8. Acessibilidade, responsivo e preferências de movimento
+   ============================================================================ */
+
+/* ---------------------------------------------------------------- 1. TOKENS */
+:root {
+  /* Superfícies — do mais fundo para o mais próximo do usuário */
+  --sxe-bg-0: #070b14;
+  --sxe-bg-1: #0d1424;
+  --sxe-bg-2: #131c30;
+  --sxe-bg-3: #1b2740;
+  --sxe-surface: rgba(15, 23, 42, .92);
+  --sxe-surface-glass: rgba(17, 25, 44, .78);
+  --sxe-surface-raised: rgba(30, 41, 59, .88);
+  --sxe-surface-sunken: rgba(2, 6, 16, .45);
+
+  /* Bordas e separadores */
+  --sxe-border: rgba(148, 163, 184, .18);
+  --sxe-border-strong: rgba(148, 163, 184, .32);
+  --sxe-border-accent: rgba(56, 189, 248, .38);
+
+  /* Texto */
+  --sxe-text: #e8eefb;
+  --sxe-text-soft: #b8c4dc;
+  --sxe-text-dim: #8093b0;
+  --sxe-text-faint: #64748b;
+
+  /* Acentos de marca */
+  --sxe-accent: #38bdf8;
+  --sxe-accent-2: #34d399;
+  --sxe-accent-grad: linear-gradient(135deg, #38bdf8 0%, #34d399 100%);
+  --sxe-accent-glow: 0 0 0 1px rgba(56, 189, 248, .28), 0 8px 28px -12px rgba(56, 189, 248, .55);
+
+  /* Raio */
+  --sxe-r-xs: 5px;
+  --sxe-r-sm: 8px;
+  --sxe-r-md: 12px;
+  --sxe-r-lg: 16px;
+  --sxe-r-xl: 22px;
+  --sxe-r-pill: 999px;
+
+  /* Sombra — escala consistente, sempre com spread negativo pra não "sujar" */
+  --sxe-shadow-1: 0 1px 2px rgba(0, 0, 0, .32);
+  --sxe-shadow-2: 0 4px 14px -6px rgba(0, 0, 0, .55);
+  --sxe-shadow-3: 0 12px 34px -14px rgba(0, 0, 0, .72);
+  --sxe-shadow-4: 0 26px 70px -28px rgba(0, 0, 0, .85);
+
+  /* Tipografia — escala modular 1.125 ancorada em 12px */
+  --sxe-font: "Inter", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --sxe-font-num: ui-monospace, "SF Mono", "Roboto Mono", "JetBrains Mono", Menlo, monospace;
+  --sxe-fs-2xs: 9px;
+  --sxe-fs-xs: 10.5px;
+  --sxe-fs-sm: 12px;
+  --sxe-fs-md: 13.5px;
+  --sxe-fs-lg: 15px;
+  --sxe-fs-xl: 18px;
+  --sxe-fs-2xl: 22px;
+  --sxe-lh-tight: 1.2;
+  --sxe-lh-normal: 1.45;
+
+  /* Espaçamento — grade de 4px */
+  --sxe-sp-1: 4px;
+  --sxe-sp-2: 8px;
+  --sxe-sp-3: 12px;
+  --sxe-sp-4: 16px;
+  --sxe-sp-5: 20px;
+  --sxe-sp-6: 24px;
+
+  /* Movimento */
+  --sxe-ease: cubic-bezier(.22, .61, .36, 1);
+  --sxe-ease-out: cubic-bezier(.16, 1, .3, 1);
+  --sxe-dur-fast: 120ms;
+  --sxe-dur: 200ms;
+  --sxe-dur-slow: 320ms;
+
+  /* Vidro */
+  --sxe-blur: saturate(160%) blur(14px);
+  --sxe-blur-soft: saturate(130%) blur(8px);
+}
+
+/* ------------------------------------------------------- 2. PRIMITIVAS */
+
+/* Superfície de vidro reutilizável. Fallback sólido quando o navegador
+   não suporta backdrop-filter, senão o painel some no fundo claro da Eneba. */
+#sxe-steam-filter-panel,
+#sxe-filter-panel,
+#sxe-comparator-panel,
+#sxe-detail-panel,
+#sxe-steam-manager-overlay,
+.sxe-generic-overlay > div,
+.sxe-match-dialog {
+  background: var(--sxe-surface) !important;
+  border-color: var(--sxe-border) !important;
+  color: var(--sxe-text) !important;
+  font-family: var(--sxe-font) !important;
+  box-shadow: var(--sxe-shadow-4) !important;
+  border-radius: var(--sxe-r-lg) !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  #sxe-steam-filter-panel,
+  #sxe-filter-panel,
+  #sxe-comparator-panel,
+  #sxe-detail-panel,
+  #sxe-steam-manager-overlay {
+    background: var(--sxe-surface-glass) !important;
+    -webkit-backdrop-filter: var(--sxe-blur);
+    backdrop-filter: var(--sxe-blur);
+  }
+}
+
+/* Foco visível consistente em tudo que é interativo */
+#sxe-steam-filter-panel :focus-visible,
+#sxe-filter-panel :focus-visible,
+#sxe-comparator-panel :focus-visible,
+#sxe-detail-panel :focus-visible,
+.sxe-steam-badge:focus-visible,
+.sxe-eneba-price-badge:focus-visible,
+.sxe-predict-card:focus-visible {
+  outline: 2px solid var(--sxe-accent) !important;
+  outline-offset: 2px !important;
+  border-radius: var(--sxe-r-sm);
+}
+
+/* Botões dentro dos painéis — mesma linguagem visual em todo lugar */
+#sxe-steam-filter-panel button,
+#sxe-filter-panel button,
+#sxe-comparator-panel button,
+#sxe-detail-panel button {
+  font-family: inherit;
+  font-weight: 700;
+  letter-spacing: .01em;
+  border-radius: var(--sxe-r-sm);
+  transition: background var(--sxe-dur) var(--sxe-ease),
+              border-color var(--sxe-dur) var(--sxe-ease),
+              color var(--sxe-dur) var(--sxe-ease),
+              transform var(--sxe-dur-fast) var(--sxe-ease);
+}
+
+#sxe-steam-filter-panel button:hover,
+#sxe-filter-panel button:hover,
+#sxe-comparator-panel button:hover,
+#sxe-detail-panel button:hover {
+  border-color: var(--sxe-border-accent);
+}
+
+#sxe-steam-filter-panel button:active,
+#sxe-filter-panel button:active,
+#sxe-comparator-panel button:active,
+#sxe-detail-panel button:active {
+  transform: translateY(1px);
+}
+
+/* Números sempre em fonte tabular — colunas de preço param de "dançar" */
+.sxe-eneba-clean-price,
+.sxe-badge-new,
+.sxe-badge-compare,
+.sxe-insight-value,
+.sxe-predict-value,
+.sxe-predict-stat b,
+[data-stat],
+[data-count] {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* ------------------------------------------------- 3. PAINÉIS LATERAIS */
+
+#sxe-steam-filter-panel,
+#sxe-filter-panel {
+  border: 1px solid var(--sxe-border) !important;
+  overflow: hidden;
+}
+
+/* Cabeçalho com faixa de acento — âncora visual da marca */
+.sxe-steam-filter-header,
+.sxe-panel-header,
+#sxe-filter-panel > header {
+  position: relative;
+  background: linear-gradient(180deg, rgba(56, 189, 248, .10) 0%, transparent 100%) !important;
+  border-bottom: 1px solid var(--sxe-border) !important;
+  padding: var(--sxe-sp-3) var(--sxe-sp-4) !important;
+}
+
+.sxe-steam-filter-header::after,
+.sxe-panel-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--sxe-accent-grad);
+  opacity: .8;
+}
+
+.sxe-steam-filter-logo,
+.sxe-panel-logo {
+  background: var(--sxe-accent-grad) !important;
+  color: #04121e !important;
+  border-radius: var(--sxe-r-sm) !important;
+  font-weight: 900 !important;
+  box-shadow: var(--sxe-accent-glow);
+}
+
+/* Resumo numérico do topo vira uma faixa de "stat chips" */
+.sxe-steam-filter-summary,
+.sxe-panel-summary {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: var(--sxe-sp-2) !important;
+  padding: var(--sxe-sp-3) var(--sxe-sp-4) !important;
+  background: var(--sxe-surface-sunken) !important;
+  border-bottom: 1px solid var(--sxe-border) !important;
+}
+
+.sxe-steam-filter-summary > span,
+.sxe-panel-summary > span {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: var(--sxe-r-pill);
+  background: rgba(148, 163, 184, .10);
+  border: 1px solid var(--sxe-border);
+  font-size: var(--sxe-fs-xs);
+  color: var(--sxe-text-dim);
+  white-space: nowrap;
+}
+
+.sxe-steam-filter-summary > span b,
+.sxe-panel-summary > span b {
+  font-size: var(--sxe-fs-md);
+  font-weight: 800;
+  color: var(--sxe-text);
+}
+
+/* Os separadores <i> do layout antigo ficam redundantes com os chips */
+.sxe-steam-filter-summary > i,
+.sxe-panel-summary > i { display: none !important; }
+
+/* Campo de busca */
+.sxe-steam-filter-search,
+.sxe-panel-search {
+  margin: var(--sxe-sp-3) var(--sxe-sp-4) !important;
+  background: var(--sxe-surface-sunken) !important;
+  border: 1px solid var(--sxe-border) !important;
+  border-radius: var(--sxe-r-pill) !important;
+  padding: 2px var(--sxe-sp-3) !important;
+  transition: border-color var(--sxe-dur) var(--sxe-ease),
+              box-shadow var(--sxe-dur) var(--sxe-ease);
+}
+
+.sxe-steam-filter-search:focus-within,
+.sxe-panel-search:focus-within {
+  border-color: var(--sxe-border-accent) !important;
+  box-shadow: var(--sxe-accent-glow);
+}
+
+.sxe-steam-filter-search input,
+.sxe-panel-search input {
+  background: transparent !important;
+  border: 0 !important;
+  color: var(--sxe-text) !important;
+  font-size: var(--sxe-fs-sm) !important;
+  outline: none !important;
+}
+
+/* Títulos de seção */
+.sxe-steam-section-title,
+.sxe-section-title,
+.sxe-top-title {
+  font-size: var(--sxe-fs-xs) !important;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--sxe-text-dim) !important;
+}
+
+.sxe-steam-section-title strong,
+.sxe-section-title strong,
+.sxe-top-title strong {
+  font-size: var(--sxe-fs-sm) !important;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--sxe-text) !important;
+}
+
+/* Barra "Exibir jogos" — os 3 atalhos que sobraram após tirar os filtros
+   por nota. Segmented control, não 3 botões soltos. */
+.sxe-steam-quick-filters,
+.sxe-quality-filters {
+  display: grid !important;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 0 !important;
+  padding: 3px !important;
+  background: var(--sxe-surface-sunken) !important;
+  border: 1px solid var(--sxe-border) !important;
+  border-radius: var(--sxe-r-md) !important;
+}
+
+.sxe-steam-quick-filters button,
+.sxe-quality-filters button {
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-radius: var(--sxe-r-sm) !important;
+  color: var(--sxe-text-dim) !important;
+  padding: 7px 6px !important;
+  font-size: var(--sxe-fs-xs) !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.sxe-steam-quick-filters button:hover,
+.sxe-quality-filters button:hover {
+  background: rgba(148, 163, 184, .10) !important;
+  color: var(--sxe-text) !important;
+}
+
+.sxe-steam-quick-filters button.active,
+.sxe-quality-filters button.active {
+  background: rgba(56, 189, 248, .14) !important;
+  border-color: var(--sxe-border-accent) !important;
+  color: var(--sxe-text) !important;
+  box-shadow: var(--sxe-shadow-1);
+}
+
+.sxe-steam-quick-filters button em,
+.sxe-quality-filters button em {
+  font-style: normal;
+  font-weight: 800;
+  font-size: var(--sxe-fs-2xs);
+  padding: 1px 5px;
+  border-radius: var(--sxe-r-pill);
+  background: rgba(148, 163, 184, .16);
+  color: var(--sxe-text-soft);
+}
+
+.sxe-steam-quick-filters button.active em,
+.sxe-quality-filters button.active em {
+  background: var(--sxe-accent);
+  color: #04121e;
+}
+
+/* Ordenação do ranking */
+.sxe-steam-ranking-sort {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: var(--sxe-sp-1) !important;
+}
+
+.sxe-steam-ranking-sort button {
+  background: rgba(148, 163, 184, .08) !important;
+  border: 1px solid var(--sxe-border) !important;
+  color: var(--sxe-text-dim) !important;
+  font-size: var(--sxe-fs-2xs) !important;
+  padding: 5px 9px !important;
+  border-radius: var(--sxe-r-pill) !important;
+}
+
+.sxe-steam-ranking-sort button.active {
+  background: rgba(52, 211, 153, .16) !important;
+  border-color: rgba(52, 211, 153, .42) !important;
+  color: #a7f3d0 !important;
+}
+
+/* Ajustes rápidos (details) */
+.sxe-steam-advanced,
+.sxe-advanced-filters,
+.sxe-more-filters-toggle {
+  background: var(--sxe-surface-sunken) !important;
+  border: 1px solid var(--sxe-border) !important;
+  border-radius: var(--sxe-r-md) !important;
+}
+
+.sxe-steam-advanced > summary,
+.sxe-more-filters-toggle {
+  cursor: pointer;
+  font-size: var(--sxe-fs-xs) !important;
+  color: var(--sxe-text-soft) !important;
+  padding: var(--sxe-sp-2) var(--sxe-sp-3) !important;
+  list-style: none;
+}
+
+.sxe-steam-advanced > summary::-webkit-details-marker { display: none; }
+
+.sxe-steam-range-grid label,
+.sxe-range-grid label {
+  font-size: var(--sxe-fs-2xs) !important;
+  color: var(--sxe-text-dim) !important;
+  gap: 4px;
+}
+
+.sxe-steam-range-grid input,
+.sxe-range-grid input {
+  background: var(--sxe-bg-1) !important;
+  border: 1px solid var(--sxe-border) !important;
+  border-radius: var(--sxe-r-sm) !important;
+  color: var(--sxe-text) !important;
+  font-size: var(--sxe-fs-sm) !important;
+  padding: 6px 8px !important;
+}
+
+.sxe-steam-range-grid input:focus,
+.sxe-range-grid input:focus {
+  border-color: var(--sxe-border-accent) !important;
+  outline: none;
+  box-shadow: var(--sxe-accent-glow);
+}
+
+/* Rolagem discreta dentro dos painéis */
+#sxe-steam-filter-panel *::-webkit-scrollbar,
+#sxe-filter-panel *::-webkit-scrollbar,
+#sxe-comparator-panel *::-webkit-scrollbar,
+#sxe-detail-panel *::-webkit-scrollbar { width: 8px; height: 8px; }
+
+#sxe-steam-filter-panel *::-webkit-scrollbar-thumb,
+#sxe-filter-panel *::-webkit-scrollbar-thumb,
+#sxe-comparator-panel *::-webkit-scrollbar-thumb,
+#sxe-detail-panel *::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, .26);
+  border-radius: var(--sxe-r-pill);
+}
+
+#sxe-steam-filter-panel *::-webkit-scrollbar-thumb:hover,
+#sxe-filter-panel *::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, .42); }
+
+/* ------------------------------------------- 4. SELOS NAS LISTAGENS */
+
+.sxe-steam-badge,
+.sxe-eneba-price-badge {
+  border-radius: var(--sxe-r-md) !important;
+  box-shadow: var(--sxe-shadow-3) !important;
+  font-family: var(--sxe-font) !important;
+  transition: transform var(--sxe-dur) var(--sxe-ease-out),
+              box-shadow var(--sxe-dur) var(--sxe-ease-out),
+              border-color var(--sxe-dur) var(--sxe-ease-out);
+}
+
+.sxe-steam-badge:hover,
+.sxe-eneba-price-badge:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--sxe-shadow-4) !important;
+}
+
+.sxe-badge-head {
+  border-bottom: 1px solid var(--sxe-border) !important;
+}
+
+.sxe-badge-deal {
+  border-radius: 0 !important;
+  transition: background var(--sxe-dur) var(--sxe-ease);
+}
+
+.sxe-badge-new {
+  font-family: var(--sxe-font-num) !important;
+  letter-spacing: -.01em;
+}
+
+.sxe-badge-actions button {
+  border-radius: var(--sxe-r-xs) !important;
+  transition: background var(--sxe-dur-fast) var(--sxe-ease);
+}
+
+/* ------------------------------ 5. CARD COMPACTO DE PREVISÃO (NOVO) */
+
+/* O componente é o mesmo nos dois sites; só o posicionamento muda.
+   Na Steam ele fica AO LADO do selo (coluna à direita do card).
+   Na Eneba ele fica LOGO ABAIXO do .sxe-steam-badge. */
+.sxe-predict-card {
+  --pc-tone: var(--sxe-accent-2);
+  --pc-tone-soft: rgba(52, 211, 153, .14);
+  --pc-tone-line: rgba(52, 211, 153, .34);
+
+  position: relative;
+  z-index: 9997;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  padding: 5px 9px 5px 6px;
+  border: 1px solid var(--pc-tone-line);
+  border-radius: var(--sxe-r-pill);
+  background:
+    linear-gradient(135deg, var(--pc-tone-soft) 0%, rgba(2, 6, 16, .55) 100%),
+    var(--sxe-surface);
+  color: var(--sxe-text);
+  font-family: var(--sxe-font);
+  font-size: var(--sxe-fs-xs);
+  line-height: 1;
+  white-space: nowrap;
+  cursor: help;
+  box-shadow: var(--sxe-shadow-2);
+  -webkit-backdrop-filter: var(--sxe-blur-soft);
+  backdrop-filter: var(--sxe-blur-soft);
+  transition: transform var(--sxe-dur) var(--sxe-ease-out),
+              border-color var(--sxe-dur) var(--sxe-ease-out),
+              box-shadow var(--sxe-dur) var(--sxe-ease-out);
+}
+
+.sxe-predict-card:hover,
+.sxe-predict-card:focus-visible {
+  transform: translateY(-1px);
+  border-color: var(--pc-tone);
+  box-shadow: var(--sxe-shadow-3);
+}
+
+.sxe-predict-card.tone-soon {
+  --pc-tone: #f87171;
+  --pc-tone-soft: rgba(248, 113, 113, .16);
+  --pc-tone-line: rgba(248, 113, 113, .38);
+}
+
+.sxe-predict-card.tone-near {
+  --pc-tone: #fbbf24;
+  --pc-tone-soft: rgba(251, 191, 36, .16);
+  --pc-tone-line: rgba(251, 191, 36, .38);
+}
+
+.sxe-predict-card.tone-late {
+  --pc-tone: #a78bfa;
+  --pc-tone-soft: rgba(167, 139, 250, .16);
+  --pc-tone-line: rgba(167, 139, 250, .38);
+}
+
+.sxe-predict-icon {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--sxe-r-pill);
+  background: var(--pc-tone-soft);
+  border: 1px solid var(--pc-tone-line);
+  font-size: 10px;
+}
+
+.sxe-predict-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 800;
+  color: var(--pc-tone);
+  letter-spacing: -.01em;
+}
+
+.sxe-predict-conf {
+  flex: 0 0 auto;
+  font-family: var(--sxe-font-num);
+  font-size: var(--sxe-fs-2xs);
+  font-weight: 800;
+  color: var(--sxe-text-dim);
+  padding-left: 6px;
+  border-left: 1px solid var(--sxe-border);
+}
+
+/* Popover com os 4 números — só no hover/foco, mantém o card mínimo */
+.sxe-predict-pop {
+  position: fixed;
+  z-index: 2147483000;
+  min-width: 232px;
+  max-width: 280px;
+  padding: 10px 12px;
+  border: 1px solid var(--sxe-border-strong);
+  border-radius: var(--sxe-r-md);
+  background: var(--sxe-surface);
+  color: var(--sxe-text);
+  font-family: var(--sxe-font);
+  font-size: var(--sxe-fs-xs);
+  line-height: var(--sxe-lh-normal);
+  box-shadow: var(--sxe-shadow-4);
+  -webkit-backdrop-filter: var(--sxe-blur);
+  backdrop-filter: var(--sxe-blur);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity var(--sxe-dur) var(--sxe-ease-out),
+              transform var(--sxe-dur) var(--sxe-ease-out);
+}
+
+.sxe-predict-pop.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.sxe-predict-pop-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sxe-sp-2);
+  padding-bottom: var(--sxe-sp-2);
+  margin-bottom: var(--sxe-sp-2);
+  border-bottom: 1px solid var(--sxe-border);
+}
+
+.sxe-predict-pop-head strong {
+  font-size: var(--sxe-fs-md);
+  font-weight: 800;
+}
+
+.sxe-predict-pop-head small {
+  color: var(--sxe-text-dim);
+  font-size: var(--sxe-fs-2xs);
+}
+
+.sxe-predict-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.sxe-predict-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 8px;
+  border-radius: var(--sxe-r-sm);
+  background: var(--sxe-surface-sunken);
+  border: 1px solid var(--sxe-border);
+}
+
+.sxe-predict-stat b {
+  font-family: var(--sxe-font-num);
+  font-size: var(--sxe-fs-md);
+  font-weight: 800;
+  color: var(--sxe-text);
+}
+
+.sxe-predict-stat span {
+  font-size: var(--sxe-fs-2xs);
+  color: var(--sxe-text-dim);
+}
+
+.sxe-predict-pop-foot {
+  margin-top: var(--sxe-sp-2);
+  padding-top: var(--sxe-sp-2);
+  border-top: 1px solid var(--sxe-border);
+  font-size: var(--sxe-fs-2xs);
+  color: var(--sxe-text-faint);
+}
+
+/* Posicionamento — Steam: coluna ao lado do selo */
+.sxe-predict-slot-steam {
+  position: absolute;
+  z-index: 9997;
+  display: flex;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+
+.sxe-predict-slot-steam > .sxe-predict-card { pointer-events: auto; }
+
+/* Posicionamento — Eneba: bloco logo abaixo do selo.
+   O selo da Eneba é `position: absolute` no tile, então o JS clona a mesma
+   âncora (right/width) e só desloca o topo. Quando o selo estiver em fluxo
+   normal, o slot entra como irmão logo depois dele. */
+.sxe-predict-slot-eneba {
+  z-index: 9997;
+  display: flex;
+  justify-content: stretch;
+  margin-top: 5px;
+  width: 100%;
+}
+
+.sxe-predict-slot-eneba > .sxe-predict-card {
+  width: 100%;
+  justify-content: flex-start;
+  border-radius: var(--sxe-r-sm);
+}
+
+/* Em telas estreitas o card vira só ícone + dias */
+@media (max-width: 760px) {
+  .sxe-predict-conf { display: none; }
+  .sxe-predict-card { padding: 4px 7px 4px 5px; font-size: var(--sxe-fs-2xs); }
+}
+
+/* --------------------------- 6. PAINEL DO JOGO INDIVIDUAL (HIERARQUIA) */
+
+#sxe-comparator-panel .sxe-body,
+#sxe-detail-panel .sxe-detail-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sxe-sp-3);
+}
+
+/* O bloco de decisão é o primeiro e o mais alto contraste da tela */
+.sxe-verdict-block {
+  position: relative;
+  overflow: hidden;
+  padding: var(--sxe-sp-4);
+  border: 1px solid var(--pc-tone-line, var(--sxe-border-accent));
+  border-radius: var(--sxe-r-lg);
+  background:
+    linear-gradient(135deg, rgba(56, 189, 248, .12) 0%, rgba(52, 211, 153, .06) 55%, transparent 100%),
+    var(--sxe-surface-raised);
+  box-shadow: var(--sxe-shadow-2);
+}
+
+.sxe-verdict-block::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: var(--sxe-accent-grad);
+}
+
+.sxe-verdict-kicker {
+  display: block;
+  font-size: var(--sxe-fs-2xs);
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--sxe-text-dim);
+  margin-bottom: var(--sxe-sp-1);
+}
+
+.sxe-verdict-headline {
+  display: block;
+  font-size: var(--sxe-fs-xl);
+  font-weight: 800;
+  line-height: var(--sxe-lh-tight);
+  color: var(--sxe-text);
+}
+
+.sxe-verdict-sub {
+  display: block;
+  margin-top: 6px;
+  font-size: var(--sxe-fs-sm);
+  color: var(--sxe-text-soft);
+}
+
+/* Linha de preços lado a lado, o número maior é o que decide a compra */
+.sxe-price-duo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sxe-sp-2);
+  margin-top: var(--sxe-sp-3);
+}
+
+.sxe-price-duo > div {
+  padding: var(--sxe-sp-2) var(--sxe-sp-3);
+  border-radius: var(--sxe-r-md);
+  background: var(--sxe-surface-sunken);
+  border: 1px solid var(--sxe-border);
+}
+
+.sxe-price-duo > div.win {
+  border-color: rgba(52, 211, 153, .42);
+  background: rgba(52, 211, 153, .10);
+}
+
+.sxe-price-duo small {
+  display: block;
+  font-size: var(--sxe-fs-2xs);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--sxe-text-dim);
+  margin-bottom: 3px;
+}
+
+.sxe-price-duo strong {
+  font-family: var(--sxe-font-num);
+  font-size: var(--sxe-fs-lg);
+  font-weight: 800;
+  color: var(--sxe-text);
+}
+
+/* Painel lateral de detalhe da Eneba — o HTML deixou de trazer style="" inline
+   na v2.22.0, então o posicionamento e o layout vivem aqui. */
+#sxe-detail-panel {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(400px, 92vw);
+  z-index: 2147482000;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--sxe-border) !important;
+  border-radius: var(--sxe-r-lg) 0 0 var(--sxe-r-lg) !important;
+  font-size: var(--sxe-fs-sm);
+  animation: sxe-detail-in var(--sxe-dur-slow) var(--sxe-ease-out);
+}
+
+@keyframes sxe-detail-in {
+  from { opacity: 0; transform: translateX(24px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+#sxe-detail-panel .sxe-detail-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sxe-sp-3);
+  flex-shrink: 0;
+  padding: var(--sxe-sp-4);
+  border-bottom: 1px solid var(--sxe-border);
+  background: linear-gradient(180deg, rgba(56, 189, 248, .10) 0%, transparent 100%);
+}
+
+#sxe-detail-panel .sxe-detail-head::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--sxe-accent-grad);
+  opacity: .8;
+}
+
+#sxe-detail-panel .sxe-detail-head strong {
+  display: block;
+  font-size: var(--sxe-fs-md);
+  font-weight: 800;
+}
+
+#sxe-detail-panel .sxe-detail-head small {
+  display: block;
+  margin-top: 2px;
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--sxe-text-dim);
+  font-size: var(--sxe-fs-xs);
+}
+
+#sxe-detail-panel #sxe-detail-close {
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--sxe-border);
+  border-radius: var(--sxe-r-sm);
+  background: transparent;
+  color: var(--sxe-text-dim);
+  font-size: var(--sxe-fs-lg);
+  cursor: pointer;
+}
+
+#sxe-detail-panel #sxe-detail-close:hover {
+  background: rgba(248, 113, 113, .14);
+  color: #fecaca;
+}
+
+#sxe-detail-panel .sxe-detail-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--sxe-sp-4);
+}
+
+#sxe-detail-panel #sxe-detail-history-content {
+  font-size: var(--sxe-fs-xs);
+  color: var(--sxe-text-soft);
+  line-height: var(--sxe-lh-normal);
+}
+
+#sxe-detail-panel #sxe-detail-history {
+  width: 100%;
+  margin-top: var(--sxe-sp-3);
+  padding: var(--sxe-sp-2);
+  border: 1px solid var(--sxe-border);
+  border-radius: var(--sxe-r-sm);
+  background: rgba(148, 163, 184, .10);
+  color: var(--sxe-text-soft);
+  font-size: var(--sxe-fs-xs);
+  cursor: pointer;
+}
+
+#sxe-detail-panel .sxe-analysis-body > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sxe-sp-3);
+  padding: 5px 0;
+  font-size: var(--sxe-fs-xs);
+  color: var(--sxe-text-soft);
+  border-bottom: 1px solid var(--sxe-border);
+}
+
+#sxe-detail-panel .sxe-analysis-body > div:last-child { border-bottom: 0; }
+#sxe-detail-panel .sxe-analysis-body strong { color: var(--sxe-text-dim); font-weight: 700; }
+
+.sxe-panel-section,
+.sxe-section-collapsible {
+  padding: var(--sxe-sp-3) !important;
+  border: 1px solid var(--sxe-border) !important;
+  border-radius: var(--sxe-r-md) !important;
+  background: var(--sxe-surface-sunken) !important;
+}
+
+.sxe-panel-section > .sxe-section-title,
+.sxe-section-collapsible > summary {
+  font-size: var(--sxe-fs-sm) !important;
+  font-weight: 800 !important;
+  color: var(--sxe-text) !important;
+  margin-bottom: var(--sxe-sp-2) !important;
+  cursor: pointer;
+}
+
+.sxe-insights-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)) !important;
+  gap: var(--sxe-sp-2) !important;
+}
+
+.sxe-insight-card {
+  padding: var(--sxe-sp-2) var(--sxe-sp-3) !important;
+  border-radius: var(--sxe-r-md) !important;
+  border: 1px solid var(--sxe-border) !important;
+  background: var(--sxe-surface-raised) !important;
+}
+
+.sxe-insight-label {
+  font-size: var(--sxe-fs-2xs) !important;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--sxe-text-dim) !important;
+}
+
+.sxe-insight-value {
+  font-family: var(--sxe-font-num);
+  font-size: var(--sxe-fs-lg) !important;
+  font-weight: 800 !important;
+  color: var(--sxe-text) !important;
+}
+
+.sxe-insight-card.good { border-color: rgba(52, 211, 153, .38) !important; }
+.sxe-insight-card.info { border-color: rgba(56, 189, 248, .38) !important; }
+.sxe-insight-card.down { border-color: rgba(52, 211, 153, .38) !important; }
+.sxe-insight-card.up   { border-color: rgba(248, 113, 113, .38) !important; }
+
+/* Cards de alerta */
+.sxe-alert-card {
+  padding: var(--sxe-sp-3) !important;
+  border-radius: var(--sxe-r-md) !important;
+  border: 1px solid var(--sxe-border) !important;
+  border-left-width: 3px !important;
+  background: var(--sxe-surface-raised) !important;
+  font-size: var(--sxe-fs-xs) !important;
+  line-height: var(--sxe-lh-normal) !important;
+  color: var(--sxe-text-soft) !important;
+}
+
+.sxe-alert-card + .sxe-alert-card { margin-top: var(--sxe-sp-2) !important; }
+.sxe-alert-card strong { display: block; color: var(--sxe-text) !important; margin-bottom: 3px; }
+.sxe-alert-card.good    { border-left-color: var(--sxe-accent-2) !important; }
+.sxe-alert-card.info    { border-left-color: var(--sxe-accent) !important; }
+.sxe-alert-card.warning { border-left-color: #fbbf24 !important; }
+.sxe-alert-card.danger  { border-left-color: #f87171 !important; }
+
+/* Card preditivo do painel (o do print) */
+.sxe-predictive-card .sxe-predictive-head {
+  display: flex !important;
+  align-items: center;
+  gap: var(--sxe-sp-2);
+}
+
+.sxe-predictive-card .sxe-predictive-icon {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--sxe-r-sm);
+  background: rgba(52, 211, 153, .14);
+  border: 1px solid rgba(52, 211, 153, .30);
+}
+
+.sxe-predictive-card .sxe-predictive-main { flex: 1; min-width: 0; }
+.sxe-predictive-card .sxe-predictive-main strong { font-size: var(--sxe-fs-md) !important; margin: 0 !important; }
+.sxe-predictive-card .sxe-predictive-main small { color: var(--sxe-text-dim); font-size: var(--sxe-fs-2xs); }
+
+.sxe-predictive-card .sxe-predictive-confidence {
+  font-family: var(--sxe-font-num);
+  font-size: var(--sxe-fs-sm);
+  font-weight: 800;
+  color: var(--sxe-accent-2);
+  padding: 3px 8px;
+  border-radius: var(--sxe-r-pill);
+  background: rgba(52, 211, 153, .12);
+  border: 1px solid rgba(52, 211, 153, .28);
+}
+
+.sxe-predictive-card .sxe-predictive-stats {
+  display: grid !important;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--sxe-sp-1);
+  margin-top: var(--sxe-sp-3);
+}
+
+.sxe-predictive-card .sxe-predictive-stats > span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: center;
+  padding: 6px 4px;
+  border-radius: var(--sxe-r-sm);
+  background: var(--sxe-surface-sunken);
+  border: 1px solid var(--sxe-border);
+  font-size: var(--sxe-fs-2xs);
+  color: var(--sxe-text-dim);
+  text-align: center;
+}
+
+.sxe-predictive-card .sxe-predictive-stats > span b {
+  font-family: var(--sxe-font-num);
+  font-size: var(--sxe-fs-md);
+  color: var(--sxe-text);
+}
+
+/* Aviso de origem do histórico, logo acima do gráfico. */
+.sxe-timeline-notice {
+  display: block;
+  margin-bottom: var(--sxe-sp-2);
+  padding: var(--sxe-sp-2) var(--sxe-sp-3);
+  border: 1px solid var(--sxe-border);
+  border-left: 3px solid var(--sxe-accent);
+  border-radius: var(--sxe-r-sm);
+  background: var(--sxe-surface-sunken);
+  font-size: var(--sxe-fs-xs);
+  line-height: var(--sxe-lh-normal);
+  color: var(--sxe-text-soft);
+}
+
+.sxe-timeline-notice.warning { border-left-color: #fbbf24; }
+
+.sxe-timeline-notice small {
+  display: block;
+  margin-top: 2px;
+  color: var(--sxe-text-dim);
+  font-size: var(--sxe-fs-2xs);
+}
+
+.sxe-timeline-empty {
+  padding: var(--sxe-sp-4);
+  border: 1px dashed var(--sxe-border-strong);
+  border-radius: var(--sxe-r-md);
+  background: var(--sxe-surface-sunken);
+  text-align: center;
+  font-size: var(--sxe-fs-xs);
+  color: var(--sxe-text-dim);
+}
+
+.sxe-predictive-advice {
+  margin: var(--sxe-sp-3) 0 0 !important;
+  padding: var(--sxe-sp-2) var(--sxe-sp-3);
+  border-radius: var(--sxe-r-sm);
+  background: var(--sxe-surface-sunken);
+  font-size: var(--sxe-fs-xs);
+  line-height: var(--sxe-lh-normal);
+  color: var(--sxe-text-soft);
+}
+
+/* --------------------------------------- 7. DIÁLOGOS E OVERLAYS */
+
+.sxe-generic-overlay {
+  background: rgba(2, 6, 16, .68) !important;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+.sxe-history-body {
+  padding: var(--sxe-sp-4) !important;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sxe-sp-3);
+}
+
+.sxe-history-table > div {
+  display: grid !important;
+  grid-template-columns: 1fr auto auto;
+  gap: var(--sxe-sp-3);
+  align-items: center;
+  padding: 7px var(--sxe-sp-2) !important;
+  border-radius: var(--sxe-r-sm);
+  font-size: var(--sxe-fs-xs);
+  color: var(--sxe-text-soft);
+}
+
+.sxe-history-table > div:nth-child(odd) { background: rgba(148, 163, 184, .06); }
+.sxe-history-table > div time { color: var(--sxe-text-dim); font-family: var(--sxe-font-num); }
+.sxe-history-table > div span { font-family: var(--sxe-font-num); color: var(--sxe-text); }
+
+.sxe-toast {
+  border-radius: var(--sxe-r-md) !important;
+  background: var(--sxe-surface) !important;
+  border: 1px solid var(--sxe-border-strong) !important;
+  box-shadow: var(--sxe-shadow-4) !important;
+  color: var(--sxe-text) !important;
+  font-family: var(--sxe-font) !important;
+  font-size: var(--sxe-fs-sm) !important;
+  -webkit-backdrop-filter: var(--sxe-blur);
+  backdrop-filter: var(--sxe-blur);
+  animation: sxe-toast-in var(--sxe-dur-slow) var(--sxe-ease-out);
+}
+
+@keyframes sxe-toast-in {
+  from { opacity: 0; transform: translateY(10px) scale(.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Lançador mobile */
+#sxe-mobile-launcher {
+  border-radius: var(--sxe-r-pill) !important;
+  background: var(--sxe-accent-grad) !important;
+  color: #04121e !important;
+  border: 0 !important;
+  box-shadow: var(--sxe-shadow-4), var(--sxe-accent-glow) !important;
+  font-family: var(--sxe-font) !important;
+  font-weight: 800 !important;
+}
+
+/* ------------------------------------------------ 7b. POPUP DA EXTENSÃO */
+
+/* Só aplica dentro do popup (que tem .app-header no topo). Nas páginas da
+   Steam/Eneba esses seletores nunca casam, então não há vazamento de estilo
+   para o site do usuário. */
+body:has(> .app-header) {
+  background: radial-gradient(120% 90% at 50% 0%, var(--sxe-bg-2) 0%, var(--sxe-bg-0) 62%) !important;
+  color: var(--sxe-text) !important;
+  font-family: var(--sxe-font) !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+body:has(> .app-header) .app-header {
+  position: relative;
+  background: linear-gradient(180deg, rgba(56, 189, 248, .12) 0%, transparent 100%) !important;
+  border-bottom: 1px solid var(--sxe-border) !important;
+}
+
+body:has(> .app-header) .app-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--sxe-accent-grad);
+}
+
+body:has(> .app-header) .app-header strong {
+  background: var(--sxe-accent-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 900;
+  letter-spacing: -.02em;
+}
+
+body:has(> .app-header) .app-header span { color: var(--sxe-text-dim) !important; }
+
+body:has(> .app-header) #headerHealth {
+  border-radius: var(--sxe-r-pill) !important;
+  border: 1px solid var(--sxe-border) !important;
+  background: var(--sxe-surface-sunken) !important;
+  color: var(--sxe-text-soft) !important;
+}
+
+body:has(> .app-header) .tabs {
+  gap: 2px !important;
+  padding: var(--sxe-sp-2) !important;
+  background: var(--sxe-surface-sunken) !important;
+  border-bottom: 1px solid var(--sxe-border) !important;
+}
+
+body:has(> .app-header) .tabs button {
+  border: 1px solid transparent !important;
+  border-radius: var(--sxe-r-sm) !important;
+  background: transparent !important;
+  color: var(--sxe-text-dim) !important;
+  font-weight: 700 !important;
+  letter-spacing: .02em;
+  transition: background var(--sxe-dur) var(--sxe-ease),
+              color var(--sxe-dur) var(--sxe-ease);
+}
+
+body:has(> .app-header) .tabs button:hover {
+  background: rgba(148, 163, 184, .10) !important;
+  color: var(--sxe-text) !important;
+}
+
+body:has(> .app-header) .tabs button.active {
+  background: rgba(56, 189, 248, .14) !important;
+  border-color: var(--sxe-border-accent) !important;
+  color: var(--sxe-text) !important;
+}
+
+body:has(> .app-header) .stats article,
+body:has(> .app-header) .info-grid > div,
+body:has(> .app-header) .info-card,
+body:has(> .app-header) .opportunity-hero {
+  border: 1px solid var(--sxe-border) !important;
+  border-radius: var(--sxe-r-md) !important;
+  background: var(--sxe-surface-raised) !important;
+  box-shadow: var(--sxe-shadow-1);
+}
+
+body:has(> .app-header) .stats strong {
+  font-family: var(--sxe-font-num);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.02em;
+}
+
+body:has(> .app-header) .button-grid button,
+body:has(> .app-header) .panel button:not(.tabs button) {
+  border-radius: var(--sxe-r-sm) !important;
+  font-family: inherit;
+  font-weight: 700;
+  transition: transform var(--sxe-dur-fast) var(--sxe-ease),
+              border-color var(--sxe-dur) var(--sxe-ease);
+}
+
+body:has(> .app-header) .button-grid button:active { transform: translateY(1px); }
+
+body:has(> .app-header) .command-palette-box {
+  border: 1px solid var(--sxe-border-strong) !important;
+  border-radius: var(--sxe-r-lg) !important;
+  background: var(--sxe-surface) !important;
+  box-shadow: var(--sxe-shadow-4) !important;
+  -webkit-backdrop-filter: var(--sxe-blur);
+  backdrop-filter: var(--sxe-blur);
+}
+
+body:has(> .app-header) ::-webkit-scrollbar { width: 8px; }
+body:has(> .app-header) ::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, .26);
+  border-radius: var(--sxe-r-pill);
+}
+
+/* ------------------------- 8. ACESSIBILIDADE / MOVIMENTO / IMPRESSÃO */
+
+@media (prefers-reduced-motion: reduce) {
+  .sxe-predict-card,
+  .sxe-predict-pop,
+  .sxe-steam-badge,
+  .sxe-eneba-price-badge,
+  #sxe-steam-filter-panel button,
+  #sxe-filter-panel button,
+  .sxe-toast {
+    transition-duration: 1ms !important;
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+  }
+  .sxe-predict-card:hover,
+  .sxe-steam-badge:hover,
+  .sxe-eneba-price-badge:hover { transform: none; }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --sxe-border: rgba(203, 213, 225, .42);
+    --sxe-border-strong: rgba(203, 213, 225, .62);
+    --sxe-text-soft: #d7e0f2;
+    --sxe-text-dim: #a6b6d0;
+  }
+  .sxe-predict-card,
+  .sxe-steam-badge,
+  .sxe-eneba-price-badge { box-shadow: none !important; }
+}
+
+@media print {
+  #sxe-steam-filter-panel,
+  #sxe-filter-panel,
+  #sxe-comparator-panel,
+  #sxe-detail-panel,
+  #sxe-mobile-launcher,
+  .sxe-predict-card,
+  .sxe-predict-pop { display: none !important; }
+}
+
+/* ---------------------------------------------- 12. ALTURA DO PAINEL
+   O painel nunca pode passar da janela nem ter o final cortado.
+
+   Este arquivo é o último do manifest, então é aqui que a altura é
+   decidida — regras anteriores (eneba.css) e medidas em px vindas do JS
+   perdiam para o `overflow: hidden` da seção 3 e o conteúdo era cortado.
+
+   O painel vira uma coluna flex: cabeçalho fixo e SÓ o corpo rola. Assim
+   o fim do conteúdo é sempre alcançável por rolagem, independentemente de
+   quanto conteúdo o ranking gerar.
+
+   `--sxe-panel-zoom` é publicada pelo eneba.js (setPanelZoom). Como `zoom`
+   escala o elemento depois de o navegador resolver 100dvh, é preciso
+   dividir a altura disponível pela escala — sem isso, zoom acima de 100%
+   deixa o painel maior que a tela. */
+@media (min-width: 761px) {
+  #sxe-filter-panel {
+    display: flex;
+    flex-direction: column;
+    max-height: calc((100vh - 24px) / var(--sxe-panel-zoom, 1)) !important;
+    /* dvh acompanha a barra de endereço; o vh acima é o fallback. */
+    max-height: calc((100dvh - 24px) / var(--sxe-panel-zoom, 1)) !important;
+    overflow: hidden !important;
+  }
+
+  #sxe-filter-panel > .sxe-filter-header { flex: 0 0 auto; }
+
+  #sxe-filter-panel > .sxe-panel-body {
+    flex: 1 1 auto;
+    /* min-height:0 é o que permite o item flex encolher e rolar de fato. */
+    min-height: 0;
+    max-height: none !important;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  /* Recolhido só mostra o cabeçalho: limitar altura aqui não faz sentido. */
+  #sxe-filter-panel.sxe-filter-collapsed {
+    max-height: none !important;
+  }
+
+  /* O ranking é a última seção e tinha rolagem própria fixa (34vh). Como ele
+     ocupava toda a faixa inferior do painel, a roda do mouse caía sempre
+     dentro dele — e ele engolia o gesto — enquanto o rodapé com "Ver mais"
+     ficava abaixo da dobra do corpo. Resultado: os últimos botões do painel
+     eram inalcançáveis.
+
+     Agora o corpo é uma coluna e o ranking absorve a sobra de altura: a lista
+     rola por dentro e o rodapé fica ancorado no fim do painel, sempre visível.
+     A lista renderiza todas as ofertas, por isso a rolagem interna continua —
+     tirá-la deixaria o painel quilométrico. */
+  #sxe-filter-panel > .sxe-panel-body {
+    display: flex;
+    flex-direction: column;
+  }
+  #sxe-filter-panel > .sxe-panel-body > * { flex: 0 0 auto; }
+
+  #sxe-filter-panel .sxe-ranking-section,
+  #sxe-filter-panel .sxe-top-deals {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  #sxe-filter-panel .sxe-rank-scroll {
+    flex: 1 1 auto;
+    /* O piso repete a altura que a lista já tinha (o max-height do eneba.css),
+       para o painel não encolher onde não há sobra. Onde há — telas altas — o
+       flex faz a lista crescer e o rodapé sobe junto, sem rolagem do corpo. */
+    min-height: min(27vh, 210px);
+    max-height: none !important;
+    /* `contain` impedia a roda de seguir para o corpo do painel quando a lista
+       chegava ao fim. O corpo já barra a propagação para a página da Eneba. */
+    overscroll-behavior: auto;
+  }
+
+  #sxe-filter-panel .sxe-rank-footer { flex: 0 0 auto; }
+}

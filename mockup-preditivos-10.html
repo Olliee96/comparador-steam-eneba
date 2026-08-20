@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Card Preditivo - 10 Mockups</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      padding: 40px 20px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      color: #e5e7eb;
+      margin-bottom: 10px;
+      text-align: center;
+      font-size: 32px;
+    }
+
+    .subtitle {
+      color: #94a3b8;
+      text-align: center;
+      margin-bottom: 40px;
+      font-size: 14px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+
+    .mockup-card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mockup-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(circle at top right, rgba(34, 197, 94, 0.05), transparent);
+      pointer-events: none;
+    }
+
+    .mockup-label {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: rgba(34, 197, 94, 0.2);
+      color: #86efac;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    /* CARD PREDITIVO */
+    .predictive-card {
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.15) 0%, rgba(52, 211, 153, 0.08) 100%);
+      border: 2px solid rgba(34, 197, 94, 0.4);
+      border-radius: 12px;
+      padding: 14px;
+      margin: 12px 0;
+      color: #e5e7eb;
+      position: relative;
+      z-index: 1;
+    }
+
+    .predictive-card.high-urgency {
+      background: linear-gradient(135deg, rgba(254, 202, 202, 0.15) 0%, rgba(252, 165, 165, 0.08) 100%);
+      border-color: rgba(239, 68, 68, 0.4);
+    }
+
+    .predictive-card.medium-urgency {
+      background: linear-gradient(135deg, rgba(253, 230, 138, 0.15) 0%, rgba(253, 224, 71, 0.08) 100%);
+      border-color: rgba(234, 179, 8, 0.4);
+    }
+
+    .pred-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .pred-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pred-title span:first-child {
+      font-size: 24px;
+    }
+
+    .pred-title-text div:first-child {
+      font-weight: 700;
+      font-size: 13px;
+      color: #86efac;
+    }
+
+    .pred-title-text div:last-child {
+      font-size: 10px;
+      color: #94a3b8;
+    }
+
+    .confidence-badge {
+      background: rgba(34, 197, 94, 0.3);
+      border: 1px solid rgba(34, 197, 94, 0.5);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 10px;
+      font-weight: 700;
+      color: #86efac;
+    }
+
+    .confidence-badge.high {
+      background: rgba(34, 197, 94, 0.3);
+      border-color: rgba(34, 197, 94, 0.5);
+      color: #86efac;
+    }
+
+    .confidence-badge.medium {
+      background: rgba(234, 179, 8, 0.3);
+      border-color: rgba(234, 179, 8, 0.5);
+      color: #facc15;
+    }
+
+    .confidence-badge.low {
+      background: rgba(168, 85, 247, 0.3);
+      border-color: rgba(168, 85, 247, 0.5);
+      color: #d8b4fe;
+    }
+
+    .pred-main {
+      background: rgba(34, 197, 94, 0.08);
+      border-left: 3px solid #86efac;
+      border-radius: 4px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .pred-main.high-urgency {
+      background: rgba(239, 68, 68, 0.08);
+      border-left-color: #ef4444;
+    }
+
+    .pred-main.medium-urgency {
+      background: rgba(234, 179, 8, 0.08);
+      border-left-color: #eab308;
+    }
+
+    .pred-days {
+      font-size: 12px;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+
+    .pred-days span {
+      color: #86efac;
+      font-size: 14px;
+    }
+
+    .pred-days .uncertainty {
+      font-size: 10px;
+      color: #94a3b8;
+    }
+
+    .pred-days.high-urgency span {
+      color: #ef4444;
+    }
+
+    .pred-days.medium-urgency span {
+      color: #eab308;
+    }
+
+    .pred-advice {
+      font-size: 11px;
+      color: #cbd5e1;
+      padding: 8px;
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 4px;
+      text-align: center;
+      font-weight: 600;
+      color: #86efac;
+    }
+
+    .pred-advice.high-urgency {
+      color: #ef4444;
+    }
+
+    .pred-advice.medium-urgency {
+      color: #eab308;
+    }
+
+    .pred-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .stat-box {
+      background: rgba(96, 165, 250, 0.08);
+      border: 1px solid rgba(96, 165, 250, 0.2);
+      border-radius: 8px;
+      padding: 10px;
+    }
+
+    .stat-box.accent1 {
+      background: rgba(96, 165, 250, 0.08);
+      border-color: rgba(96, 165, 250, 0.2);
+    }
+
+    .stat-box.accent2 {
+      background: rgba(250, 204, 21, 0.08);
+      border-color: rgba(250, 204, 21, 0.2);
+    }
+
+    .stat-label {
+      font-size: 10px;
+      color: #94a3b8;
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 14px;
+      font-weight: 700;
+      color: #93c5fd;
+    }
+
+    .stat-box.accent2 .stat-value {
+      color: #fde68a;
+    }
+
+    .stat-desc {
+      font-size: 9px;
+      color: #7f8dab;
+    }
+
+    .pred-tip {
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 6px;
+      padding: 10px;
+      font-size: 11px;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+
+    .pred-tip strong {
+      color: #86efac;
+    }
+
+    .footer {
+      text-align: center;
+      color: #64748b;
+      font-size: 12px;
+      margin-top: 60px;
+      padding-top: 40px;
+      border-top: 1px solid #334155;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎮 Card Preditivo - 10 Mockups</h1>
+    <p class="subtitle">Análise de previsão de quedas de preço com diferentes cenários</p>
+
+    <div class="grid">
+      <!-- 1. QUEDA IMINENTE - ALTA CONFIANÇA -->
+      <div class="mockup-card">
+        <div class="mockup-label">Cenário 1</div>
+        <div class="predictive-card high-urgency">
+          <div class="pred-header">
+            <div class="pred-title">
+              <span>📊</span>
+              <div class="pred-title-text">
+                <div>Análise Preditiva</div>
+                <div>Machine Learning do Histórico Local</div>
+              </div>
+            </div>
+            <div class="confidence-badge high">95% confiança</div>
+          </div>
+
+          <div class="pred-main high-urgency">
+            <div class="pred-days high-urgency">
+              🎯 Queda Esperada em <span>1</span> dia
+              <span class="uncertainty">(±0d)</span>
+            </div>
+            <div class="pred-advice high-urgency">⚡ ALERTAR AGORA - Queda muito próxima!</div>
+          </div>
+
+          <div class="pred-grid">
+            <div class="stat-box accent1">
+              <div class="stat-label">⏳ Intervalo</div>
+              <div class="stat-value">7d</div>
+              <div class="stat-desc">entre quedas</div>
+            </div>
+            <div class="stat-box accent1">
+              <div class="stat-label">⏱️ Duração</div>
+              <div class="stat-value">4d</div>
+              <div class="stat-desc">típica de queda</div>
+            </div>
+            <div class="stat-box accent2">
+              <div class="stat-label">📉 Queda Média</div>
+              <div class="stat-value">-18%</div>
+              <div class="stat-desc">desconto típico</div>
+            </div>
+            <div class="stat-box accent2">
+              <div class="stat-label">🔍 Histórico</div>
+              <div class="stat-value">42</div>
+              <div class="stat-desc">quedas detectadas</div>
+            </div>
+          </div>
+
+          <div class="pred-tip">
+            <strong>💡 Dica:</strong> Com base em 42 quedas anteriores, este jogo cai 18% em média a cada 7 dias.
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. QUEDA EM BREVE - CONFIANÇA MÉDIA -->
+      <div class="mockup-card">
+        <div class="mockup-label">Cenário 2</div>
+        <div class="predictive-card medium-urgency">
+          <div class="pred-header">
+            <div class="pred-title">
+              <span>📊</span>
+              <div class="pred-title-text">
+                <div>Análise Preditiva</div>
+                <div>Machine Learning do Histórico Local</div>
+              </div>
+            </div>
+            <div class="confidence-badge medium">72% confiança</div>
+          </div>
+
+          <div class="pred-main medium-urgency">
+            <div class="pred-days medium-urgency">
+              🎯 Queda Esperada em <span>5</span> dias
+              <span class="uncertainty">(±2d)</span>
+            </div>
+            <div class="pred-advice medium-urgency">⏱️ MONITORAR - Em breve</div>
+          </div>
+
+          <div class="pred-grid">
+            <div class="stat-box accent1">
+              <div class="stat-label">⏳ Intervalo</div>
+              <div class="stat-value">14d</div>
+              <div class="stat-desc">entre quedas</div>
+            </div>
+            <div class="stat-box accent1">
+              <div class="stat-label">⏱️ Duração</div>
+              <div class="stat-value">3d</div>
+              <div class="stat-desc">típica de queda</div>
+            </div>
+            <div class="stat-box accent2">
+              <div class="stat-label">📉 Queda Média</div>
+              <div class="stat-value">-25%</div>
+              <div class="stat-desc">desconto típico</div>
+            </div>
+            <div class="stat-box accent2">
+              <div class="stat-label">🔍 Histórico</div>
+              <div class="stat-value">18</div>
+              <div class="stat-desc">quedas detectadas</div>
+            </div>
+          </div>
+
+          <div class="pred-tip">
+            <strong>💡 Dica:</strong> Com base em 18 quedas anteriores, este jogo cai 25% em média a cada 14 dias.
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. QUEDA DISTANTE - BAIXA URGÊNCIA -->
+      <div class="mockup-card">
+        <div class="mockup-label">Cenário 3</div>
+        <div class="predictive-card">
+          <div class="pred-header">
+            <div class="pred-title">
+              <span>📊</span>
+              <div class="pred-title-text">
+                <div>Análise Preditiva</div>
+                <div>Machine Learning do Histórico Local</div>
+              </div>
+            </div>
+            <div class="confidence-badge high">88% confiança</div>
+          </div>
+
+          <div class="pred-main">
+            <div class="pred-days">
+              🎯 Queda Esperada em <span>18</span> dias
+              <span class="uncertainty">(±4d)</span>
+            </div>
+            <div class="pred-advice">📅 ANOTAR - Tempo suficiente pra esperar</div>
+          </div>
+
+          <div class="pred-grid">
+            <div class="stat-box accent1">
+              <div class="stat-label">⏳ Intervalo</div>
+              <div class="stat-value">21d</div>
+              <div class="stat-desc">entre quedas</div>
+            </div>
+            <div class="stat-box accent1">
+              <div class="stat-label">⏱️ Duração</div>
+              <div class="stat-value">5d</div>
+              <div class="stat-desc">típica de queda</div>
+            </div>
+            <div class="stat-box accent2">
+              <div class="stat-label">📉 Queda Média</div>
+              <div class="stat-value">-30%</div>
+              <div class="stat-desc">desconto típico</div>
+            </div>
+            <div class="stat-box accent2">
+              <div class="stat-label">🔍 Histórico</div>
+              <div class="stat-value">31</div>
+              <div class="stat-desc">quedas detectadas</div>
+            </div>
+          </div>
+
+          <div class="pred-tip">
+            <strong>💡 Dica:</strong> Com base em 31 quedas anteriores, este jogo cai 30% em média a cada 21 dias.
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. ALTA CONFIANÇA + GRANDE DESCONTO -->
+      <div class="mockup-card">
+        <div class="mockup-label">Cenário 4</div>
+        <div class="predictive-card">
+          <div class="pred-header">
+            <div class="pred-title">
+              <span>📊</span>
+              <div class="pred-title-text">
+                <div>Análise Preditiva</div>
+                <div>Machine Learning do Histórico Local</div>
+              </div>
+            </div>
+            <div class="confidence-badge high">92% confiança</div>
+          </div>
+
+          <div class="pred-main">
+            <div class="pred-days">
+              🎯 Queda Esperada em <span>9</span> dias
+              <span class="uncertainty">(±1d)</span>
+            </div>
+            <div class="pred-advice">⏱️ MONITORAR - Em breve</div>
+          </div>
+
+          <div class="pred-grid">
+            <div class="stat-box accent1">
+              <div class="stat-label">⏳ Intervalo</div>
+              <div class="stat-value">10d</div>
+              <div class="stat-desc">entre quedas</div>
+            </div>
+            <div class="stat-box accent1">
+              <div class="stat-label">⏱️ Duração</div>
+              <div class="stat-value">6d</div>
+              <div class="stat-desc">típica de queda</div>
+            </div>
+            <div class="stat-box accent2">
+              <div class="stat-label">📉 Queda Média</div>
+              <div class="stat-value">-45%</div>
+              <div class="stat-desc">desconto típico</div>
+            </div>
+            <div class="stat-box accent2">
+              <div class="stat-label">🔍 Histórico</div>
+              <div class="stat-value">67</div>
+              <div class="stat-desc">quedas detectadas</div>
+            </div>
+          </div>
+
+          <div class="pred-tip">
+            <strong>💡 Dica:</strong> Com base em 67 quedas anteriores, este jogo cai 45% em média a cada 10 dias. Excelente oportunidade!
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. BAIXA CONFIANÇA -->
+      <div class="mockup-card">
+        <div class="mockup-label">Cenário 5</div>
+        <div class="predictive-card">
+          <div class="pred-header">
+            <div class="pred-title">
+              <span>📊</span>
+              <div class="pred-title-text">
+                <div>Análise Preditiva</div>
+                <div>Machine Learning do Histórico Local</div>
+              </div>
+            </div>
+            <div class="confidence-badge low">54% confiança</div>
+          </div>
+
+          <div class="pred-main">
+            <div class="pred-days">
+              🎯 Queda Esperada em <span>12</span> dias
+              <span class="uncertainty">(±6d)</span>
+            </div>
+            <div class="pred-advice">📅 ANOTAR - Tempo suficiente pra esperar</div>
+          </div>
+
+          <div class="pred-grid">
+            <div class="stat-box accent1">
+              <div class="stat-label">⏳ Intervalo</div>
+              <div class="stat-value">15d</div>
+              <div class="stat-desc">entre quedas</div>
+            </div>
+            <div class="stat-box accent1">
+              <div class="stat-label">⏱️ Duração</div>
+              <div class="stat-value">2d</div>
+              <div class="stat-desc">típica de queda</div>
+            </div>
+            <div class="stat-box accent2">
+              <div class="stat-label">📉 Queda Média</div>
+              <div class="stat-value">-12%</div>
+              <div class="stat-desc">desconto típico</div>
+            </div>
+            <div class="stat-box accent2">
+              <div class="stat-label">🔍 Histórico</div>
+              <div class="stat-value">5</div>
+              <div class="stat-desc">quedas detectadas</div>
+            </div>
+          </div>
+
+          <div class="pred-tip">
+            <strong>💡 Dica:</strong> Com base em apenas 5 quedas detectadas, os padrões ainda são incertos. Acumule mais dados para previsões mais precisas.
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. JOGO COM PADRÃO SAZONAL -->
+      <div class="mockup-card">
+        <div class="mockup-label">Cenário 6</div>
+        <div class="predictive-card">
+          <div class="pred-header">
+            <div class="pred-title">
+              <span>📊</span>
+              <div class="pred-title-text">
+                <div>Análise Preditiva</div>
+                <div>Machine Learning do Histórico Local</div>
+              </div>
+            </div>
+            <div class="confidence-badge high">89% confiança</div>
+          </div>
+
+          <div class="pred-main">
+            <div class="pred-days">
+              🎯 Queda Esperada em <span>3</span> dias
+              <span class="uncertainty">(±1d)</span>
+            </div>
+            <div class="pred-advice">⚡ ALERTAR AGORA - Queda muito próxima!</div>
+          </div>
+
+          <div class="pred-grid">
+            <div class="stat-box accent1">
+              <div class="stat-label">⏳ Intervalo</div>
+              <div class="stat-value">30d</div>
+              <div class="stat-desc">entre quedas</div>
+            </div>
+            <div class="stat-box accent1">
+              <div class="stat-label">⏱️ Duração</div>
+              <div class="stat-value">7d</div>
+              <div class="stat-desc">típica de queda</div>
+            </div>
+            <div class="stat-box accent2">
+              <div class="stat-label">📉 Queda Média</div>
+              <div class="stat-value">-35%</div>
+              <div class="stat-desc">desconto típico</div>
+            </div>
+            <div class="stat-box accent2">
+              <div class="stat-label">🔍 Histórico</div>
+              <div class="stat-value">52</div>
+              <div class="stat-desc">quedas detectadas</div>
+            </div>
+          </div>
+
+          <div class="pred-tip">
+            <strong>💡 Dica:</strong> Padrão sazonal detectado! Este jogo tem quedas previsíveis a cada mês. Ideal para esperar.
+          </div>
+        </div>
+      </div>
+
+      <!-- 7. PEQUENO DESCONTO MAS FREQUENTE -->
+      <div class="mockup-card">
+        <div class="mockup-label">Cenário 7</div>
+        <div class="predictive-card">
+          <div class="pred-header">
+            <div class="pred-title">
+              <span>📊</span>
+              <div class="pred-title-text">
+                <div>Análise Preditiva</div>
+                <div>Machine Learning do Histórico Local</div>
+              </div>
+            </div>
+            <div class="confidence-badge high">91% confiança</div>
+          </div>
+
+          <div class="pred-main">
+            <div class="pred-days">
+              🎯 Queda Esperada em <span>2</span> dias
+              <span class="uncertainty">(±0d)</span>
+            </div>
+            <div class="pred-advice">⚡ ALERTAR AGORA - Queda muito próxima!</div>
+          </div>
+
+          <div class="pred-grid">
+            <div class="stat-box accent1">
+              <div class="stat-label">⏳ Intervalo</div>
+              <div class="stat-value">3d</div>
+              <div class="stat-desc">entre quedas</div>
+            </div>
+            <div class="stat-box accent1">
+              <div class="stat-label">⏱️ Duração</div>
+              <div class="stat-value">1d</div>
+              <div class="stat-desc">típica de queda</div>
+            </div>
+            <div class="stat-box accent2">
+              <div class="stat-label">📉 Queda Média</div>
+              <div class="stat-value">-5%</div>
+              <div class="stat-desc">desconto típico</div>
+            </div>
+            <div class="stat-box accent2">
+              <div class="stat-label">🔍 Histórico</div>
+              <div class="stat-value">180</div>
+              <div class="stat-desc">quedas detectadas</div>
+            </div>
+          </div>
+
+          <div class="pred-tip">
+            <strong>💡 Dica:</strong> Muito frequente! Com 180 quedas, este jogo cai a cada 3 dias em média, mas sempre pouco (5%). Compre sem pressa.
+          </div>
+        </div>
+      </div>
+
+      <!-- 8. JOGO NOVO - POUCOS DADOS -->
+      <div class="mockup-card">
+        <div class="mockup-label">Cenário 8</div>
+        <div class="predictive-card">
+          <div class="pred-header">
+            <div class="pred-title">
+              <span>📊</span>
+              <div class="pred-title-text">
+                <div>Análise Preditiva</div>
+                <div>Machine Learning do Histórico Local</div>
+              </div>
+            </div>
+            <div class="confidence-badge low">61% confiança</div>
+          </div>
+
+          <div class="pred-main">
+            <div class="pred-days">
+              🎯 Queda Esperada em <span>7</span> dias
+              <span class="uncertainty">(±3d)</span>
+            </div>
+            <div class="pred-advice">📅 ANOTAR - Tempo suficiente pra esperar</div>
+          </div>
+
+          <div class="pred-grid">
+            <div class="stat-box accent1">
+              <div class="stat-label">⏳ Intervalo</div>
+              <div class="stat-value">8d</div>
+              <div class="stat-desc">entre quedas</div>
+            </div>
+            <div class="stat-box accent1">
+              <div class="stat-label">⏱️ Duração</div>
+              <div class="stat-value">3d</div>
+              <div class="stat-desc">típica de queda</div>
+            </div>
+            <div class="stat-box accent2">
+              <div class="stat-label">📉 Queda Média</div>
+              <div class="stat-value">-8%</div>
+              <div class="stat-desc">desconto típico</div>
+            </div>
+            <div class="stat-box accent2">
+              <div class="stat-label">🔍 Histórico</div>
+              <div class="stat-value">3</div>
+              <div class="stat-desc">quedas detectadas</div>
+            </div>
+          </div>
+
+          <div class="pred-tip">
+            <strong>💡 Dica:</strong> Jogo recente. Apenas 3 quedas registradas. Continue acompanhando para padrões mais confiáveis.
+          </div>
+        </div>
+      </div>
+
+      <!-- 9. VARIAÇÃO ALTA - INCERTEZA GRANDE -->
+      <div class="mockup-card">
+        <div class="mockup-label">Cenário 9</div>
+        <div class="predictive-card medium-urgency">
+          <div class="pred-header">
+            <div class="pred-title">
+              <span>📊</span>
+              <div class="pred-title-text">
+                <div>Análise Preditiva</div>
+                <div>Machine Learning do Histórico Local</div>
+              </div>
+            </div>
+            <div class="confidence-badge medium">65% confiança</div>
+          </div>
+
+          <div class="pred-main medium-urgency">
+            <div class="pred-days medium-urgency">
+              🎯 Queda Esperada em <span>11</span> dias
+              <span class="uncertainty">(±5d)</span>
+            </div>
+            <div class="pred-advice medium-urgency">⏱️ MONITORAR - Em breve</div>
+          </div>
+
+          <div class="pred-grid">
+            <div class="stat-box accent1">
+              <div class="stat-label">⏳ Intervalo</div>
+              <div class="stat-value">16d</div>
+              <div class="stat-desc">entre quedas</div>
+            </div>
+            <div class="stat-box accent1">
+              <div class="stat-label">⏱️ Duração</div>
+              <div class="stat-value">8d</div>
+              <div class="stat-desc">típica de queda</div>
+            </div>
+            <div class="stat-box accent2">
+              <div class="stat-label">📉 Queda Média</div>
+              <div class="stat-value">-22%</div>
+              <div class="stat-desc">desconto típico</div>
+            </div>
+            <div class="stat-box accent2">
+              <div class="stat-label">🔍 Histórico</div>
+              <div class="stat-value">14</div>
+              <div class="stat-desc">quedas detectadas</div>
+            </div>
+          </div>
+
+          <div class="pred-tip">
+            <strong>💡 Dica:</strong> Padrão inconsistente. Grande variação entre quedas (±5d). Use apenas como referência, não certeza.
+          </div>
+        </div>
+      </div>
+
+      <!-- 10. SUPER DESCONTO RARO MAS ALTAMENTE CONFIÁVEL -->
+      <div class="mockup-card">
+        <div class="mockup-label">Cenário 10</div>
+        <div class="predictive-card high-urgency">
+          <div class="pred-header">
+            <div class="pred-title">
+              <span>📊</span>
+              <div class="pred-title-text">
+                <div>Análise Preditiva</div>
+                <div>Machine Learning do Histórico Local</div>
+              </div>
+            </div>
+            <div class="confidence-badge high">94% confiança</div>
+          </div>
+
+          <div class="pred-main high-urgency">
+            <div class="pred-days high-urgency">
+              🎯 Queda Esperada em <span>2</span> dias
+              <span class="uncertainty">(±1d)</span>
+            </div>
+            <div class="pred-advice high-urgency">⚡ ALERTAR AGORA - Queda muito próxima!</div>
+          </div>
+
+          <div class="pred-grid">
+            <div class="stat-box accent1">
+              <div class="stat-label">⏳ Intervalo</div>
+              <div class="stat-value">45d</div>
+              <div class="stat-desc">entre quedas</div>
+            </div>
+            <div class="stat-box accent1">
+              <div class="stat-label">⏱️ Duração</div>
+              <div class="stat-value">3d</div>
+              <div class="stat-desc">típica de queda</div>
+            </div>
+            <div class="stat-box accent2">
+              <div class="stat-label">📉 Queda Média</div>
+              <div class="stat-value">-60%</div>
+              <div class="stat-desc">desconto típico</div>
+            </div>
+            <div class="stat-box accent2">
+              <div class="stat-label">🔍 Histórico</div>
+              <div class="stat-value">89</div>
+              <div class="stat-desc">quedas detectadas</div>
+            </div>
+          </div>
+
+          <div class="pred-tip">
+            <strong>💡 Dica:</strong> AAA Blockbuster! 60% de desconto a cada 45 dias. Uma das melhores oportunidades raras. Imediato!
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>💡 Estes mockups demonstram diferentes cenários de análise preditiva com base em histórico local de preços.</p>
+      <p>Os dados são calculados usando Machine Learning para identificar padrões de quedas de preço recorrentes.</p>
+    </div>
+  </div>
+</body>
+</html>

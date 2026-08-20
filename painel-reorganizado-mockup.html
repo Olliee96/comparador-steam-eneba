@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Novo Painel Reorganizado</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #0a0e16;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: #e5e7eb;
+    }
+
+    .container {
+      max-width: 450px;
+      margin: 0 auto;
+    }
+
+    h2 {
+      text-align: center;
+      color: #fde68a;
+      margin-bottom: 24px;
+    }
+
+    .comparison-note {
+      background: rgba(96, 165, 250, 0.1);
+      border: 1px solid rgba(96, 165, 250, 0.3);
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 24px;
+      font-size: 12px;
+      color: #94a3b8;
+      text-align: center;
+    }
+
+    /* PAINEL */
+    .painel {
+      background: #12161f;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 16px;
+      max-height: 800px;
+      overflow-y: auto;
+    }
+
+    .painel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .painel-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #94a3b8;
+    }
+
+    .painel-close {
+      background: none;
+      border: none;
+      color: #94a3b8;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .game-name {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #cbd5e1;
+    }
+
+    /* RESULTADO ENEBA (NOVO - DESTAQUE) */
+    .result-card {
+      background: linear-gradient(135deg, rgba(96, 165, 250, 0.15) 0%, rgba(96, 165, 250, 0.05) 100%);
+      border: 1px solid rgba(96, 165, 250, 0.3);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .result-col {
+      text-align: left;
+    }
+
+    .result-col.right {
+      text-align: right;
+    }
+
+    .result-label {
+      font-size: 10px;
+      color: #94a3b8;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .result-price {
+      font-size: 28px;
+      font-weight: 700;
+      color: #86efac;
+      margin-bottom: 4px;
+    }
+
+    .result-subtext {
+      font-size: 11px;
+      color: #94a3b8;
+    }
+
+    .compat-badge {
+      display: inline-block;
+      background: rgba(96, 165, 250, 0.2);
+      border: 1px solid rgba(96, 165, 250, 0.3);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #93c5fd;
+      margin: 0 0 8px;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .action-btn {
+      flex: 1;
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      background: rgba(34, 197, 94, 0.2);
+      border-color: rgba(34, 197, 94, 0.3);
+      color: #86efac;
+    }
+
+    .action-btn.secondary {
+      background: rgba(96, 165, 250, 0.2);
+      border-color: rgba(96, 165, 250, 0.3);
+      color: #93c5fd;
+    }
+
+    /* INSIGHTS GRID */
+    .insights-section {
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #94a3b8;
+      margin-bottom: 8px;
+    }
+
+    .insights-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .insight-card {
+      background: #1a1f2a;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+      padding: 12px;
+    }
+
+    .insight-icon {
+      font-size: 20px;
+      margin-bottom: 4px;
+    }
+
+    .insight-label {
+      font-size: 9px;
+      color: #94a3b8;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .insight-value {
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    /* ALERTAS */
+    .alerts-section {
+      margin-bottom: 16px;
+    }
+
+    .alert-card {
+      background: #1a1f2a;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-left: 3px solid;
+      border-radius: 8px;
+      padding: 10px 12px;
+      display: flex;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 11px;
+    }
+
+    .alert-card.success {
+      border-left-color: #86efac;
+      background: rgba(34, 197, 94, 0.05);
+    }
+
+    .alert-icon {
+      flex-shrink: 0;
+      font-size: 14px;
+    }
+
+    .alert-text {
+      flex: 1;
+    }
+
+    /* COLAPSÁVEL */
+    .section-collapsible {
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+      margin-bottom: 8px;
+      overflow: hidden;
+    }
+
+    .section-collapsible > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 10px 12px;
+      background: rgba(0, 0, 0, 0.2);
+      font-weight: 600;
+      font-size: 11px;
+      user-select: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .section-collapsible > summary::after {
+      content: '▼';
+      font-size: 9px;
+      color: #94a3b8;
+      transition: transform 0.2s;
+    }
+
+    .section-collapsible[open] > summary::after {
+      transform: rotate(180deg);
+    }
+
+    .section-collapsible > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .section-content {
+      padding: 10px 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(0, 0, 0, 0.1);
+    }
+
+    .analysis-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .analysis-item {
+      background: rgba(0, 0, 0, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      border-radius: 4px;
+      padding: 6px;
+      text-align: center;
+    }
+
+    .analysis-label {
+      font-size: 8px;
+      color: #94a3b8;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .analysis-value {
+      font-size: 11px;
+      font-weight: 700;
+      color: #93c5fd;
+    }
+
+    /* HISTÓRICO (colapsável) */
+    .timeline-empty {
+      padding: 10px;
+      text-align: center;
+      color: #94a3b8;
+      font-size: 11px;
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 4px;
+    }
+
+    .size-indicator {
+      margin-top: 20px;
+      padding: 12px;
+      background: rgba(250, 204, 21, 0.1);
+      border: 1px solid rgba(250, 204, 21, 0.3);
+      border-radius: 8px;
+      font-size: 11px;
+      color: #fde68a;
+      text-align: center;
+    }
+
+    .old-height {
+      color: #fecaca;
+    }
+
+    .new-height {
+      color: #86efac;
+    }
+
+    .comparison {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .comparison h3 {
+      font-size: 12px;
+      margin: 0 0 8px;
+      text-align: center;
+    }
+
+    .comparison h3.old {
+      color: #fecaca;
+    }
+
+    .comparison h3.new {
+      color: #86efac;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>✨ Novo Painel Reorganizado</h2>
+
+    <div class="comparison-note">
+      Clique nos títulos das seções para expandir/colapsar. Painel fica compacto por padrão.
+    </div>
+
+    <div class="painel">
+      <!-- HEADER -->
+      <div class="painel-header">
+        <div class="painel-title">Steam × Eneba</div>
+        <button class="painel-close">×</button>
+      </div>
+
+      <div class="game-name">Elden Ring</div>
+
+      <!-- 🔝 SEÇÃO 1: RESULTADO ENEBA (DESTAQUE) -->
+      <div class="result-card">
+        <div class="result-grid">
+          <div class="result-col">
+            <div class="result-label">Eneba</div>
+            <div class="result-price">R$ 80</div>
+            <div class="result-subtext">-55% OFF</div>
+          </div>
+          <div class="result-col right">
+            <div class="compat-badge">✓ 98% compatível</div>
+            <div class="result-subtext">Poupa: R$ 100</div>
+          </div>
+        </div>
+        <div class="action-buttons">
+          <button class="action-btn">🛒 Comprar</button>
+          <button class="action-btn secondary">📊 Análise</button>
+        </div>
+      </div>
+
+      <!-- 📊 SEÇÃO 2: INSIGHTS (Grid compacto) -->
+      <div class="insights-section">
+        <div class="section-title">📊 Análise de Preço</div>
+        <div class="insights-grid">
+          <div class="insight-card">
+            <div class="insight-icon">🏆</div>
+            <div class="insight-label">Menor Preço</div>
+            <div class="insight-value">R$ 80</div>
+          </div>
+          <div class="insight-card">
+            <div class="insight-icon">📉</div>
+            <div class="insight-label">Queda Prevista</div>
+            <div class="insight-value">-10%</div>
+          </div>
+          <div class="insight-card">
+            <div class="insight-icon">💰</div>
+            <div class="insight-label">Economia</div>
+            <div class="insight-value">R$ 200</div>
+          </div>
+          <div class="insight-card">
+            <div class="insight-icon">⏰</div>
+            <div class="insight-label">Padrão</div>
+            <div class="insight-value">15 dias</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ⚠️ SEÇÃO 3: ALERTAS -->
+      <div class="alerts-section">
+        <div class="section-title">⚠️ Alertas</div>
+        <div class="alert-card success">
+          <div class="alert-icon">✅</div>
+          <div class="alert-text">Bom momento pra comprar — preço está no mínimo histórico</div>
+        </div>
+      </div>
+
+      <!-- 📈 SEÇÃO 4: ANÁLISE (COLAPSÁVEL) -->
+      <details class="section-collapsible">
+        <summary>📈 Análise Detalhada (expandir)</summary>
+        <div class="section-content">
+          <div class="analysis-grid">
+            <div class="analysis-item">
+              <div class="analysis-label">Volatilidade</div>
+              <div class="analysis-value">Média</div>
+            </div>
+            <div class="analysis-item">
+              <div class="analysis-label">Melhor Dia</div>
+              <div class="analysis-value">Terça</div>
+            </div>
+            <div class="analysis-item">
+              <div class="analysis-label">Freq</div>
+              <div class="analysis-value">15d</div>
+            </div>
+            <div class="analysis-item">
+              <div class="analysis-label">Última Queda</div>
+              <div class="analysis-value">3d</div>
+            </div>
+            <div class="analysis-item">
+              <div class="analysis-label">Duração</div>
+              <div class="analysis-value">~7d</div>
+            </div>
+            <div class="analysis-item">
+              <div class="analysis-label">Desc. Médio</div>
+              <div class="analysis-value">-25%</div>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- 📋 SEÇÃO 5: HISTÓRICO (COLAPSÁVEL) -->
+      <details class="section-collapsible">
+        <summary>📋 Histórico Steam (expandir)</summary>
+        <div class="section-content">
+          <div class="timeline-empty">⏳ Histórico carregando... (ou vazio se primeira visita)</div>
+        </div>
+      </details>
+    </div>
+
+    <!-- INDICADOR DE TAMANHO -->
+    <div class="size-indicator">
+      <strong>Antes:</strong> <span class="old-height">~1200px</span> de scroll<br>
+      <strong>Depois:</strong> <span class="new-height">~400px</span> (colapsado)
+    </div>
+  </div>
+</body>
+</html>

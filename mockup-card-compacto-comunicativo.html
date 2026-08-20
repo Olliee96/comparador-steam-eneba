@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Card Compacto Preditivo - Comunicativo</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      padding: 40px 20px;
+      min-height: 100vh;
+      color: #e5e7eb;
+    }
+
+    .wrapper {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    h1 {
+      font-size: 40px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #86efac, #34d399);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      font-size: 16px;
+      color: #94a3b8;
+    }
+
+    .section {
+      margin-bottom: 60px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-bottom: 30px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid rgba(34, 197, 94, 0.3);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    /* DESIGN 1: ESTILO BADGE SIMPLES */
+    .design-1 {
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.15) 0%, rgba(52, 211, 153, 0.08) 100%);
+      border: 2px solid rgba(34, 197, 94, 0.4);
+      border-radius: 8px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      animation: slideIn 0.3s ease-out;
+    }
+
+    .design-1.high {
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.15) 0%, rgba(252, 165, 165, 0.08) 100%);
+      border-color: rgba(239, 68, 68, 0.4);
+    }
+
+    .design-1.medium {
+      background: linear-gradient(135deg, rgba(234, 179, 8, 0.15) 0%, rgba(253, 224, 71, 0.08) 100%);
+      border-color: rgba(234, 179, 8, 0.4);
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .d1-icon {
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .d1-info {
+      flex: 1;
+    }
+
+    .d1-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #86efac;
+      line-height: 1.2;
+    }
+
+    .d1-title.high {
+      color: #ef4444;
+    }
+
+    .d1-title.medium {
+      color: #eab308;
+    }
+
+    .d1-meta {
+      font-size: 9px;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+
+    .d1-status {
+      background: rgba(34, 197, 94, 0.3);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      border-radius: 4px;
+      padding: 4px 8px;
+      font-weight: 700;
+      color: #86efac;
+      font-size: 9px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .d1-status.high {
+      background: rgba(239, 68, 68, 0.3);
+      border-color: rgba(239, 68, 68, 0.4);
+      color: #ef4444;
+    }
+
+    .d1-status.medium {
+      background: rgba(234, 179, 8, 0.3);
+      border-color: rgba(234, 179, 8, 0.4);
+      color: #eab308;
+    }
+
+    /* DESIGN 2: COM PROGRESSO */
+    .design-2 {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .d2-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .d2-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: #cbd5e1;
+    }
+
+    .d2-days {
+      font-size: 14px;
+      font-weight: 800;
+      color: #86efac;
+    }
+
+    .d2-days.high {
+      color: #ef4444;
+    }
+
+    .d2-days.medium {
+      color: #eab308;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 4px;
+      background: rgba(148, 163, 184, 0.2);
+      border-radius: 2px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #86efac, #34d399);
+      width: 50%;
+    }
+
+    .progress-fill.high {
+      background: linear-gradient(90deg, #ef4444, #f87171);
+      width: 95%;
+    }
+
+    .progress-fill.medium {
+      background: linear-gradient(90deg, #eab308, #facc15);
+      width: 30%;
+    }
+
+    .d2-footer {
+      display: flex;
+      justify-content: space-between;
+      font-size: 9px;
+      color: #94a3b8;
+    }
+
+    .d2-savings {
+      color: #86efac;
+      font-weight: 600;
+    }
+
+    /* DESIGN 3: COM ÍCONE VISUAL GRANDE */
+    .design-3 {
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.15) 0%, rgba(52, 211, 153, 0.08) 100%);
+      border: 2px solid rgba(34, 197, 94, 0.4);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .design-3.high {
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.15) 0%, rgba(252, 165, 165, 0.08) 100%);
+      border-color: rgba(239, 68, 68, 0.4);
+    }
+
+    .design-3.medium {
+      background: linear-gradient(135deg, rgba(234, 179, 8, 0.15) 0%, rgba(253, 224, 71, 0.08) 100%);
+      border-color: rgba(234, 179, 8, 0.4);
+    }
+
+    .d3-icon {
+      font-size: 32px;
+      margin-bottom: 8px;
+    }
+
+    .d3-days {
+      font-size: 16px;
+      font-weight: 800;
+      color: #86efac;
+      margin-bottom: 4px;
+    }
+
+    .d3-days.high {
+      color: #ef4444;
+    }
+
+    .d3-days.medium {
+      color: #eab308;
+    }
+
+    .d3-label {
+      font-size: 10px;
+      color: #94a3b8;
+      margin-bottom: 8px;
+    }
+
+    .d3-action {
+      background: rgba(34, 197, 94, 0.3);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      border-radius: 6px;
+      padding: 6px;
+      font-size: 9px;
+      font-weight: 700;
+      color: #86efac;
+    }
+
+    .d3-action.high {
+      background: rgba(239, 68, 68, 0.3);
+      border-color: rgba(239, 68, 68, 0.4);
+      color: #ef4444;
+    }
+
+    .d3-action.medium {
+      background: rgba(234, 179, 8, 0.3);
+      border-color: rgba(234, 179, 8, 0.4);
+      color: #eab308;
+    }
+
+    /* DESIGN 4: TIMELINE COMPACTA */
+    .design-4 {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .timeline-visual {
+      display: flex;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .timeline-dot {
+      width: 3px;
+      height: 16px;
+      background: rgba(148, 163, 184, 0.3);
+      border-radius: 1px;
+    }
+
+    .timeline-dot.active {
+      background: #86efac;
+      box-shadow: 0 0 6px rgba(134, 239, 172, 0.4);
+    }
+
+    .timeline-dot.active.high {
+      background: #ef4444;
+      box-shadow: 0 0 6px rgba(239, 68, 68, 0.4);
+    }
+
+    .timeline-dot.active.medium {
+      background: #eab308;
+      box-shadow: 0 0 6px rgba(234, 179, 8, 0.4);
+    }
+
+    .d4-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .d4-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-bottom: 2px;
+    }
+
+    .d4-days {
+      font-size: 12px;
+      font-weight: 700;
+      color: #86efac;
+    }
+
+    .d4-days.high {
+      color: #ef4444;
+    }
+
+    .d4-days.medium {
+      color: #eab308;
+    }
+
+    /* DESIGN 5: TIPO "ALERT BANNER" */
+    .design-5 {
+      background: linear-gradient(90deg, rgba(34, 197, 94, 0.15) 0%, transparent 100%);
+      border-left: 3px solid #86efac;
+      border-radius: 6px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .design-5.high {
+      background: linear-gradient(90deg, rgba(239, 68, 68, 0.15) 0%, transparent 100%);
+      border-left-color: #ef4444;
+    }
+
+    .design-5.medium {
+      background: linear-gradient(90deg, rgba(234, 179, 8, 0.15) 0%, transparent 100%);
+      border-left-color: #eab308;
+    }
+
+    .d5-emoji {
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .d5-content {
+      flex: 1;
+    }
+
+    .d5-headline {
+      font-size: 11px;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-bottom: 2px;
+    }
+
+    .d5-subline {
+      font-size: 9px;
+      color: #94a3b8;
+    }
+
+    .d5-value {
+      font-size: 12px;
+      font-weight: 800;
+      color: #86efac;
+    }
+
+    .d5-value.high {
+      color: #ef4444;
+    }
+
+    .d5-value.medium {
+      color: #eab308;
+    }
+
+    .example-card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 24px;
+    }
+
+    .example-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #334155;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 80px;
+      padding-top: 40px;
+      border-top: 1px solid #334155;
+      color: #64748b;
+      font-size: 12px;
+    }
+
+    @media (max-width: 768px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="header">
+      <h1>📱 Card Compacto Preditivo</h1>
+      <p class="subtitle">5 Designs Comunicativos e Minimalistas</p>
+    </div>
+
+    <!-- DESIGN 1: BADGE COMPACTO -->
+    <div class="section">
+      <div class="section-title">1️⃣ Design Badge - Simples e Direto</div>
+      <div class="cards-grid">
+        <div class="example-card">
+          <div class="example-title">Alta Urgência</div>
+          <div class="design-1 high">
+            <span class="d1-icon">⚡</span>
+            <div class="d1-info">
+              <div class="d1-title high">COMPRAR AGORA</div>
+              <div class="d1-meta">Queda em 1 dia</div>
+            </div>
+            <div class="d1-status high">95%</div>
+          </div>
+        </div>
+
+        <div class="example-card">
+          <div class="example-title">Média Urgência</div>
+          <div class="design-1 medium">
+            <span class="d1-icon">⏱️</span>
+            <div class="d1-info">
+              <div class="d1-title medium">MONITORAR</div>
+              <div class="d1-meta">Queda em 5 dias</div>
+            </div>
+            <div class="d1-status medium">72%</div>
+          </div>
+        </div>
+
+        <div class="example-card">
+          <div class="example-title">Baixa Urgência</div>
+          <div class="design-1">
+            <span class="d1-icon">📅</span>
+            <div class="d1-info">
+              <div class="d1-title">ANOTAR</div>
+              <div class="d1-meta">Queda em 18 dias</div>
+            </div>
+            <div class="d1-status">88%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DESIGN 2: COM PROGRESSO -->
+    <div class="section">
+      <div class="section-title">2️⃣ Design com Progresso - Visual Claro</div>
+      <div class="cards-grid">
+        <div class="example-card">
+          <div class="example-title">Urgência Máxima</div>
+          <div class="design-2">
+            <div class="d2-head">
+              <div class="d2-title">Queda Esperada</div>
+              <div class="d2-days high">1d</div>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill high"></div>
+            </div>
+            <div class="d2-footer">
+              <span>Economia: -18%</span>
+              <span>Confiança: 95%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="example-card">
+          <div class="example-title">Urgência Média</div>
+          <div class="design-2">
+            <div class="d2-head">
+              <div class="d2-title">Queda Esperada</div>
+              <div class="d2-days medium">5d</div>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill medium"></div>
+            </div>
+            <div class="d2-footer">
+              <span>Economia: -25%</span>
+              <span>Confiança: 72%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="example-card">
+          <div class="example-title">Urgência Baixa</div>
+          <div class="design-2">
+            <div class="d2-head">
+              <div class="d2-title">Queda Esperada</div>
+              <div class="d2-days">18d</div>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill"></div>
+            </div>
+            <div class="d2-footer">
+              <span>Economia: -30%</span>
+              <span>Confiança: 88%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DESIGN 3: ÍCONE GRANDE -->
+    <div class="section">
+      <div class="section-title">3️⃣ Design Ícone Grande - Foco Visual</div>
+      <div class="cards-grid">
+        <div class="example-card">
+          <div class="example-title">Máxima Urgência</div>
+          <div class="design-3 high">
+            <div class="d3-icon">⚡</div>
+            <div class="d3-days high">1 DIA</div>
+            <div class="d3-label">Queda esperada</div>
+            <div class="d3-action high">ALERTAR AGORA</div>
+          </div>
+        </div>
+
+        <div class="example-card">
+          <div class="example-title">Média Urgência</div>
+          <div class="design-3 medium">
+            <div class="d3-icon">⏱️</div>
+            <div class="d3-days medium">5 DIAS</div>
+            <div class="d3-label">Queda esperada</div>
+            <div class="d3-action medium">MONITORAR</div>
+          </div>
+        </div>
+
+        <div class="example-card">
+          <div class="example-title">Baixa Urgência</div>
+          <div class="design-3">
+            <div class="d3-icon">📅</div>
+            <div class="d3-days">18 DIAS</div>
+            <div class="d3-label">Queda esperada</div>
+            <div class="d3-action">ANOTAR</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DESIGN 4: TIMELINE VISUAL -->
+    <div class="section">
+      <div class="section-title">4️⃣ Design Timeline - Minimalista</div>
+      <div class="cards-grid">
+        <div class="example-card">
+          <div class="example-title">Com Indicador Visual</div>
+          <div class="design-4">
+            <div class="timeline-visual">
+              <div class="timeline-dot active high"></div>
+              <div class="timeline-dot"></div>
+              <div class="timeline-dot"></div>
+              <div class="timeline-dot"></div>
+              <div class="timeline-dot"></div>
+            </div>
+            <div class="d4-info">
+              <div class="d4-title">Queda em</div>
+              <div class="d4-days high">1 de 5 dias</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="example-card">
+          <div class="example-title">Com Indicador Visual</div>
+          <div class="design-4">
+            <div class="timeline-visual">
+              <div class="timeline-dot"></div>
+              <div class="timeline-dot"></div>
+              <div class="timeline-dot active medium"></div>
+              <div class="timeline-dot"></div>
+              <div class="timeline-dot"></div>
+            </div>
+            <div class="d4-info">
+              <div class="d4-title">Queda em</div>
+              <div class="d4-days medium">5 de 18 dias</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="example-card">
+          <div class="example-title">Com Indicador Visual</div>
+          <div class="design-4">
+            <div class="timeline-visual">
+              <div class="timeline-dot"></div>
+              <div class="timeline-dot"></div>
+              <div class="timeline-dot"></div>
+              <div class="timeline-dot"></div>
+              <div class="timeline-dot active"></div>
+            </div>
+            <div class="d4-info">
+              <div class="d4-title">Queda em</div>
+              <div class="d4-days">18 dias</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DESIGN 5: ALERT BANNER -->
+    <div class="section">
+      <div class="section-title">5️⃣ Design Alert Banner - Destacado</div>
+      <div class="cards-grid">
+        <div class="example-card">
+          <div class="example-title">Urgência Alta</div>
+          <div class="design-5 high">
+            <div class="d5-emoji">⚡</div>
+            <div class="d5-content">
+              <div class="d5-headline">COMPRE AGORA!</div>
+              <div class="d5-subline">Queda em</div>
+            </div>
+            <div class="d5-value high">1D</div>
+          </div>
+        </div>
+
+        <div class="example-card">
+          <div class="example-title">Urgência Média</div>
+          <div class="design-5 medium">
+            <div class="d5-emoji">⏱️</div>
+            <div class="d5-content">
+              <div class="d5-headline">Monitore este!</div>
+              <div class="d5-subline">Queda em</div>
+            </div>
+            <div class="d5-value medium">5D</div>
+          </div>
+        </div>
+
+        <div class="example-card">
+          <div class="example-title">Urgência Baixa</div>
+          <div class="design-5">
+            <div class="d5-emoji">📅</div>
+            <div class="d5-content">
+              <div class="d5-headline">Anote para depois</div>
+              <div class="d5-subline">Queda em</div>
+            </div>
+            <div class="d5-value">18D</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>🎯 Cada design prioriza clareza e ação imediata</p>
+      <p>✨ Escolha o que melhor comunica urgência</p>
+      <p>📊 Todos são compactos mas informativos</p>
+    </div>
+  </div>
+</body>
+</html>

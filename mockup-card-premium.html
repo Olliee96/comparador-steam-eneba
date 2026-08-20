@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Card Preditivo Premium - Mockup</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0a0e27 0%, #16213e 50%, #0f3460 100%);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      padding: 60px 20px;
+      min-height: 100vh;
+      color: #e5e7eb;
+    }
+
+    .wrapper {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 80px;
+      animation: fadeInDown 0.8s ease-out;
+    }
+
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    h1 {
+      font-size: 48px;
+      font-weight: 900;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, #00ff88 0%, #00cc77 50%, #00aa66 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.5px;
+    }
+
+    .subtitle {
+      font-size: 18px;
+      color: #94a3b8;
+      margin-bottom: 8px;
+    }
+
+    .description {
+      font-size: 14px;
+      color: #64748b;
+    }
+
+    .section {
+      margin-bottom: 60px;
+    }
+
+    .section-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: #e5e7eb;
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-title::before {
+      content: '';
+      width: 4px;
+      height: 24px;
+      background: linear-gradient(180deg, #00ff88, #00cc77);
+      border-radius: 2px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+    }
+
+    /* DESIGN 1: PREMIUM CARD */
+    .premium-card {
+      background: linear-gradient(135deg, rgba(0, 255, 136, 0.08) 0%, rgba(0, 204, 119, 0.04) 100%);
+      border: 1.5px solid rgba(0, 255, 136, 0.3);
+      border-radius: 16px;
+      padding: 0;
+      overflow: hidden;
+      backdrop-filter: blur(20px);
+      transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1);
+      position: relative;
+      animation: slideUp 0.6s ease-out;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .premium-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(0, 255, 136, 0.4), transparent);
+    }
+
+    .premium-card:hover {
+      border-color: rgba(0, 255, 136, 0.5);
+      box-shadow: 0 20px 60px rgba(0, 255, 136, 0.15);
+      transform: translateY(-8px);
+    }
+
+    .premium-card.high {
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.08) 0%, rgba(252, 165, 165, 0.04) 100%);
+      border-color: rgba(239, 68, 68, 0.3);
+    }
+
+    .premium-card.high:hover {
+      border-color: rgba(239, 68, 68, 0.5);
+      box-shadow: 0 20px 60px rgba(239, 68, 68, 0.15);
+    }
+
+    .premium-card.medium {
+      background: linear-gradient(135deg, rgba(234, 179, 8, 0.08) 0%, rgba(253, 224, 71, 0.04) 100%);
+      border-color: rgba(234, 179, 8, 0.3);
+    }
+
+    .premium-card.medium:hover {
+      border-color: rgba(234, 179, 8, 0.5);
+      box-shadow: 0 20px 60px rgba(234, 179, 8, 0.15);
+    }
+
+    .card-top {
+      background: linear-gradient(90deg, rgba(0, 255, 136, 0.1) 0%, rgba(0, 204, 119, 0.05) 100%);
+      padding: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 1px solid rgba(0, 255, 136, 0.1);
+    }
+
+    .premium-card.high .card-top {
+      background: linear-gradient(90deg, rgba(239, 68, 68, 0.1) 0%, rgba(252, 165, 165, 0.05) 100%);
+      border-bottom-color: rgba(239, 68, 68, 0.1);
+    }
+
+    .premium-card.medium .card-top {
+      background: linear-gradient(90deg, rgba(234, 179, 8, 0.1) 0%, rgba(253, 224, 71, 0.05) 100%);
+      border-bottom-color: rgba(234, 179, 8, 0.1);
+    }
+
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, rgba(0, 255, 136, 0.2), rgba(0, 204, 119, 0.1));
+      border: 1px solid rgba(0, 255, 136, 0.2);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    .premium-card.high .card-icon {
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.2), rgba(252, 165, 165, 0.1));
+      border-color: rgba(239, 68, 68, 0.2);
+    }
+
+    .premium-card.medium .card-icon {
+      background: linear-gradient(135deg, rgba(234, 179, 8, 0.2), rgba(253, 224, 71, 0.1));
+      border-color: rgba(234, 179, 8, 0.2);
+    }
+
+    .card-stats {
+      flex: 1;
+      margin-left: 12px;
+    }
+
+    .stat-main {
+      font-size: 22px;
+      font-weight: 900;
+      color: #00ff88;
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .premium-card.high .stat-main {
+      color: #ef4444;
+    }
+
+    .premium-card.medium .stat-main {
+      color: #eab308;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: #94a3b8;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+
+    .stat-confidence {
+      font-size: 10px;
+      color: #64748b;
+      margin-top: 1px;
+    }
+
+    .card-bottom {
+      padding: 16px;
+    }
+
+    .value-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+    }
+
+    .value-label {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .value-name {
+      font-size: 10px;
+      color: #94a3b8;
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .value-desc {
+      font-size: 9px;
+      color: #64748b;
+    }
+
+    .value-amount {
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
+
+    .value-price {
+      font-size: 14px;
+      font-weight: 800;
+      color: #00ff88;
+      font-family: 'Courier New', monospace;
+    }
+
+    .premium-card.high .value-price {
+      color: #ef4444;
+    }
+
+    .premium-card.medium .value-price {
+      color: #eab308;
+    }
+
+    .value-percentage {
+      font-size: 10px;
+      font-weight: 700;
+      color: #00ff88;
+    }
+
+    .premium-card.high .value-percentage {
+      color: #ef4444;
+    }
+
+    .premium-card.medium .value-percentage {
+      color: #eab308;
+    }
+
+    .action-button {
+      width: 100%;
+      padding: 10px;
+      background: linear-gradient(135deg, #00ff88, #00cc77);
+      border: none;
+      border-radius: 8px;
+      color: #0a0e27;
+      font-weight: 800;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-family: inherit;
+    }
+
+    .premium-card.high .action-button {
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      color: white;
+    }
+
+    .premium-card.medium .action-button {
+      background: linear-gradient(135deg, #eab308, #ca8a04);
+      color: #0a0e27;
+    }
+
+    .action-button:hover {
+      transform: scale(1.02);
+      box-shadow: 0 10px 30px rgba(0, 255, 136, 0.3);
+    }
+
+    .premium-card.high .action-button:hover {
+      box-shadow: 0 10px 30px rgba(239, 68, 68, 0.3);
+    }
+
+    .premium-card.medium .action-button:hover {
+      box-shadow: 0 10px 30px rgba(234, 179, 8, 0.3);
+    }
+
+    .action-button:active {
+      transform: scale(0.98);
+    }
+
+    /* COMPARISON */
+    .comparison {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin-top: 80px;
+      padding-top: 80px;
+      border-top: 1px solid rgba(148, 163, 184, 0.1);
+    }
+
+    .comparison-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-bottom: 24px;
+    }
+
+    .feature-list {
+      list-style: none;
+    }
+
+    .feature-item {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 16px;
+      font-size: 14px;
+      color: #cbd5e1;
+    }
+
+    .feature-icon {
+      color: #00ff88;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 100px;
+      padding-top: 40px;
+      border-top: 1px solid rgba(148, 163, 184, 0.1);
+      color: #64748b;
+      font-size: 13px;
+    }
+
+    .footer p {
+      margin: 6px 0;
+    }
+
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 32px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .comparison {
+        grid-template-columns: 1fr;
+      }
+
+      .card-top {
+        flex-direction: column;
+      }
+
+      .card-stats {
+        margin-left: 0;
+        margin-top: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="header">
+      <h1>💰 Preditivo de Economia</h1>
+      <p class="subtitle">Veja quanto você vai economizar quando a queda acontecer</p>
+      <p class="description">Cards premium que comunicam valor e urgência instantaneamente</p>
+    </div>
+
+    <!-- SEÇÃO: ALTA URGÊNCIA -->
+    <div class="section">
+      <div class="section-title">⚡ Queda Iminente - Compre Agora</div>
+      <div class="grid">
+        <!-- Card 1 -->
+        <div class="premium-card high">
+          <div class="card-top">
+            <div class="card-icon">⚡</div>
+            <div class="card-stats">
+              <div class="stat-main">1 DIA</div>
+              <div class="stat-label">até a queda</div>
+              <div class="stat-confidence">95% de confiança</div>
+            </div>
+          </div>
+          <div class="card-bottom">
+            <div class="value-row">
+              <div class="value-label">
+                <div class="value-name">Economia ao comprar agora</div>
+                <div class="value-desc">Na próxima queda</div>
+              </div>
+              <div class="value-amount">
+                <div class="value-price">-R$ 54,20</div>
+                <div class="value-percentage">-18%</div>
+              </div>
+            </div>
+            <button class="action-button">Comprar na Steam</button>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="premium-card high">
+          <div class="card-top">
+            <div class="card-icon">⚡</div>
+            <div class="card-stats">
+              <div class="stat-main">2 DIAS</div>
+              <div class="stat-label">até a queda</div>
+              <div class="stat-confidence">93% de confiança</div>
+            </div>
+          </div>
+          <div class="card-bottom">
+            <div class="value-row">
+              <div class="value-label">
+                <div class="value-name">Economia ao comprar agora</div>
+                <div class="value-desc">Na próxima queda</div>
+              </div>
+              <div class="value-amount">
+                <div class="value-price">-R$ 89,40</div>
+                <div class="value-percentage">-25%</div>
+              </div>
+            </div>
+            <button class="action-button">Comprar na Steam</button>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="premium-card high">
+          <div class="card-top">
+            <div class="card-icon">⚡</div>
+            <div class="card-stats">
+              <div class="stat-main">3 DIAS</div>
+              <div class="stat-label">até a queda</div>
+              <div class="stat-confidence">91% de confiança</div>
+            </div>
+          </div>
+          <div class="card-bottom">
+            <div class="value-row">
+              <div class="value-label">
+                <div class="value-name">Economia ao comprar agora</div>
+                <div class="value-desc">Na próxima queda</div>
+              </div>
+              <div class="value-amount">
+                <div class="value-price">-R$ 119,90</div>
+                <div class="value-percentage">-35%</div>
+              </div>
+            </div>
+            <button class="action-button">Comprar na Steam</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEÇÃO: URGÊNCIA MÉDIA -->
+    <div class="section">
+      <div class="section-title">⏱️ Queda em Breve - Monitore</div>
+      <div class="grid">
+        <!-- Card 1 -->
+        <div class="premium-card medium">
+          <div class="card-top">
+            <div class="card-icon">⏱️</div>
+            <div class="card-stats">
+              <div class="stat-main">5 DIAS</div>
+              <div class="stat-label">até a queda</div>
+              <div class="stat-confidence">72% de confiança</div>
+            </div>
+          </div>
+          <div class="card-bottom">
+            <div class="value-row">
+              <div class="value-label">
+                <div class="value-name">Economia esperada</div>
+                <div class="value-desc">Na próxima queda</div>
+              </div>
+              <div class="value-amount">
+                <div class="value-price">-R$ 79,95</div>
+                <div class="value-percentage">-25%</div>
+              </div>
+            </div>
+            <button class="action-button">Acompanhar Preço</button>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="premium-card medium">
+          <div class="card-top">
+            <div class="card-icon">⏱️</div>
+            <div class="card-stats">
+              <div class="stat-main">7 DIAS</div>
+              <div class="stat-label">até a queda</div>
+              <div class="stat-confidence">78% de confiança</div>
+            </div>
+          </div>
+          <div class="card-bottom">
+            <div class="value-row">
+              <div class="value-label">
+                <div class="value-name">Economia esperada</div>
+                <div class="value-desc">Na próxima queda</div>
+              </div>
+              <div class="value-amount">
+                <div class="value-price">-R$ 134,91</div>
+                <div class="value-percentage">-30%</div>
+              </div>
+            </div>
+            <button class="action-button">Acompanhar Preço</button>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="premium-card medium">
+          <div class="card-top">
+            <div class="card-icon">⏱️</div>
+            <div class="card-stats">
+              <div class="stat-main">9 DIAS</div>
+              <div class="stat-label">até a queda</div>
+              <div class="stat-confidence">75% de confiança</div>
+            </div>
+          </div>
+          <div class="card-bottom">
+            <div class="value-row">
+              <div class="value-label">
+                <div class="value-name">Economia esperada</div>
+                <div class="value-desc">Na próxima queda</div>
+              </div>
+              <div class="value-amount">
+                <div class="value-price">-R$ 59,96</div>
+                <div class="value-percentage">-20%</div>
+              </div>
+            </div>
+            <button class="action-button">Acompanhar Preço</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEÇÃO: BAIXA URGÊNCIA -->
+    <div class="section">
+      <div class="section-title">📅 Queda Distante - Anotar</div>
+      <div class="grid">
+        <!-- Card 1 -->
+        <div class="premium-card">
+          <div class="card-top">
+            <div class="card-icon">📅</div>
+            <div class="card-stats">
+              <div class="stat-main">18 DIAS</div>
+              <div class="stat-label">até a queda</div>
+              <div class="stat-confidence">88% de confiança</div>
+            </div>
+          </div>
+          <div class="card-bottom">
+            <div class="value-row">
+              <div class="value-label">
+                <div class="value-name">Economia esperada</div>
+                <div class="value-desc">Na próxima queda</div>
+              </div>
+              <div class="value-amount">
+                <div class="value-price">-R$ 99,90</div>
+                <div class="value-percentage">-30%</div>
+              </div>
+            </div>
+            <button class="action-button">Anotar para Depois</button>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="premium-card">
+          <div class="card-top">
+            <div class="card-icon">📅</div>
+            <div class="card-stats">
+              <div class="stat-main">21 DIAS</div>
+              <div class="stat-label">até a queda</div>
+              <div class="stat-confidence">86% de confiança</div>
+            </div>
+          </div>
+          <div class="card-bottom">
+            <div class="value-row">
+              <div class="value-label">
+                <div class="value-name">Economia esperada</div>
+                <div class="value-desc">Na próxima queda</div>
+              </div>
+              <div class="value-amount">
+                <div class="value-price">-R$ 149,85</div>
+                <div class="value-percentage">-35%</div>
+              </div>
+            </div>
+            <button class="action-button">Anotar para Depois</button>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="premium-card">
+          <div class="card-top">
+            <div class="card-icon">📅</div>
+            <div class="card-stats">
+              <div class="stat-main">30 DIAS</div>
+              <div class="stat-label">até a queda</div>
+              <div class="stat-confidence">82% de confiança</div>
+            </div>
+          </div>
+          <div class="card-bottom">
+            <div class="value-row">
+              <div class="value-label">
+                <div class="value-name">Economia esperada</div>
+                <div class="value-desc">Na próxima queda</div>
+              </div>
+              <div class="value-amount">
+                <div class="value-price">-R$ 74,95</div>
+                <div class="value-percentage">-25%</div>
+              </div>
+            </div>
+            <button class="action-button">Anotar para Depois</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FEATURES -->
+    <div class="comparison">
+      <div>
+        <div class="comparison-title">✨ O que o Card Comunica</div>
+        <ul class="feature-list">
+          <li class="feature-item">
+            <span class="feature-icon">✓</span>
+            <span><strong>Urgência visual</strong> - cores por urgência</span>
+          </li>
+          <li class="feature-item">
+            <span class="feature-icon">✓</span>
+            <span><strong>Dias até queda</strong> - bem destaque</span>
+          </li>
+          <li class="feature-item">
+            <span class="feature-icon">✓</span>
+            <span><strong>Valor de economia</strong> - em reais</span>
+          </li>
+          <li class="feature-item">
+            <span class="feature-icon">✓</span>
+            <span><strong>Percentual desconto</strong> - histórico</span>
+          </li>
+          <li class="feature-item">
+            <span class="feature-icon">✓</span>
+            <span><strong>Confiança</strong> - baseado em dados</span>
+          </li>
+          <li class="feature-item">
+            <span class="feature-icon">✓</span>
+            <span><strong>Ação clara</strong> - botão contextual</span>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="comparison-title">🎯 Por que é Comunicativo</div>
+        <ul class="feature-list">
+          <li class="feature-item">
+            <span class="feature-icon">→</span>
+            <span>Mostra <strong>benefício</strong>, não só informação</span>
+          </li>
+          <li class="feature-item">
+            <span class="feature-icon">→</span>
+            <span><strong>Cores indicam urgência</strong> instantaneamente</span>
+          </li>
+          <li class="feature-item">
+            <span class="feature-icon">→</span>
+            <span><strong>Valor em reais</strong> é palpável</span>
+          </li>
+          <li class="feature-item">
+            <span class="feature-icon">→</span>
+            <span><strong>Botão de ação</strong> personalizado</span>
+          </li>
+          <li class="feature-item">
+            <span class="feature-icon">→</span>
+            <span><strong>Design premium</strong> chama atenção</span>
+          </li>
+          <li class="feature-item">
+            <span class="feature-icon">→</span>
+            <span><strong>Animações suaves</strong> para destaque</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>✨ Design premium que comunica valor e urgência em um glance</p>
+      <p>💡 Mostra economia em reais para cada jogo e seu cenário preditivo</p>
+      <p>🎯 Cards compactos mas informativos - o melhor dos dois mundos</p>
+    </div>
+  </div>
+</body>
+</html>

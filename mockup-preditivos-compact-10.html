@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Card Preditivo Compacto - 10 Mockups</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      padding: 40px 20px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      color: #e5e7eb;
+      margin-bottom: 10px;
+      text-align: center;
+      font-size: 32px;
+    }
+
+    .subtitle {
+      color: #94a3b8;
+      text-align: center;
+      margin-bottom: 40px;
+      font-size: 14px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+
+    .product-card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 16px;
+      overflow: hidden;
+    }
+
+    .product-header {
+      margin-bottom: 12px;
+    }
+
+    .product-name {
+      color: #cbd5e1;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .price-section {
+      background: rgba(30, 41, 59, 0.5);
+      border: 1px solid #334155;
+      border-radius: 6px;
+      padding: 8px;
+      margin-bottom: 8px;
+    }
+
+    .price-value {
+      color: #86efac;
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .original-price {
+      color: #94a3b8;
+      font-size: 11px;
+      text-decoration: line-through;
+    }
+
+    /* CARD PREDITIVO COMPACTO */
+    .predictive-compact {
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.2) 0%, rgba(52, 211, 153, 0.1) 100%);
+      border: 1px solid rgba(34, 197, 94, 0.5);
+      border-radius: 6px;
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 10px;
+      color: #e5e7eb;
+    }
+
+    .predictive-compact.high-urgency {
+      background: linear-gradient(135deg, rgba(254, 202, 202, 0.2) 0%, rgba(252, 165, 165, 0.1) 100%);
+      border-color: rgba(239, 68, 68, 0.5);
+    }
+
+    .predictive-compact.medium-urgency {
+      background: linear-gradient(135deg, rgba(253, 230, 138, 0.2) 0%, rgba(253, 224, 71, 0.1) 100%);
+      border-color: rgba(234, 179, 8, 0.5);
+    }
+
+    .predictive-icon {
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .predictive-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .predictive-days {
+      font-weight: 700;
+      color: #86efac;
+      line-height: 1.2;
+    }
+
+    .predictive-days.high-urgency {
+      color: #ef4444;
+    }
+
+    .predictive-days.medium-urgency {
+      color: #eab308;
+    }
+
+    .predictive-meta {
+      font-size: 8px;
+      color: #94a3b8;
+    }
+
+    .predictive-badge {
+      background: rgba(34, 197, 94, 0.3);
+      border: 1px solid rgba(34, 197, 94, 0.5);
+      border-radius: 3px;
+      padding: 2px 5px;
+      font-weight: 600;
+      color: #86efac;
+      white-space: nowrap;
+      font-size: 9px;
+      flex-shrink: 0;
+    }
+
+    .predictive-badge.high-urgency {
+      background: rgba(239, 68, 68, 0.3);
+      border-color: rgba(239, 68, 68, 0.5);
+      color: #ef4444;
+    }
+
+    .predictive-badge.medium-urgency {
+      background: rgba(234, 179, 8, 0.3);
+      border-color: rgba(234, 179, 8, 0.5);
+      color: #eab308;
+    }
+
+    .mockup-label {
+      color: #64748b;
+      font-size: 11px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #334155;
+    }
+
+    .footer {
+      text-align: center;
+      color: #64748b;
+      font-size: 12px;
+      margin-top: 60px;
+      padding-top: 40px;
+      border-top: 1px solid #334155;
+    }
+
+    /* Variações de tamanho */
+    .compact-xs {
+      font-size: 9px;
+    }
+
+    .compact-xs .predictive-icon {
+      font-size: 11px;
+    }
+
+    .compact-xs .predictive-days {
+      font-size: 9px;
+    }
+
+    .compact-xs .predictive-meta {
+      font-size: 7px;
+    }
+
+    .compact-xs .predictive-badge {
+      font-size: 8px;
+      padding: 1px 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>📊 Card Preditivo Compacto - 10 Mockups</h1>
+    <p class="subtitle">Mini cards que aparecem abaixo do preço no Eneba</p>
+
+    <div class="grid">
+      <!-- 1. QUEDA EM 1 DIA - ALTA URGÊNCIA -->
+      <div class="product-card">
+        <div class="mockup-label">1. Queda em 1 dia</div>
+        <div class="product-header">
+          <div class="product-name">Cyberpunk 2077</div>
+        </div>
+        <div class="price-section">
+          <div class="price-value">R$ 79,90</div>
+          <div class="original-price">de R$ 149,90</div>
+        </div>
+        <div class="predictive-compact high-urgency">
+          <span class="predictive-icon">⚡</span>
+          <div class="predictive-content">
+            <div class="predictive-days high-urgency">📊 Em 1d</div>
+            <div class="predictive-meta">±0d | 95%</div>
+          </div>
+          <div class="predictive-badge high-urgency">ALERTAR</div>
+        </div>
+      </div>
+
+      <!-- 2. QUEDA EM 5 DIAS - MÉDIA URGÊNCIA -->
+      <div class="product-card">
+        <div class="mockup-label">2. Queda em 5 dias</div>
+        <div class="product-header">
+          <div class="product-name">Elden Ring</div>
+        </div>
+        <div class="price-section">
+          <div class="price-value">R$ 159,90</div>
+          <div class="original-price">de R$ 249,90</div>
+        </div>
+        <div class="predictive-compact medium-urgency">
+          <span class="predictive-icon">⏱️</span>
+          <div class="predictive-content">
+            <div class="predictive-days medium-urgency">📊 Em 5d</div>
+            <div class="predictive-meta">±2d | 72%</div>
+          </div>
+          <div class="predictive-badge medium-urgency">MONITORAR</div>
+        </div>
+      </div>
+
+      <!-- 3. QUEDA EM 18 DIAS - BAIXA URGÊNCIA -->
+      <div class="product-card">
+        <div class="mockup-label">3. Queda em 18 dias</div>
+        <div class="product-header">
+          <div class="product-name">Baldur's Gate 3</div>
+        </div>
+        <div class="price-section">
+          <div class="price-value">R$ 169,90</div>
+          <div class="original-price">de R$ 289,90</div>
+        </div>
+        <div class="predictive-compact">
+          <span class="predictive-icon">📅</span>
+          <div class="predictive-content">
+            <div class="predictive-days">📊 Em 18d</div>
+            <div class="predictive-meta">±4d | 88%</div>
+          </div>
+          <div class="predictive-badge">ANOTAR</div>
+        </div>
+      </div>
+
+      <!-- 4. QUEDA EM 2 DIAS - SUPER URGÊNCIA -->
+      <div class="product-card">
+        <div class="mockup-label">4. Queda em 2 dias</div>
+        <div class="product-header">
+          <div class="product-name">Starfield</div>
+        </div>
+        <div class="price-section">
+          <div class="price-value">R$ 189,90</div>
+          <div class="original-price">de R$ 349,90</div>
+        </div>
+        <div class="predictive-compact high-urgency">
+          <span class="predictive-icon">⚡</span>
+          <div class="predictive-content">
+            <div class="predictive-days high-urgency">📊 Em 2d</div>
+            <div class="predictive-meta">±1d | 92%</div>
+          </div>
+          <div class="predictive-badge high-urgency">ALERTAR</div>
+        </div>
+      </div>
+
+      <!-- 5. BAIXA CONFIANÇA -->
+      <div class="product-card">
+        <div class="mockup-label">5. Baixa confiança</div>
+        <div class="product-header">
+          <div class="product-name">Dragon Age Origins</div>
+        </div>
+        <div class="price-section">
+          <div class="price-value">R$ 19,90</div>
+          <div class="original-price">de R$ 39,90</div>
+        </div>
+        <div class="predictive-compact">
+          <span class="predictive-icon">❓</span>
+          <div class="predictive-content">
+            <div class="predictive-days">📊 Em 12d</div>
+            <div class="predictive-meta">±6d | 54%</div>
+          </div>
+          <div class="predictive-badge">ANOTAR</div>
+        </div>
+      </div>
+
+      <!-- 6. PADRÃO SAZONAL - 30 DIAS -->
+      <div class="product-card">
+        <div class="mockup-label">6. Sazonal mensal</div>
+        <div class="product-header">
+          <div class="product-name">Final Fantasy XVI</div>
+        </div>
+        <div class="price-section">
+          <div class="price-value">R$ 199,90</div>
+          <div class="original-price">de R$ 369,90</div>
+        </div>
+        <div class="predictive-compact high-urgency">
+          <span class="predictive-icon">⚡</span>
+          <div class="predictive-content">
+            <div class="predictive-days high-urgency">📊 Em 3d</div>
+            <div class="predictive-meta">±1d | 89%</div>
+          </div>
+          <div class="predictive-badge high-urgency">ALERTAR</div>
+        </div>
+      </div>
+
+      <!-- 7. MUITO FREQUENTE - A CADA 3 DIAS -->
+      <div class="product-card">
+        <div class="mockup-label">7. Frequente (3d)</div>
+        <div class="product-header">
+          <div class="product-name">Indie Bundle Pack</div>
+        </div>
+        <div class="price-section">
+          <div class="price-value">R$ 29,90</div>
+          <div class="original-price">de R$ 89,90</div>
+        </div>
+        <div class="predictive-compact high-urgency">
+          <span class="predictive-icon">⚡</span>
+          <div class="predictive-content">
+            <div class="predictive-days high-urgency">📊 Em 2d</div>
+            <div class="predictive-meta">±0d | 91%</div>
+          </div>
+          <div class="predictive-badge high-urgency">ALERTAR</div>
+        </div>
+      </div>
+
+      <!-- 8. JOGO NOVO - POUCOS DADOS -->
+      <div class="product-card">
+        <div class="mockup-label">8. Jogo novo</div>
+        <div class="product-header">
+          <div class="product-name">Dragon Age Veilguard</div>
+        </div>
+        <div class="price-section">
+          <div class="price-value">R$ 279,90</div>
+          <div class="original-price">de R$ 349,90</div>
+        </div>
+        <div class="predictive-compact">
+          <span class="predictive-icon">🆕</span>
+          <div class="predictive-content">
+            <div class="predictive-days">📊 Em 7d</div>
+            <div class="predictive-meta">±3d | 61%</div>
+          </div>
+          <div class="predictive-badge">ANOTAR</div>
+        </div>
+      </div>
+
+      <!-- 9. ALTA VARIAÇÃO - INCERTEZA -->
+      <div class="product-card">
+        <div class="mockup-label">9. Padrão instável</div>
+        <div class="product-header">
+          <div class="product-name">Jogo Independente</div>
+        </div>
+        <div class="price-section">
+          <div class="price-value">R$ 49,90</div>
+          <div class="original-price">de R$ 99,90</div>
+        </div>
+        <div class="predictive-compact medium-urgency">
+          <span class="predictive-icon">⏱️</span>
+          <div class="predictive-content">
+            <div class="predictive-days medium-urgency">📊 Em 11d</div>
+            <div class="predictive-meta">±5d | 65%</div>
+          </div>
+          <div class="predictive-badge medium-urgency">MONITORAR</div>
+        </div>
+      </div>
+
+      <!-- 10. SUPER DESCONTO RARO -->
+      <div class="product-card">
+        <div class="mockup-label">10. Desconto raro!</div>
+        <div class="product-header">
+          <div class="product-name">The Witcher 3 Complete</div>
+        </div>
+        <div class="price-section">
+          <div class="price-value">R$ 39,90</div>
+          <div class="original-price">de R$ 199,90</div>
+        </div>
+        <div class="predictive-compact high-urgency">
+          <span class="predictive-icon">⚡</span>
+          <div class="predictive-content">
+            <div class="predictive-days high-urgency">📊 Em 2d</div>
+            <div class="predictive-meta">±1d | 94%</div>
+          </div>
+          <div class="predictive-badge high-urgency">ALERTAR</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMPARAÇÃO DE TAMANHOS -->
+    <div style="margin-top: 60px; padding-top: 40px; border-top: 1px solid #334155;">
+      <h2 style="color: #e5e7eb; margin-bottom: 24px;">🔍 Variações de Tamanho</h2>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px;">
+        <!-- Normal -->
+        <div class="product-card">
+          <div class="mockup-label">Tamanho Normal (10px)</div>
+          <div class="price-section">
+            <div class="price-value">R$ 79,90</div>
+          </div>
+          <div class="predictive-compact high-urgency">
+            <span class="predictive-icon">⚡</span>
+            <div class="predictive-content">
+              <div class="predictive-days high-urgency">📊 Em 1d</div>
+              <div class="predictive-meta">±0d | 95%</div>
+            </div>
+            <div class="predictive-badge high-urgency">ALERTAR</div>
+          </div>
+        </div>
+
+        <!-- Compacto Extra Small -->
+        <div class="product-card">
+          <div class="mockup-label">Extra Compacto (9px)</div>
+          <div class="price-section">
+            <div class="price-value">R$ 79,90</div>
+          </div>
+          <div class="predictive-compact compact-xs high-urgency">
+            <span class="predictive-icon">⚡</span>
+            <div class="predictive-content">
+              <div class="predictive-days high-urgency">📊 Em 1d</div>
+              <div class="predictive-meta">±0d | 95%</div>
+            </div>
+            <div class="predictive-badge high-urgency">ALERTAR</div>
+          </div>
+        </div>
+
+        <!-- Minimalista -->
+        <div class="product-card">
+          <div class="mockup-label">Versão Minimalista</div>
+          <div class="price-section">
+            <div class="price-value">R$ 79,90</div>
+          </div>
+          <div style="background: rgba(239, 68, 68, 0.2); border: 1px solid rgba(239, 68, 68, 0.5); border-radius: 6px; padding: 6px 10px; display: flex; align-items: center; gap: 6px; font-size: 10px;">
+            <span style="font-size: 12px;">⚡</span>
+            <span style="color: #ef4444; font-weight: 700; flex: 1;">Em 1d</span>
+            <span style="color: #94a3b8; font-size: 8px;">95%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>💡 Estes cards compactos aparecem diretamente no Eneba, economizando espaço mas mantendo informações essenciais.</p>
+      <p>Ideal para mobile e layout denso com múltiplos produtos na tela.</p>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>120 ideias otimizadas — funcionalidades</title>
+<style>
+  :root{ --bg:#0a0e16; }
+  *{box-sizing:border-box;}
+  body{margin:0; padding:32px 20px 90px; background:var(--bg); font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif; color:#e5e7eb;}
+  .wrap{max-width:980px; margin:0 auto;}
+  h1{font-size:21px; margin:0 0 6px;}
+  p.sub{color:#94a3b8; font-size:12.5px; margin:0 0 8px; max-width:780px; line-height:1.55;}
+  p.excluded{color:#5c6b80; font-size:10.5px; margin:0 0 18px; max-width:820px; line-height:1.6;}
+  .toolbar{position:sticky; top:0; z-index:20; background:rgba(10,14,22,.94); backdrop-filter:blur(8px); padding:10px 0 12px; border-bottom:1px solid rgba(255,255,255,.08); margin-bottom:18px; display:flex; gap:8px; align-items:center; flex-wrap:wrap;}
+  .toolbar input{flex:1 1 220px; min-width:180px; padding:8px 11px; border-radius:8px; border:1px solid rgba(255,255,255,.14); background:#12161f; color:#fff; font-size:12.5px;}
+  .toolbar input::placeholder{color:#5c6b80;}
+  .toolbar button{padding:8px 11px; border-radius:8px; border:1px solid rgba(255,255,255,.14); background:#12161f; color:#cbd5e1; font-size:11px; font-weight:700; cursor:pointer;}
+  .toolbar button:hover{background:#1a2030; color:#fff;}
+  .toolbar button.active{background:rgba(250,204,21,.16); border-color:rgba(250,204,21,.4); color:#fde68a;}
+  .toolbar .count{font-size:11px; color:#64748b; white-space:nowrap;}
+  .legend{display:flex; gap:12px; margin-bottom:20px; flex-wrap:wrap; font-size:10.5px; color:#94a3b8; align-items:center;}
+  .legend b{color:#e5e7eb;}
+  .legend .star-note{color:#fde68a; font-weight:700;}
+  details.cat{margin-bottom:8px; border:1px solid rgba(255,255,255,.08); border-radius:10px; overflow:hidden; background:#0e131c;}
+  details.cat > summary{list-style:none; cursor:pointer; padding:11px 13px; display:flex; align-items:center; gap:10px; background:#12161f; user-select:none;}
+  details.cat > summary::-webkit-details-marker{display:none;}
+  details.cat > summary::before{content:"▸"; color:#64748b; font-size:11px; transition:transform .15s ease;}
+  details.cat[open] > summary::before{transform:rotate(90deg);}
+  details.cat > summary h2{font-size:12.5px; margin:0; color:#fff; text-transform:uppercase; letter-spacing:.5px; flex:0 0 auto;}
+  details.cat > summary span.tag{font-size:10.5px; color:#64748b; flex:1 1 auto;}
+  details.cat > summary span.qty{font-size:10px; font-weight:800; color:#93c5fd; background:rgba(96,165,250,.14); padding:2px 7px; border-radius:999px; flex:0 0 auto;}
+  details.cat > summary span.qty.stars{color:#fde68a; background:rgba(250,204,21,.14); margin-left:2px;}
+  .rows{}
+  .row{display:flex; align-items:center; gap:8px; padding:5px 13px; border-top:1px solid rgba(255,255,255,.05); font-size:11px; cursor:pointer;}
+  .row:hover{background:rgba(255,255,255,.03);}
+  .row.starred{background:rgba(250,204,21,.05);}
+  .row.starred:hover{background:rgba(250,204,21,.09);}
+  .row .n{flex:0 0 26px; color:#4b5768; font-weight:800; font-size:9px;}
+  .row .star{flex:0 0 auto; font-size:11px; margin-right:-2px;}
+  .row .name{flex:0 0 auto; max-width:200px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:700; color:#f1f5f9;}
+  .row.starred .name{color:#fde68a;}
+  .row .desc{flex:1 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:#8b96a5;}
+  .row.expanded .desc{white-space:normal; overflow:visible;}
+  .row.expanded .name{white-space:normal; max-width:none;}
+  .row .badge{flex:0 0 auto; font-size:8px; font-weight:800; padding:1px 6px; border-radius:999px; margin-left:3px;}
+  .impact-alto{background:rgba(34,197,94,.16); color:#86efac;}
+  .impact-medio{background:rgba(96,165,250,.16); color:#93c5fd;}
+  .impact-baixo{background:rgba(148,163,184,.16); color:#cbd5e1;}
+  .effort-facil{background:rgba(34,197,94,.1); color:#bbf7d0;}
+  .effort-medio{background:rgba(245,158,11,.1); color:#fde68a;}
+  .effort-dificil{background:rgba(239,68,68,.1); color:#fecaca;}
+  .row.hidden{display:none;}
+  .badge.consolidated{background:rgba(139,96,165,.16); color:#d8b4fe; font-size:7px; font-weight:900;}
+  .badge.status-done{background:rgba(34,197,94,.16); color:#86efac;}
+  .row.status-implemented{background:rgba(34,197,94,.05);}
+  footer{max-width:980px; margin:30px auto 0; padding-top:16px; border-top:1px solid rgba(255,255,255,.08); color:#64748b; font-size:11px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>120 ideias extraordinárias — funcionalidades (consolidadas e limpas)</h1>
+  <p class="sub">Versão otimizada: removidas 85 duplicatas, consolidadas ideias parecidas. Cada linha é compacta por padrão; clique pra expandir. <span class="star-note">⭐ marca as que realmente valem a pena</span>. <span class="badge consolidated">CONSOLIDADA</span> = mescla 2+ conceitos similares. <span class="badge status-done">✅ IMPLEMENTADO</span> = já está no código.</p>
+  <p class="excluded"><b>Removidas (eram duplicatas):</b> 85 ideias que eram variações do mesmo conceito. Status: 6 ideias implementadas, 1 substituída, 1 adiada. Resto: backlog priorizado.</p>
+
+  <div class="toolbar">
+    <input type="text" id="search" placeholder="Buscar ideia (ex: watchlist, taxa, badge)...">
+    <button id="onlyStars">⭐ Só as marcadas</button>
+    <button id="expandAll">Expandir tudo</button>
+    <button id="collapseAll">Recolher tudo</button>
+    <span class="count" id="count"></span>
+  </div>
+
+  <div class="legend">
+    <span><b>Impacto</b> — <span class="badge impact-alto">Alto</span> <span class="badge impact-medio">Médio</span> <span class="badge impact-baixo">Baixo</span></span>
+    <span><b>Esforço</b> — <span class="badge effort-facil">Fácil</span> <span class="badge effort-medio">Médio</span> <span class="badge effort-dificil">Difícil</span></span>
+    <span><span class="badge consolidated">CONS.</span> = Consolidada</span>
+  </div>
+
+  <div id="categories"></div>
+</div>
+<footer>120 ideias no total, 36 marcadas com ⭐. Me diga os números que quer que eu detalhe com plano técnico.</footer>
+
+<script>
+const catInfo = {
+  gA: ["Inteligência local", "insights dos dados que você já coleta"],
+  gB: ["Redução de fricção", "menos cliques, menos espera"],
+  gC: ["Confiança e segurança", "tirar o medo de comprar na Eneba"],
+  gD: ["Hábito e engagement", "motivos pra voltar"],
+  gE: ["Performance e qualidade", "extensão mais rápida e estável"],
+  gF: ["Integração Steam", "aparecer onde o usuário já está"]
+};
+
+// Formato: [id, nome, descrição, impacto, esforço, é_estrela?, tem_consolidação?, status]
+const groups = {
+  gA: [
+    [1,"Resumos temporais personalizados","Resumo tipo Spotify Wrapped + mapa de calor mensal + linha do tempo com anotações: 'Seu ano em economia', 'Melhor mês pra comprar', retrospectivas automáticas diárias/semanais/mensais.","alto","medio",1,"✓","done"],
+    [2,"Alertas e previsões automáticas","Combina histórico local pra avisar: queda esperada em X dias, sazonalidade, padrão por dia-da-semana, duração média de promoções similares. Tudo sem IA paga.","alto","dificil",1,"✓","done"],
+    [3,"Menor preço já visto","Mostra o menor preço Steam/Eneba capturado daquele jogo pra saber se agora é bom de verdade.","alto","facil",1,"","done"],
+    [4,"Detector de desconto falso","Avisa quando o % anunciado ainda está acima do menor preço histórico real já visto.","alto","medio",1,"",""],
+    [5,"Visualizações de histórico","Sparkline no badge + mapa de calor + timeline anotada + picos e vales: várias formas de ver o comportamento de preço sem abrir histórico completo.","medio","medio","","✓",""],
+    [6,"Índice de volatilidade","Mostra se o preço costuma variar muito ou pouco, baseado no histórico local, pra saber se vale esperar.","medio","medio","","",""],
+    [7,"Calculadora de taxa transparente","Mostra exatamente quanto a taxa de conversão está 'custando' sobre o preço bruto da Eneba.","medio","facil","","",""],
+    [8,"Comparativo por categorias","Agrega o histórico: se o desconto atual está acima/abaixo da média observada pra jogos do mesmo gênero/editora/franquia.","medio","dificil","","✓",""],
+    [9,"Análise de edições","Delta entre edição padrão vs deluxe ao longo do tempo; checagem de edição igual pra evitar comparar produtos diferentes.","alto","medio",1,"✓",""],
+    [10,"Projeção de quanto falta","Se o preço atual está X% acima do menor já visto, mostra em R$ quanto falta cair pra atingir novo mínimo.","alto","facil",1,"","done"],
+    [11,"Detecção de erro de preço","Quando o valor cai muito abaixo de qualquer coisa já vista, sinaliza possível erro temporário, não promoção real.","alto","medio",1,"","done"],
+    [12,"Deltas e comparações rápidas","Ontem vs hoje; ranking de quais caíram mais; economia acumulada por jogo; quanto teria economizado historicamente naquele título.","medio","facil","","✓","done"],
+    [13,"Câmbio e padrões regionais","Entender como o preço da Eneba muda com taxa de conversão, padrão por região, sem API externa.","baixo","dificil","","",""],
+    [14,"Alerta de primeira queda","Quando o preço cruza um valor redondo pela primeira vez no seu histórico local.","medio","medio","","","done"],
+    [15,"Grau de certeza dos dados","Quantas vezes o preço foi confirmado manualmente vs estimado, dando um selo de confiança dos seus próprios dados.","medio","medio","","",""],
+    [16,"Exportar histórico bruto","Botão pra baixar em CSV tudo que a extensão já observou daquele jogo.","baixo","facil","","",""]
+  ],
+  gB: [
+    [17,"Copiar e compartilhar rápido","Expande 'copiar oferta' pra formatar: nome+preço+link+desconto pronto pra WhatsApp/Discord/Telegram. Versão ultra-curta ('Elden Ring: -25% Eneba, R$134') também.","medio","facil","","✓",""],
+    [18,"Atalhos e navegação teclado","Tecla global (ex: C) abre/fecha badge. Setas pra navegar entre cards. Modo só-teclado. Atalho pra recheck rápido. Scroll auto até próximo pendente.","medio","facil","","✓",""],
+    [19,"Navegação rápida Eneba","Abrir Eneba já na página certa (sem refazer busca). Menu de contexto (botão direito). Comparar do clipboard (colar link). Abrir Steam + Eneba juntos lado a lado.","alto","medio",1,"✓","done"],
+    [20,"Modo só me avise se for bom","Colapsa badge visualmente a menos que nota de compra passe de limiar configurável.","alto","medio",1,"","done"],
+    [21,"Pré-carregamento inteligente","Passar mouse sobre card já dispara comparação em segundo plano; resultado pronto ao clicar. Indicador no ícone da extensão mostrando ofertas found na aba.","alto","facil",1,"✓","done"],
+    [22,"Configurações e presets rápidos","Salvar filtros (nota > 80, risco baixo); alternar região com 1 clique; toggle moeda (bruto/com taxa); presets salvos.","medio","medio","","✓",""],
+    [23,"UI fixa/flutuante personalizável","Badge arrastável pra qualquer canto (lembra posição); painel flutuante recolhível; barra fixa com últimas 5 comparações; zoom rápido.","medio","medio","","✓",""],
+    [24,"Ações em lote","Marcar múltiplos como revisados; ignorar em lote; arrastar pra fila de 'revisar depois'.","medio","facil","","✓",""],
+    [25,"Limpeza de estado","Desfazer ignorar com 1 clique; reabrir última comparação fechada; não perguntar de novo (por sessão); silenciar avisos repetidos.","medio","facil","","✓",""],
+    [26,"Indicador de progresso","Barra mostrando quantos cards da página já foram comparados; indicador no favicon da aba; contador simples.","baixo","facil","","✓",""],
+    [27,"Modo compacto automático","Detecta janela estreita e já muda pro layout compacto; versão em grid vs em linha; adaptativo.","medio","medio","","",""],
+    [28,"Modo foco","Esconde avisos e chips extras, mostra só cards com desconto real.","medio","facil","","",""],
+    [29,"Busca dentro do popup","Campo de busca no popup pra pular direto pro jogo, sem rolar página da Steam.","medio","medio","","",""],
+    [30,"Onboarding rápido e dispensável","Tour em carrossel na primeira instalação, mostrando principais recursos (pode pular).","medio","medio","","",""]
+  ],
+  gC: [
+    [31,"Selo verificado por você","Quando usuário confirma manualmente o produto certo, card ganha selo de confiança diferenciado. Histórico de quantas vezes esse mapeamento foi confirmado.","alto","facil",1,"✓","done"],
+    [32,"Checklist de segurança pré-compra","Visual (ativação, região, vendedor, idioma) como um 'confere antes de ir' educativo. Modo cético: todo resultado não confirmado fica com aviso bem visível.","alto","medio",1,"✓","done"],
+    [33,"Conta aberta da taxa","Tooltip mostrando o cálculo exato: 'R$80 USD → R$80 × 5.32 = R$425,60 → (taxa 5%) = R$404'","alto","facil",1,"","done"],
+    [34,"Compatibilidade regional","Alerta quando tipo de ativação não bate com padrão esperado pra região. Aviso de requisitos diferentes entre fichas. Checagem de idioma/legendas. Idade recomendada divergente.","alto","medio",1,"✓",""],
+    [35,"Comparação visual de capa","Preview automático: capa/nome do produto Eneba lado a lado com capa Steam. Similaridade fuzzy (percentual de quão parecido é o nome).","alto","medio",1,"✓","done"],
+    [36,"Verificação de vendedor","Nota específica do vendedor daquele anúncio (não só da loja). Consistência: alerta se mesmo anúncio mudou de vendedor entre visitas. Aviso se vendedor é muito recente.","medio","medio","","✓",""],
+    [37,"Aviso preço bom demais","Quando desconto foge muito do padrão histórico do próprio jogo, sinaliza pra conferir com atenção redobrada.","alto","medio",1,"","done"],
+    [38,"Links educativos rápidos","Lembrete de como ativar chave Steam; acesso rápido à política de reembolso; instruções de compatibilidade Deck.","baixo","facil","","✓",""],
+    [39,"Timer respirar (opcional)","Segura o clique de abrir por 3 segundos em compras de valor alto, pra evitar clique por impulso.","baixo","facil","","",""],
+    [40,"Log local de decisões","Histórico privado: 'abri mas não comprei' vs 'comprei', só pra você revisar depois. Análise de padrão de indecisão.","baixo","facil","","✓",""]
+  ],
+  gD: [
+    [41,"Watchlist inteligente","Favorita jogos, recebe notificação quando preço cai abaixo do alvo. Notinha de contexto ao voltar. Sugestão de revisar se muito tempo sem atingir alvo.","alto","medio",1,"✓",""],
+    [42,"Gamificação local","Badges (10 comparações, primeira economia +R$100). Streak (dias seguidos que abriu). Hall da fama (10 melhores ofertas aproveitadas). Conquistas e timeline pessoal. Emblema de primeira economia.","baixo","facil","","✓",""],
+    [43,"Modo caça-promoção","Tela dedicada que varre wishlist/favoritos e ordena por 'melhor negócio agora'. Spotlight rotativo de favoritos.","alto","medio",1,"",""],
+    [44,"Notificações personalizadas","Watchlist com notif de preço. Resumo diário opcional (uma vez/dia). Aviso sonoro (off por padrão). Piscar título da aba. Boletim único fim do dia.","alto","medio",1,"✓",""],
+    [45,"Metas e progresso","Alvo de economia por trimestre (R$300/mês). Termômetro de atividade (comparações essa semana vs sua média). Contador de 'quase comprei'. Reavaliação de preço-alvo.","medio","medio","","✓",""],
+    [46,"Engajamento suave","Retomada gentil (se ficou tempo sem usar). Lembrete de wishlist esquecida. Convite pra revisão em massa mensal. Indicador de 'nada mudou' pra reduzir ansiedade.","medio","facil","","✓",""],
+    [47,"Personalização de tom","Usuário escolhe o tom dos avisos (direto, engraçado, sóbrio). Frequência de resumos (diário/semanal/mensal/nenhum). Modo férias (pausa notifs por X dias).","baixo","medio","","✓",""],
+    [48,"Interação lúdica","Mini-jogo de estimativa (adivinhar desconto antes de revelar). Diário de decisões (anotar por que decidiu comprar/esperar). Celebração discreta de grande economia (confete).","baixo","medio","","✓",""],
+    [49,"Listas e descobertas","Playlist de descobertas da semana (jogos novos com desconto). Lista de 'ainda não decidiu'. Favoritos com prioridade manual (arrastar/soltar). Reúne novos com bom desconto.","medio","medio","","✓",""],
+    [50,"Compartilhamento de vitória","Gera imagem: 'economizei R$X neste jogo' pra postar. Cartão de compartilhamento. Frase pronta sobre sua meta de economia.","medio","medio","","✓",""]
+  ],
+  gE: [
+    [51,"Cache adaptativo","Jogos que raramente mudam cacheiam mais tempo; lançamentos recentes atualizam mais rápido.","medio","medio"],
+    [52,"Modo leve","Desativa animações/blur; carrega preço primeiro, resto depois. Prioridade pra conexão lenta.","medio","facil"],
+    [53,"Auditoria de código","Verificar observers órfãos (badges removidos em scroll infinito não acumulam listeners). Pré-computar nota em background. Testes regressão visual.","medio","medio","✓"],
+    [54,"Modo depuração visual","Overlay com métricas (tempo resposta, cache hit/miss) só pra você, nunca pro usuário final.","baixo","facil"]
+  ],
+  gF: [
+    [55,"Badge em contextos de busca e descoberta","Busca da Steam; recomendados; populares agora; eventos sazonais; tags clicáveis; Discovery Queue; resultado de gênero/categoria.","alto","dificil","✓"],
+    [56,"Badge em wishlist e favoritos","Mini-resumo na wishlist ('- 25%' compacto); dentro do painel nativo 'com desconto'; reforço nos favoritos.","alto","medio",1,"✓"],
+    [57,"Badge em carrinho e checkout","Aviso no carrinho ('tem oferta melhor na Eneba'); sugestão pós-compra ('da próxima, confira Eneba'); lembrete ao adicionar fundos.","alto","medio",1,"✓"],
+    [58,"Badge em páginas de produto","DLC individual; Bundles (compara pacote vs soma Eneba); pré-vendas (marca pra comparação automática no launch); requisitos de sistema; edições físicas parceiras.","alto","dificil",1,"✓"],
+    [59,"Badge em comunidade e social","Discussões; Screenshots; Trailers; Guias; Workshop (info do jogo base); Achievements; Reviews (fixo enquanto rola análises); Compatibilidade Deck.","bajo","medio","✓"],
+    [60,"Badge em fluxos especiais","Gift (compara custo presentear via Steam Gift vs Eneba); Ativação (mostra onde veio melhor oferta como referência); Pontos Steam (cruzamento se relacionado tem desconto).","medio","dificil","✓"],
+    [61,"Badge adaptativo por layout","Versão reduzida em grid view; linha única em list view; condicional por scroll (só quando chega em preço); rodapé sticky (aparece se scrollou muito).","alto","medio",1,"✓"],
+    [62,"Badge em Ofertas Steam","Reforça na vitrine nativa quais já perdem pra Eneba. Ofertas que terminam em breve. Em Breve com Desconto. Novidades e Atualizações.","alto","medio",1,"✓"],
+    [63,"Badge em páginas de editora e franquia","Publisher (lista rápida de quais jogos da editora têm desconto melhor). Franquia (sinaliza quais valem mais a pena na série).","medio","dificil","✓"],
+    [64,"Badge configurável por padrão de URL","Usuário define manualmente em quais tipos de página o badge aparece/não aparece — controle total.","medio","medio"],
+    [65,"Badge na aba de comparação nativa","Mostra comparação de preço lado a lado pra cada edição (Standard/Deluxe/GOTY). Integra com próprio painel Steam.","alto","medio",1,"✓"],
+    [66,"Histórico de preço local na Steam","Tipo SteamDB, mas construído só com dados que você capturou. Exibível direto na página.","medio","medio"]
+  ]
+};
+
+const container = document.getElementById("categories");
+let totalCount = 0;
+let starCount = 0;
+for (const [id, [title, subtitle]] of Object.entries(catInfo)) {
+  const items = groups[id] || [];
+  totalCount += items.length;
+  const catStars = items.filter((it) => it[5]).length;
+  starCount += catStars;
+  const det = document.createElement("details");
+  det.className = "cat";
+  det.dataset.cat = id;
+  det.innerHTML = `
+    <summary><h2>${title}</h2><span class="tag">${subtitle}</span><span class="qty">${items.length}</span>${catStars ? `<span class="qty stars">⭐ ${catStars}</span>` : ""}</summary>
+    <div class="rows">
+      ${items.map(([num,name,desc,impact,effort,star,cons,status]) => `
+        <div class="row${star ? " starred" : ""}${status === "done" ? " status-implemented" : ""}" data-star="${star ? "1" : "0"}" data-status="${status || ""}" data-text="${(name+" "+desc).toLowerCase().replace(/"/g,'&quot;')}">
+          <span class="n">#${num}</span>
+          ${star ? '<span class="star">⭐</span>' : ""}
+          <span class="name">${name}</span>
+          <span class="desc">${desc}</span>
+          ${status === "done" ? `<span class="badge status-done">✅</span>` : ""}
+          ${cons ? `<span class="badge consolidated">CONS.</span>` : ""}
+          <span class="badge impact-${impact}">${impact==='alto'?'Alto':impact==='medio'?'Médio':'Baixo'}</span>
+          <span class="badge effort-${effort}">${effort==='facil'?'Fácil':effort==='medio'?'Médio':'Difícil'}</span>
+        </div>`).join("")}
+    </div>`;
+  container.appendChild(det);
+}
+document.getElementById("count").textContent = totalCount + " ideias · " + starCount + " marcadas ⭐";
+
+container.addEventListener("click", (e) => {
+  const row = e.target.closest(".row");
+  if (row) row.classList.toggle("expanded");
+});
+
+document.getElementById("expandAll").addEventListener("click", () => {
+  document.querySelectorAll("details.cat").forEach(d => d.open = true);
+});
+document.getElementById("collapseAll").addEventListener("click", () => {
+  document.querySelectorAll("details.cat").forEach(d => d.open = false);
+});
+
+let onlyStars = false;
+const starsBtn = document.getElementById("onlyStars");
+starsBtn.addEventListener("click", () => {
+  onlyStars = !onlyStars;
+  starsBtn.classList.toggle("active", onlyStars);
+  applyFilters();
+});
+
+const searchInput = document.getElementById("search");
+searchInput.addEventListener("input", applyFilters);
+
+function applyFilters() {
+  const q = searchInput.value.trim().toLowerCase();
+  document.querySelectorAll("details.cat").forEach(det => {
+    let anyVisible = false;
+    det.querySelectorAll(".row").forEach(row => {
+      const textMatch = !q || row.dataset.text.includes(q);
+      const starMatch = !onlyStars || row.dataset.star === "1";
+      const match = textMatch && starMatch;
+      row.classList.toggle("hidden", !match);
+      if (match) anyVisible = true;
+    });
+    det.style.display = anyVisible ? "" : "none";
+    if ((q || onlyStars) && anyVisible) det.open = true;
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Mockups v2 — Card Eneba x Steam</title>
+<style>
+  :root{
+    --good:#22c55e; --good-bg:rgba(34,197,94,.22); --good-text:#86efac;
+    --review:#f59e0b; --review-bg:rgba(245,158,11,.24); --review-text:#fcd34d;
+    --steam:#60a5fa; --steam-bg:rgba(96,165,250,.16); --steam-text:#7dd3fc;
+    --eneba:#fbbf24; --eneba-bg:rgba(245,158,11,.16); --eneba-text:#fde68a;
+    --bg:#0a0e16;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0; padding:0 0 90px; background:var(--bg); font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif; color:#e5e7eb;}
+  .hero{padding:36px 24px 18px; max-width:1200px; margin:0 auto;}
+  .hero h1{font-size:24px; margin:0 0 6px;}
+  .hero p{color:#94a3b8; font-size:13px; margin:0 0 18px; max-width:760px; line-height:1.5;}
+  .toc{position:sticky; top:0; z-index:50; background:rgba(10,14,22,.88); backdrop-filter:blur(10px); border-bottom:1px solid rgba(255,255,255,.08); padding:10px 24px; display:flex; gap:6px; flex-wrap:wrap; font-size:11px;}
+  .toc a{color:#9db4d1; text-decoration:none; padding:5px 9px; border-radius:999px; background:rgba(255,255,255,.05); white-space:nowrap;}
+  .toc a:hover{background:rgba(255,255,255,.12); color:#fff;}
+  .toc .sep{width:1px; background:rgba(255,255,255,.12); margin:0 4px;}
+  .wrap{max-width:1200px; margin:0 auto; padding:0 24px;}
+  .group-title{font-size:12px; font-weight:800; letter-spacing:1.2px; text-transform:uppercase; color:#64748b; margin:46px 0 4px; padding-top:20px; border-top:1px solid rgba(255,255,255,.06);}
+  .group-sub{color:#64748b; font-size:12.5px; margin:0 0 22px;}
+  .section{margin-bottom:44px; scroll-margin-top:56px;}
+  .section-head{display:flex; align-items:baseline; gap:10px; margin-bottom:14px; flex-wrap:wrap;}
+  .section-head h2{font-size:15px; margin:0; color:#fff;}
+  .section-head span{font-size:11.5px; color:#94a3b8;}
+  .stage{
+    position:relative; width:300px; height:194px; border-radius:10px; overflow:hidden;
+    background:linear-gradient(135deg,#2b3a55,#1a2436 60%,#101827);
+    box-shadow:0 10px 24px rgba(0,0,0,.4);
+  }
+  .stage::after{content:""; position:absolute; inset:0; background:repeating-linear-gradient(120deg,rgba(255,255,255,.03) 0 2px,transparent 2px 26px);}
+  .stage .fake-title{position:absolute; left:10px; bottom:10px; z-index:1; font-size:12px; font-weight:700; color:rgba(255,255,255,.55);}
+  .anchor{position:absolute; top:8px; right:8px; z-index:5;}
+  footer{max-width:1200px; margin:0 auto; padding:30px 24px 0; color:#64748b; font-size:11.5px; border-top:1px solid rgba(255,255,255,.08);}
+
+  /* ---------- shared bits ---------- */
+  .rating-row{display:flex; align-items:center; gap:5px; font-size:8.5px; font-weight:700;}
+  .rating-dot{width:6px; height:6px; border-radius:50%; background:var(--good); flex:0 0 auto;}
+  .pill{display:inline-flex; align-items:center; gap:3px; padding:2px 6px; border-radius:5px; font-weight:800;}
+
+  /* ================= ATUAL (fiel + rating adicionado) ================= */
+  .cur-badge{width:230px; overflow:hidden; border:1px solid rgba(74,222,128,.72); border-radius:10px; background:rgba(17,62,43,.97); color:#fff; box-shadow:0 8px 24px rgba(0,0,0,.38); font-size:12px; line-height:1.2; backdrop-filter:blur(6px);}
+  .cur-rating{display:flex; align-items:center; gap:5px; padding:6px 8px 0; color:#bbf7d0; font-size:8px; font-weight:700;}
+  .cur-rating b{color:#fff; font-size:9px;}
+  .cur-price-compare{display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:4px; padding:5px 7px 4px;}
+  .cur-shop{display:flex; align-items:center; justify-content:space-between; gap:5px; min-width:0; border:0; background:transparent; color:#fff; font:inherit; padding:0;}
+  .cur-shop span{flex:0 0 auto; padding:3px 5px; border-radius:5px; font-size:7px; font-weight:900; letter-spacing:.35px;}
+  .cur-shop strong{min-width:0; overflow:hidden; font-size:10px; text-overflow:ellipsis; white-space:nowrap;}
+  .cur-shop.steam span{background:var(--steam-bg); color:var(--steam-text);}
+  .cur-shop.eneba{color:var(--eneba-text);}
+  .cur-shop.eneba span{background:var(--eneba-bg); color:var(--eneba);}
+  .cur-vs{color:#7f8dab; font-size:8px; text-align:center;}
+  .cur-savings{display:flex; align-items:center; gap:6px; margin:0 6px; padding:5px 7px; border-radius:6px; background:rgba(34,197,94,.11); color:var(--good-text);}
+  .cur-savings-text{flex:1 1 auto; min-width:0; overflow:hidden; font-size:9px; font-weight:800; text-overflow:ellipsis; white-space:nowrap;}
+  .cur-score{display:inline-flex; align-items:center; gap:3px; padding:2px 6px; border-radius:5px; font-weight:800; background:var(--good-bg); color:var(--good-text); font-size:9px;}
+  .cur-score small{font-size:7px; opacity:.8;}
+  .cur-risk{flex:0 0 auto; display:grid; place-items:center; width:15px; height:15px; border-radius:50%; background:var(--review-bg); color:var(--review-text); font-size:9px;}
+  .cur-gap{display:block; margin:2px 6px 0; height:3px; border-radius:999px; background:rgba(148,163,184,.16); overflow:hidden;}
+  .cur-gap b{display:block; height:100%; border-radius:999px; background:var(--good);}
+  .cur-actions{display:grid; grid-template-columns:1.1fr .8fr .9fr; gap:0; border-top:1px solid rgba(255,255,255,.08); margin-top:5px;}
+  .cur-actions button{min-width:0; min-height:23px; padding:3px 2px; overflow:hidden; color:#cbd5e1; font-size:7px; text-overflow:ellipsis; white-space:nowrap; border:0; background:transparent; border-left:1px solid rgba(255,255,255,.08); cursor:pointer; font-weight:750;}
+  .cur-actions button:first-child{border-left:0;}
+  .cur-actions button:hover{background:rgba(255,255,255,.09); color:#fff;}
+
+  .badge{width:244px; border-radius:12px; overflow:hidden; font-size:12px;}
+
+  /* ================= A — Glass Minimal ================= */
+  .a-badge{background:rgba(20,26,38,.72); border:1px solid rgba(255,255,255,.14); box-shadow:0 12px 30px rgba(0,0,0,.45); backdrop-filter:blur(14px) saturate(140%); color:#f1f5f9;}
+  .a-head{display:flex; align-items:center; justify-content:space-between; padding:10px 12px 6px;}
+  .a-vendor{font-size:9px; font-weight:800; letter-spacing:.6px; color:#94a3b8;}
+  .a-ribbon{font-size:9.5px; font-weight:800; padding:3px 8px; border-radius:999px; background:rgba(34,197,94,.18); color:var(--good-text);}
+  .a-rating{display:flex; align-items:center; gap:5px; padding:0 12px 8px; font-size:8.5px; color:#a3e4b8;}
+  .a-rating b{color:#fff;}
+  .a-prices{display:flex; align-items:center; gap:10px; padding:0 12px 10px;}
+  .a-price-col{flex:1; min-width:0;}
+  .a-price-col .lbl{font-size:8.5px; font-weight:700; letter-spacing:.4px; color:#7f8dab; margin-bottom:2px;}
+  .a-price-col .val{font-size:15px; font-weight:800; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .a-price-col.win .val{color:var(--good-text);}
+  .a-arrow{color:#475569; font-size:13px;}
+  .a-savings{margin:0 12px 10px; padding:8px 10px; border-radius:9px; background:rgba(34,197,94,.09); border:1px solid rgba(34,197,94,.22); display:flex; align-items:center; justify-content:space-between; gap:8px;}
+  .a-savings .txt{font-size:10px; font-weight:700; color:var(--good-text);}
+  .a-score{display:flex; align-items:baseline; gap:2px; font-weight:800; color:#fff; font-size:12px;}
+  .a-score small{font-size:8px; color:#94a3b8; font-weight:600;}
+  .a-actions{display:flex; border-top:1px solid rgba(255,255,255,.08);}
+  .a-actions button{flex:1; padding:9px 4px; border:0; background:transparent; color:#cbd5e1; font-size:9.5px; font-weight:700; cursor:pointer;}
+  .a-actions button + button{border-left:1px solid rgba(255,255,255,.08);}
+  .a-actions button:hover{background:rgba(255,255,255,.07); color:#fff;}
+
+  /* ================= B — Steam Native ================= */
+  .b-badge{background:#1b2838; border:1px solid #2a3f5a; box-shadow:0 8px 20px rgba(0,0,0,.5); color:#c6d4df;}
+  .b-top{display:flex; align-items:center; gap:6px; padding:8px 10px; background:linear-gradient(90deg,#1b2838,#223549);}
+  .b-logo{font-size:9px; font-weight:900; letter-spacing:.5px; color:#66c0f4; background:#0f1923; padding:3px 6px; border-radius:4px;}
+  .b-tag{margin-left:auto; font-size:9px; font-weight:800; color:#a4d007; background:rgba(164,208,7,.14); padding:2px 7px; border-radius:3px;}
+  .b-rating{display:flex; align-items:center; gap:6px; padding:0 10px 7px; font-size:8.5px; color:#9fc6de;}
+  .b-rating-bar{flex:1; height:5px; border-radius:999px; background:rgba(255,255,255,.08); overflow:hidden;}
+  .b-rating-bar b{display:block; height:100%; background:#66c0f4;}
+  .b-deal{padding:2px 10px 9px; display:flex; align-items:center; gap:10px;}
+  .b-discount{background:#4c6b22; color:#beee11; font-size:15px; font-weight:800; padding:6px 8px; border-radius:3px; line-height:1;}
+  .b-prices2{display:flex; flex-direction:column; gap:1px;}
+  .b-prices2 .old{color:#7d8894; text-decoration:line-through; font-size:10px;}
+  .b-prices2 .new{color:#a4d007; font-size:15px; font-weight:800;}
+  .b-compare{margin:0 10px 9px; padding:7px 8px; border-radius:4px; background:rgba(102,192,244,.08); border:1px solid rgba(102,192,244,.18); font-size:10px; color:#9fc6de; display:flex; justify-content:space-between; align-items:center;}
+  .b-compare b{color:#66c0f4;}
+  .b-actions{display:flex; border-top:1px solid #2a3f5a;}
+  .b-actions button{flex:1; padding:8px 4px; border:0; background:#16202c; color:#8f9ba8; font-size:9.5px; font-weight:700; cursor:pointer;}
+  .b-actions button + button{border-left:1px solid #2a3f5a;}
+  .b-actions button:hover{background:#1e2f40; color:#e6f3fb;}
+
+  /* ================= C — Spotlight Ring ================= */
+  .c-badge{background:#161b26; border:1px solid rgba(34,197,94,.35); box-shadow:0 10px 26px rgba(0,0,0,.45); position:relative;}
+  .c-accent{position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--good);}
+  .c-inner{padding:12px 12px 10px 16px;}
+  .c-row{display:flex; align-items:center; gap:12px;}
+  .c-ring{width:44px; height:44px; border-radius:50%; flex:0 0 auto; display:grid; place-items:center; background:conic-gradient(var(--good) 0 82%, rgba(255,255,255,.08) 82% 100%);}
+  .c-ring-inner{width:34px; height:34px; border-radius:50%; background:#161b26; display:grid; place-items:center; font-size:11px; font-weight:800; color:#fff;}
+  .c-ring-inner small{display:block; font-size:6.5px; color:#94a3b8; font-weight:600;}
+  .c-main{min-width:0;}
+  .c-winner{font-size:9px; font-weight:800; color:var(--good-text); letter-spacing:.3px; margin-bottom:2px;}
+  .c-price{font-size:16px; font-weight:800; color:#fff;}
+  .c-sub{font-size:9.5px; color:#94a3b8; margin-top:1px;}
+  .c-sub s{color:#64748b;}
+  .c-rating{font-size:8.5px; color:#94a3b8; margin-top:5px;}
+  .c-rating b{color:#e2e8f0;}
+  .c-actions{display:flex; border-top:1px solid rgba(255,255,255,.07); margin-top:10px;}
+  .c-actions button{flex:1; padding:8px 4px; border:0; background:transparent; color:#9aa5b1; font-size:9.5px; font-weight:700; cursor:pointer;}
+  .c-actions button + button{border-left:1px solid rgba(255,255,255,.07);}
+  .c-actions button:hover{background:rgba(255,255,255,.06); color:#fff;}
+
+  /* ================= D — Compact Chip ================= */
+  .d-badge{width:214px; background:rgba(15,20,30,.92); border:1px solid rgba(255,255,255,.1); border-radius:999px; box-shadow:0 6px 16px rgba(0,0,0,.4); display:flex; align-items:center; gap:0; padding:4px;}
+  .d-logo{font-size:8px; font-weight:900; color:#66c0f4; background:#0f1923; padding:5px 7px; border-radius:999px; flex:0 0 auto;}
+  .d-mid{flex:1; min-width:0; padding:0 8px; display:flex; flex-direction:column; align-items:center; line-height:1.1;}
+  .d-mid .price{font-size:12px; font-weight:800; color:#fff;}
+  .d-mid .save{font-size:8px; font-weight:700; color:var(--good-text);}
+  .d-expand{flex:0 0 auto; width:26px; height:26px; border-radius:50%; border:0; background:rgba(255,255,255,.08); color:#e2e8f0; font-size:11px; cursor:pointer; display:grid; place-items:center;}
+  .d-expand:hover{background:rgba(255,255,255,.16);}
+  .d-panel{width:214px; margin-top:6px; background:rgba(15,20,30,.92); border:1px solid rgba(255,255,255,.1); border-radius:12px; padding:9px 10px; font-size:9.5px; color:#cbd5e1; display:none;}
+  .d-panel.open{display:block;}
+  .d-panel .line{display:flex; justify-content:space-between; margin-bottom:5px;}
+  .d-panel .line:last-child{margin-bottom:0;}
+
+  /* =========================================================================
+     10 MOCKUPS "EXTRAORDINÁRIOS" — E1..E10
+     ========================================================================= */
+  @keyframes spin{to{transform:rotate(360deg);}}
+  @keyframes shimmer{0%{background-position:-150% 0;}100%{background-position:250% 0;}}
+  @keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-3px);}}
+  @keyframes pulseGlow{0%,100%{opacity:.55;}50%{opacity:1;}}
+
+  .ebadge{width:252px; border-radius:16px; overflow:hidden; font-size:12px; position:relative;}
+  .estat{display:flex; align-items:center; gap:4px; font-size:8px; font-weight:700;}
+  .estat b{font-size:9px;}
+
+  /* ---------- E1 Aurora Glass ---------- */
+  .e1{background:rgba(15,20,32,.6); border:1px solid rgba(255,255,255,.16); box-shadow:0 18px 40px rgba(0,0,0,.5); backdrop-filter:blur(18px) saturate(160%);}
+  .e1::before{content:""; position:absolute; top:-60%; left:-30%; width:220%; height:220%; background:conic-gradient(from 0deg,#22c55e,#60a5fa,#a855f7,#fbbf24,#22c55e); filter:blur(38px); opacity:.35; animation:spin 14s linear infinite; z-index:0;}
+  .e1-body{position:relative; z-index:1;}
+  .e1-top{display:flex; align-items:center; justify-content:space-between; padding:12px 14px 8px;}
+  .e1-logo{font-size:9px; font-weight:900; letter-spacing:1px; color:#dbeafe;}
+  .e1-badge{font-size:8.5px; font-weight:800; padding:3px 8px; border-radius:999px; background:rgba(255,255,255,.12); color:#fff; display:flex; align-items:center; gap:4px;}
+  .e1-ring{position:absolute; top:8px; right:8px; width:38px; height:38px; border-radius:50%; background:conic-gradient(#4ade80 0 86%, rgba(255,255,255,.14) 86% 100%); display:grid; place-items:center; z-index:2; box-shadow:0 0 14px rgba(74,222,128,.45);}
+  .e1-ring i{width:30px; height:30px; border-radius:50%; background:#141a28; display:grid; place-items:center; font-style:normal; font-size:10px; font-weight:800; color:#fff;}
+  .e1-price{padding:0 14px 4px;}
+  .e1-price .big{font-size:22px; font-weight:900; color:#fff; letter-spacing:-.5px;}
+  .e1-price .small{font-size:10px; color:#94a3b8; text-decoration:line-through; margin-left:6px;}
+  .e1-stats{display:flex; gap:10px; padding:2px 14px 10px; color:#c7d2e0;}
+  .e1-sweep{position:relative; margin:0 14px 10px; padding:8px 10px; border-radius:10px; overflow:hidden; background:rgba(34,197,94,.12); border:1px solid rgba(74,222,128,.3); color:#bbf7d0; font-size:10px; font-weight:800;}
+  .e1-sweep::after{content:""; position:absolute; inset:0; background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%); background-size:200% 100%; animation:shimmer 3s ease-in-out infinite;}
+  .e1-actions{position:relative; z-index:1; display:flex; border-top:1px solid rgba(255,255,255,.1);}
+  .e1-actions button{flex:1; padding:9px 4px; border:0; background:transparent; color:#dbe4f0; font-size:9.5px; font-weight:700; cursor:pointer;}
+  .e1-actions button + button{border-left:1px solid rgba(255,255,255,.1);}
+  .e1-actions button:hover{background:rgba(255,255,255,.08);}
+
+  /* ---------- E2 Neon Cyberpunk ---------- */
+  .e2{background:#05070c; border:1px solid rgba(0,255,225,.35); box-shadow:0 0 1px rgba(255,0,200,.6),0 0 18px rgba(0,255,225,.25),0 0 40px rgba(255,0,200,.15);}
+  .e2-scan{position:absolute; inset:0; background:repeating-linear-gradient(rgba(255,255,255,.025) 0 1px, transparent 1px 3px); pointer-events:none;}
+  .e2-top{display:flex; align-items:center; justify-content:space-between; padding:12px 14px 6px; font-family:'Courier New',monospace;}
+  .e2-logo{font-size:10px; font-weight:900; letter-spacing:2px; color:#00ffe1; text-shadow:0 0 6px rgba(0,255,225,.7);}
+  .e2-hex{width:36px; height:40px; clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%); background:#0a0e18; border:1px solid rgba(255,0,200,.6); display:grid; place-items:center; box-shadow:0 0 10px rgba(255,0,200,.4) inset;}
+  .e2-hex span{font-size:11px; font-weight:900; color:#ff00c8; text-shadow:0 0 6px rgba(255,0,200,.8);}
+  .e2-price{padding:2px 14px 6px; font-family:'Courier New',monospace;}
+  .e2-price .big{font-size:21px; font-weight:900; color:#39ff14; text-shadow:0 0 8px rgba(57,255,20,.65); letter-spacing:-.5px;}
+  .e2-price .small{font-size:9.5px; color:#5b6b7a; text-decoration:line-through; margin-left:6px;}
+  .e2-row{display:flex; gap:10px; padding:0 14px 10px; font-family:'Courier New',monospace; font-size:8.5px; color:#8fe9ff;}
+  .e2-save{margin:0 14px 10px; padding:7px 9px; border:1px dashed rgba(255,0,200,.5); border-radius:6px; color:#ff8ee8; font-size:10px; font-weight:800; font-family:'Courier New',monospace; text-align:center;}
+  .e2-actions{display:flex; border-top:1px solid rgba(0,255,225,.25);}
+  .e2-actions button{flex:1; padding:9px 4px; border:0; background:transparent; color:#7fe9ff; font-size:9px; font-weight:800; cursor:pointer; font-family:'Courier New',monospace; letter-spacing:.5px;}
+  .e2-actions button + button{border-left:1px solid rgba(0,255,225,.25);}
+  .e2-actions button:hover{background:rgba(0,255,225,.08); color:#fff;}
+
+  /* ---------- E3 Fintech Premium ---------- */
+  .e3{background:#0b0e14; border:1px solid rgba(255,255,255,.08); box-shadow:0 14px 30px rgba(0,0,0,.5);}
+  .e3-bar{height:3px; background:linear-gradient(90deg,#22c55e,#60a5fa);}
+  .e3-top{display:flex; align-items:center; justify-content:space-between; padding:11px 13px 8px;}
+  .e3-logo{font-size:9px; font-weight:800; letter-spacing:.6px; color:#8b97a8;}
+  .e3-flag{font-size:8.5px; font-weight:800; padding:3px 7px; border-radius:5px; background:rgba(34,197,94,.14); color:#86efac;}
+  .e3-price{padding:0 13px 4px;}
+  .e3-price .big{font-size:21px; font-weight:800; color:#fff; font-variant-numeric:tabular-nums; letter-spacing:-.3px;}
+  .e3-price .small{font-size:10px; color:#5f6b7b; text-decoration:line-through; margin-left:6px;}
+  .e3-kpis{display:grid; grid-template-columns:1fr 1fr; gap:6px; padding:8px 13px;}
+  .e3-kpi{background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.06); border-radius:8px; padding:6px 8px;}
+  .e3-kpi .l{font-size:7px; color:#7b8798; font-weight:700; letter-spacing:.4px; text-transform:uppercase;}
+  .e3-kpi .v{font-size:12px; color:#fff; font-weight:800; margin-top:1px;}
+  .e3-save{margin:0 13px 10px; padding:7px 9px; border-radius:7px; background:rgba(34,197,94,.08); border:1px solid rgba(34,197,94,.2); color:#86efac; font-size:9.5px; font-weight:700; display:flex; justify-content:space-between;}
+  .e3-actions{display:flex; border-top:1px solid rgba(255,255,255,.07);}
+  .e3-actions button{flex:1; padding:9px 4px; border:0; background:transparent; color:#9aa7b6; font-size:9.5px; font-weight:700; cursor:pointer;}
+  .e3-actions button + button{border-left:1px solid rgba(255,255,255,.07);}
+  .e3-actions button:hover{background:rgba(255,255,255,.06); color:#fff;}
+
+  /* ---------- E4 Holographic Foil ---------- */
+  .e4-outer{padding:2px; border-radius:16px; background:linear-gradient(120deg,#ff9ac1,#a78bfa,#60a5fa,#4ade80,#fbbf24,#ff9ac1); background-size:300% 300%; animation:shimmer 6s ease-in-out infinite;}
+  .e4{background:#0f1220; border-radius:14px; position:relative; overflow:hidden;}
+  .e4::after{content:""; position:absolute; inset:0; background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.14) 50%,transparent 70%); background-size:250% 100%; animation:shimmer 4s ease-in-out infinite; pointer-events:none;}
+  .e4-top{display:flex; align-items:center; justify-content:space-between; padding:12px 14px 6px;}
+  .e4-logo{font-size:9px; font-weight:800; letter-spacing:.8px; color:#cbd5e1;}
+  .e4-badge{font-size:8.5px; font-weight:800; padding:3px 8px; border-radius:999px; background:rgba(255,255,255,.1); color:#f0abfc;}
+  .e4-price{padding:0 14px 6px;}
+  .e4-price .big{font-size:22px; font-weight:900; background:linear-gradient(90deg,#fff,#e9d8fd); -webkit-background-clip:text; background-clip:text; color:transparent; text-shadow:0 0 18px rgba(255,255,255,.25);}
+  .e4-price .small{font-size:10px; color:#8b8fa3; text-decoration:line-through; margin-left:6px;}
+  .e4-row{display:flex; gap:10px; padding:0 14px 8px; font-size:8.5px; color:#c9b8ea;}
+  .e4-save{margin:0 14px 10px; padding:8px 10px; border-radius:9px; background:rgba(167,139,250,.14); border:1px solid rgba(167,139,250,.35); color:#e9d8fd; font-size:10px; font-weight:800; text-align:center;}
+  .e4-actions{display:flex; border-top:1px solid rgba(255,255,255,.09); position:relative;}
+  .e4-actions button{flex:1; padding:9px 4px; border:0; background:transparent; color:#d8c9ee; font-size:9.5px; font-weight:700; cursor:pointer;}
+  .e4-actions button + button{border-left:1px solid rgba(255,255,255,.09);}
+  .e4-actions button:hover{background:rgba(255,255,255,.08); color:#fff;}
+
+  /* ---------- E5 Apple Minimal ---------- */
+  .e5{background:#1c1c1e; border:1px solid rgba(255,255,255,.06); box-shadow:0 10px 28px rgba(0,0,0,.45);}
+  .e5-top{display:flex; align-items:center; justify-content:space-between; padding:13px 15px 2px;}
+  .e5-logo{font-size:9px; font-weight:600; color:#8e8e93; letter-spacing:.3px;}
+  .e5-stars{font-size:9px; color:#30d158;}
+  .e5-price{padding:6px 15px 2px;}
+  .e5-price .big{font-size:26px; font-weight:700; color:#fff; letter-spacing:-.6px;}
+  .e5-price .small{font-size:10.5px; color:#8e8e93; margin-left:6px;}
+  .e5-sub{padding:0 15px 12px; font-size:10.5px; color:#8e8e93;}
+  .e5-sub b{color:#30d158; font-weight:700;}
+  .e5-tag{position:absolute; top:12px; right:14px; font-size:8px; font-weight:700; color:#0a0a0a; background:#f2f2f7; padding:3px 7px; border-radius:6px;}
+  .e5-actions{display:flex; border-top:1px solid rgba(255,255,255,.08);}
+  .e5-actions button{flex:1; padding:11px 4px; border:0; background:transparent; color:#c7c7cc; font-size:10px; font-weight:600; cursor:pointer;}
+  .e5-actions button + button{border-left:1px solid rgba(255,255,255,.08);}
+  .e5-actions button:hover{background:rgba(255,255,255,.06); color:#fff;}
+  .e5-actions .primary{color:#30d158; font-weight:700;}
+
+  /* ---------- E6 Synthwave Sunset ---------- */
+  .e6{background:linear-gradient(180deg,#2a1b4e 0%,#7c2f66 55%,#ff7a59 100%); border:1px solid rgba(255,214,150,.4); box-shadow:0 14px 30px rgba(0,0,0,.55); position:relative;}
+  .e6-sun{position:absolute; top:-22px; right:22px; width:70px; height:70px; border-radius:50%; background:radial-gradient(circle,#ffe27a,#ff7a59 70%); opacity:.6; filter:blur(2px);}
+  .e6-grid{position:absolute; left:0; right:0; bottom:0; height:46px; background:repeating-linear-gradient(90deg,rgba(255,255,255,.18) 0 1px,transparent 1px 14px); opacity:.5;}
+  .e6-body{position:relative; z-index:1; padding:12px 14px;}
+  .e6-top{display:flex; justify-content:space-between; font-family:'Courier New',monospace; font-size:9px; font-weight:800; color:#ffe9c7; letter-spacing:1px;}
+  .e6-price{margin-top:8px; font-family:'Courier New',monospace; font-size:22px; font-weight:900; color:#fff; text-shadow:0 0 10px rgba(255,220,140,.6);}
+  .e6-price small{font-size:10px; color:#ffd9b0; text-decoration:line-through; margin-left:6px;}
+  .e6-stats{display:flex; gap:10px; margin-top:6px; font-family:'Courier New',monospace; font-size:8.5px; color:#ffe9c7;}
+  .e6-save{margin-top:8px; padding:6px 9px; border-radius:6px; background:rgba(0,0,0,.25); color:#ffe27a; font-size:10px; font-weight:800; font-family:'Courier New',monospace; text-align:center;}
+  .e6-actions{position:relative; z-index:1; display:flex; border-top:1px solid rgba(255,255,255,.25);}
+  .e6-actions button{flex:1; padding:9px 4px; border:0; background:rgba(0,0,0,.15); color:#ffe9c7; font-size:9px; font-weight:800; cursor:pointer; font-family:'Courier New',monospace;}
+  .e6-actions button + button{border-left:1px solid rgba(255,255,255,.25);}
+  .e6-actions button:hover{background:rgba(0,0,0,.3);}
+
+  /* ---------- E7 Luxury Gold ---------- */
+  .e7-outer{padding:1.5px; border-radius:14px; background:linear-gradient(135deg,#fceabb,#c8932a,#fceabb,#8a6115);}
+  .e7{background:#0a0a0a; border-radius:12.5px; padding:13px 15px;}
+  .e7-top{display:flex; justify-content:space-between; align-items:center; font-family:Georgia,'Times New Roman',serif;}
+  .e7-logo{font-size:9.5px; letter-spacing:1.5px; color:#e8c877;}
+  .e7-ring{width:34px; height:34px; border-radius:50%; background:conic-gradient(#e8c877 0 86%, rgba(255,255,255,.08) 86% 100%); display:grid; place-items:center;}
+  .e7-ring i{width:27px; height:27px; border-radius:50%; background:#0a0a0a; display:grid; place-items:center; font-style:normal; color:#f3d998; font-size:9px; font-weight:700;}
+  .e7-price{margin-top:8px; font-family:Georgia,serif; font-size:22px; color:#f4e3ae; letter-spacing:.2px;}
+  .e7-price small{font-size:10px; color:#8a7a55; text-decoration:line-through; margin-left:6px; font-family:Inter,sans-serif;}
+  .e7-div{margin:8px 0; text-align:center; color:#8a6115; font-size:9px; letter-spacing:4px;}
+  .e7-stats{display:flex; justify-content:space-between; font-size:9px; color:#cbb676;}
+  .e7-save{margin-top:9px; padding:7px 9px; border:1px solid rgba(232,200,119,.4); border-radius:8px; color:#f4e3ae; font-size:10px; font-weight:700; text-align:center; letter-spacing:.3px;}
+  .e7-actions{display:flex; margin-top:10px; border-top:1px solid rgba(232,200,119,.25); padding-top:8px; gap:4px;}
+  .e7-actions button{flex:1; padding:5px 4px; border:1px solid rgba(232,200,119,.3); background:transparent; color:#e8c877; font-size:9px; font-weight:700; cursor:pointer; border-radius:6px; font-family:Inter,sans-serif;}
+  .e7-actions button:hover{background:rgba(232,200,119,.12);}
+
+  /* ---------- E8 Mesh Gradient Dreamy ---------- */
+  .e8{background:#12141f; position:relative; overflow:hidden; border:1px solid rgba(255,255,255,.08); box-shadow:0 14px 32px rgba(0,0,0,.5);}
+  .e8::before{content:""; position:absolute; inset:-20%; background:
+    radial-gradient(circle at 15% 20%, rgba(45,212,191,.35), transparent 40%),
+    radial-gradient(circle at 85% 10%, rgba(167,139,250,.3), transparent 45%),
+    radial-gradient(circle at 70% 90%, rgba(244,114,182,.28), transparent 40%);
+    filter:blur(18px);}
+  .e8-body{position:relative; z-index:1; padding:12px 14px;}
+  .e8-top{display:flex; justify-content:space-between; font-size:9px; font-weight:800; color:#dff5ef; letter-spacing:.4px;}
+  .e8-price{margin-top:8px; font-size:22px; font-weight:800; color:#fff;}
+  .e8-price small{font-size:10px; color:#9ca6c9; text-decoration:line-through; margin-left:6px;}
+  .e8-chips{display:flex; gap:6px; margin-top:8px;}
+  .e8-chips span{font-size:8px; font-weight:700; padding:3px 7px; border-radius:999px; background:rgba(255,255,255,.12); color:#e6f7f2;}
+  .e8-save{margin-top:9px; padding:7px 9px; border-radius:8px; background:rgba(45,212,191,.14); border:1px solid rgba(45,212,191,.3); color:#99f6e4; font-size:9.5px; font-weight:700; text-align:center;}
+  .e8-actions{position:relative; z-index:1; display:flex; border-top:1px solid rgba(255,255,255,.1); margin-top:10px;}
+  .e8-actions button{flex:1; padding:9px 4px; border:0; background:transparent; color:#dbe7ff; font-size:9.5px; font-weight:700; cursor:pointer;}
+  .e8-actions button + button{border-left:1px solid rgba(255,255,255,.1);}
+  .e8-actions button:hover{background:rgba(255,255,255,.08);}
+
+  /* ---------- E9 Neumorphic Soft ---------- */
+  .e9{background:#1e2530; border-radius:18px; box-shadow:8px 8px 18px rgba(0,0,0,.5), -6px -6px 16px rgba(255,255,255,.03);}
+  .e9-top{display:flex; justify-content:space-between; align-items:center; padding:13px 15px 6px;}
+  .e9-logo{font-size:9px; font-weight:700; color:#94a3b8; letter-spacing:.4px;}
+  .e9-ring{width:36px; height:36px; border-radius:50%; background:#1e2530; box-shadow:inset 3px 3px 6px rgba(0,0,0,.5), inset -3px -3px 6px rgba(255,255,255,.04); display:grid; place-items:center; font-size:9px; font-weight:800; color:#5eead4;}
+  .e9-price{padding:2px 15px 4px; font-size:21px; font-weight:800; color:#e2e8f0;}
+  .e9-price small{font-size:10px; color:#64748b; text-decoration:line-through; margin-left:6px;}
+  .e9-sub{padding:0 15px 8px; font-size:9px; color:#7d8ba0;}
+  .e9-save{margin:0 15px 10px; padding:8px 10px; border-radius:12px; background:#1e2530; box-shadow:inset 2px 2px 5px rgba(0,0,0,.45), inset -2px -2px 5px rgba(255,255,255,.04); color:#5eead4; font-size:9.5px; font-weight:700; text-align:center;}
+  .e9-actions{display:flex; gap:8px; padding:0 15px 14px;}
+  .e9-actions button{flex:1; padding:8px 4px; border:0; border-radius:10px; background:#1e2530; box-shadow:3px 3px 7px rgba(0,0,0,.45), -3px -3px 7px rgba(255,255,255,.03); color:#cbd5e1; font-size:9px; font-weight:700; cursor:pointer;}
+  .e9-actions button:hover{color:#5eead4;}
+
+  /* ---------- E10 Cinematic Spotlight ---------- */
+  .e10{background:radial-gradient(circle at 50% 15%, #1b2130 0%, #05070c 75%); border:1px solid rgba(255,255,255,.1); box-shadow:0 20px 44px rgba(0,0,0,.6); position:relative; overflow:hidden;}
+  .e10-ribbon{position:absolute; top:11px; right:-30px; transform:rotate(35deg); background:linear-gradient(90deg,#f5b40a,#ffd766); color:#2a1a02; font-size:8px; font-weight:900; padding:3px 34px; letter-spacing:.5px; box-shadow:0 3px 8px rgba(0,0,0,.35);}
+  .e10-body{padding:14px 15px 0;}
+  .e10-logo{font-size:9px; font-weight:800; color:#94a3b8; letter-spacing:.6px;}
+  .e10-price{margin-top:10px; text-align:center;}
+  .e10-price .big{font-size:28px; font-weight:900; color:#fff; text-shadow:0 0 26px rgba(96,165,250,.55); letter-spacing:-.5px;}
+  .e10-price .small{display:block; font-size:10.5px; color:#64748b; text-decoration:line-through; margin-top:2px;}
+  .e10-stats{display:flex; justify-content:center; gap:14px; margin-top:8px; padding-bottom:10px; font-size:8.5px; color:#cbd5e1;}
+  .e10-stats b{color:#fff; display:block; font-size:10px;}
+  .e10-actions{display:flex; border-top:1px solid rgba(255,255,255,.09);}
+  .e10-actions button{flex:1; padding:10px 4px; border:0; background:transparent; color:#cbd5e1; font-size:9.5px; font-weight:700; cursor:pointer;}
+  .e10-actions button + button{border-left:1px solid rgba(255,255,255,.09);}
+  .e10-actions button:hover{background:rgba(255,255,255,.06); color:#fff;}
+</style>
+</head>
+<body>
+
+<div class="toc">
+  <a href="#g1">↳ Grupo 1 · Atualizados</a>
+  <a href="#atual">Atual</a><a href="#opa">A</a><a href="#opb">B</a><a href="#opc">C</a><a href="#opd">D</a>
+  <span class="sep"></span>
+  <a href="#g2">↳ Grupo 2 · Extraordinários</a>
+  <a href="#e1">Aurora Glass</a><a href="#e2">Neon Cyberpunk</a><a href="#e3">Fintech Premium</a><a href="#e4">Holográfico</a><a href="#e5">Apple Minimal</a>
+  <a href="#e6">Synthwave</a><a href="#e7">Luxury Gold</a><a href="#e8">Mesh Dreamy</a><a href="#e9">Neumorphic</a><a href="#e10">Spotlight</a>
+</div>
+
+<div class="hero">
+  <h1>Mockups v2 — card Eneba × Steam</h1>
+  <p>Agora com <b>% de avaliação Steam</b>, <b>nota da compra</b> (0-100, calculada por economia/desconto/confiança/risco) e <b>preço Steam</b> sempre visíveis, além do preço Eneba e a economia. Jogo de exemplo: Elden Ring: Shadow of the Erdtree · Steam R$179,90 · Eneba R$134,50 · -25% (R$45,40) · avaliação 92% Muito Positivas (48,2 mil) · nota da compra 86/100.</p>
+</div>
+
+<div class="wrap">
+
+  <div id="g1" class="group-title">Grupo 1 — versões atualizadas com % Steam e nota da compra</div>
+  <div class="group-sub">Mesmas 5 direções anteriores, agora com o percentual de avaliações da Steam sempre exposto.</div>
+
+  <div id="atual" class="section">
+    <div class="section-head"><h2>Atual (referência)</h2><span>como está hoje, + linha de avaliação</span></div>
+    <div class="stage">
+      <span class="fake-title">Elden Ring: Shadow of the Erdtree</span>
+      <div class="anchor">
+        <div class="cur-badge">
+          <div class="cur-rating"><span>🟢</span><b>92%</b> Muito Positivas · 48,2 mil</div>
+          <div class="cur-price-compare">
+            <button type="button" class="cur-shop steam"><span>STEAM</span><strong>R$ 179,90</strong></button>
+            <span class="cur-vs">×</span>
+            <span class="cur-shop eneba"><span>ENEBA</span><strong>R$ 134,50</strong></span>
+          </div>
+          <div class="cur-savings">
+            <span class="cur-savings-text">-25% • R$ 45,40</span>
+            <span class="cur-score" title="Nota da compra">86<small>/100</small></span>
+            <span class="cur-risk">⚠</span>
+          </div>
+          <i class="cur-gap"><b style="width:75%"></b></i>
+          <div class="cur-actions">
+            <button>Revisar</button><button>☆</button><button>Mais</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="opa" class="section">
+    <div class="section-head"><h2>Opção A — Glass Minimal</h2><span>+ linha de avaliação Steam abaixo do cabeçalho</span></div>
+    <div class="stage">
+      <span class="fake-title">Elden Ring: Shadow of the Erdtree</span>
+      <div class="anchor">
+        <div class="badge a-badge">
+          <div class="a-head"><span class="a-vendor">STEAM × ENEBA</span><span class="a-ribbon">Eneba vence</span></div>
+          <div class="a-rating">🟢 <b>92%</b> Muito Positivas · 48,2 mil avaliações</div>
+          <div class="a-prices">
+            <div class="a-price-col"><div class="lbl">STEAM</div><div class="val">R$ 179,90</div></div>
+            <div class="a-arrow">→</div>
+            <div class="a-price-col win"><div class="lbl">ENEBA</div><div class="val">R$ 134,50</div></div>
+          </div>
+          <div class="a-savings"><span class="txt">Economize R$ 45,40 (-25%)</span><span class="a-score" title="Nota da compra">86<small>/100</small></span></div>
+          <div class="a-actions"><button onclick="toggle(this)">Revisar</button><button>☆ Favorito</button><button data-more>Mais ▾</button></div>
+          <div class="d-panel" data-panel style="border-radius:0;border-top:1px solid rgba(255,255,255,.08);width:auto;margin:0;">
+            <div class="line"><span>Ativação</span><b>Steam Key</b></div>
+            <div class="line"><span>Região</span><b>Global</b></div>
+            <div class="line"><span>Risco</span><b>Baixo</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="opb" class="section">
+    <div class="section-head"><h2>Opção B — Steam Native</h2><span>+ barrinha de avaliação estilo Steam</span></div>
+    <div class="stage">
+      <span class="fake-title">Elden Ring: Shadow of the Erdtree</span>
+      <div class="anchor">
+        <div class="badge b-badge">
+          <div class="b-top"><span class="b-logo">STEAM</span><span class="b-tag">Nota 86/100</span></div>
+          <div class="b-rating"><span>92%</span><div class="b-rating-bar"><b style="width:92%"></b></div><span>48,2 mil</span></div>
+          <div class="b-deal">
+            <div class="b-discount">-25%</div>
+            <div class="b-prices2"><span class="old">R$ 179,90</span><span class="new">R$ 134,50</span></div>
+          </div>
+          <div class="b-compare"><span>vs Steam</span><b>economia R$ 45,40</b></div>
+          <div class="b-actions"><button onclick="toggle(this)">Revisar</button><button>☆</button><button data-more>Mais</button></div>
+          <div class="d-panel" data-panel style="border-radius:0;border-top:1px solid #2a3f5a;width:auto;margin:0;background:#16202c;">
+            <div class="line"><span>Ativação</span><b>Steam Key</b></div>
+            <div class="line"><span>Região</span><b>Global</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="opc" class="section">
+    <div class="section-head"><h2>Opção C — Spotlight Ring</h2><span>+ linha de avaliação abaixo do preço</span></div>
+    <div class="stage">
+      <span class="fake-title">Elden Ring: Shadow of the Erdtree</span>
+      <div class="anchor">
+        <div class="badge c-badge">
+          <div class="c-accent"></div>
+          <div class="c-inner">
+            <div class="c-row">
+              <div class="c-ring" title="Nota da compra"><div class="c-ring-inner">86<small>/100</small></div></div>
+              <div class="c-main">
+                <div class="c-winner">ENEBA MAIS BARATO</div>
+                <div class="c-price">R$ 134,50</div>
+                <div class="c-sub"><s>R$ 179,90</s> na Steam · -25%</div>
+                <div class="c-rating">🟢 <b>92% Muito Positivas</b> · 48,2 mil</div>
+              </div>
+            </div>
+            <div class="c-actions"><button onclick="toggle(this)">Revisar</button><button>☆ Favorito</button><button data-more>Mais</button></div>
+          </div>
+          <div class="d-panel" data-panel style="border-radius:0;border-top:1px solid rgba(255,255,255,.07);width:auto;margin:0;background:#12161f;">
+            <div class="line"><span>Ativação</span><b>Steam Key</b></div>
+            <div class="line"><span>Região</span><b>Global</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="opd" class="section">
+    <div class="section-head"><h2>Opção D — Compact Chip</h2><span>avaliação fica no painel expandido, mantendo a pílula discreta</span></div>
+    <div class="stage">
+      <span class="fake-title">Elden Ring: Shadow of the Erdtree</span>
+      <div class="anchor">
+        <div>
+          <div class="d-badge">
+            <span class="d-logo">STEAM</span>
+            <div class="d-mid"><span class="price">R$ 134,50</span><span class="save">-25% na Eneba</span></div>
+            <button class="d-expand" onclick="toggle(this)">⌄</button>
+          </div>
+          <div class="d-panel" data-panel>
+            <div class="line"><span>Steam</span><b>R$ 179,90</b></div>
+            <div class="line"><span>Eneba</span><b>R$ 134,50</b></div>
+            <div class="line"><span>Avaliação Steam</span><b>92% (48,2 mil)</b></div>
+            <div class="line"><span>Nota da compra</span><b>86/100</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="g2" class="group-title">Grupo 2 — 10 mockups de beleza extraordinária</div>
+  <div class="group-sub">Estilos visuais mais ambiciosos, cada um com identidade própria. Todos trazem preço Steam, preço Eneba, economia, % de avaliação Steam e nota da compra.</div>
+
+  <div id="e1" class="section">
+    <div class="section-head"><h2>E1 — Aurora Glass</h2><span>vidro fosco com aurora animada girando atrás</span></div>
+    <div class="stage">
+      <span class="fake-title">Elden Ring: Shadow of the Erdtree</span>
+      <div class="anchor">
+        <div class="ebadge e1">
+          <div class="e1-ring" title="Nota da compra"><i>86</i></div>
+          <div class="e1-body">
+            <div class="e1-top"><span class="e1-logo">STEAM</span><span class="e1-badge">🟢 92% · 48,2 mil</span></div>
+            <div class="e1-price"><span class="big">R$ 134,50</span><span class="small">R$ 179,90</span></div>
+            <div class="e1-stats"><span class="estat">Eneba <b>vence</b></span><span class="estat">Risco <b>Baixo</b></span></div>
+            <div class="e1-sweep">Economize R$ 45,40 · -25%</div>
+          </div>
+          <div class="e1-actions"><button>Revisar</button><button>☆</button><button>Mais</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="e2" class="section">
+    <div class="section-head"><h2>E2 — Neon Cyberpunk</h2><span>glow duplo magenta/ciano, tipografia mono</span></div>
+    <div class="stage">
+      <span class="fake-title">Elden Ring: Shadow of the Erdtree</span>
+      <div class="anchor">
+        <div class="ebadge e2">
+          <div class="e2-scan"></div>
+          <div class="e2-top"><span class="e2-logo">STEAM</span><div class="e2-hex" title="Nota da compra"><span>86</span></div></div>
+          <div class="e2-price"><span class="big">R$134.50</span><span class="small">R$179.90</span></div>
+          <div class="e2-row"><span>REV://92% (48.2K)</span></div>
+          <div class="e2-save">-25% · ECONOMIA R$45.40</div>
+          <div class="e2-actions"><button>REVISAR</button><button>★</button><button>MAIS</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="e3" class="section">
+    <div class="section-head"><h2>E3 — Fintech Premium</h2><span>estilo dashboard SaaS (Stripe/Linear), KPIs em grid</span></div>
+    <div class="stage">
+      <span class="fake-title">Elden Ring: Shadow of the Erdtree</span>
+      <div class="anchor">
+        <div class="ebadge e3">
+          <div class="e3-bar"></div>
+          <div class="e3-top"><span class="e3-logo">STEAM → ENEBA</span><span class="e3-flag">Melhor negócio</span></div>
+          <div class="e3-price"><span class="big">R$ 134,50</span><span class="small">R$ 179,90</span></div>
+          <div class="e3-kpis">
+            <div class="e3-kpi"><div class="l">Avaliação Steam</div><div class="v">92%</div></div>
+            <div class="e3-kpi"><div class="l">Nota da compra</div><div class="v">86/100</div></div>
+          </div>
+          <div class="e3-save"><span>Economia</span><b>-25% · R$45,40</b></div>
+          <div class="e3-actions"><button>Revisar</button><button>☆</button><button>Mais</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="e4" class="section">
+    <div class="section-head"><h2>E4 — Holográfico</h2><span>borda iridescente animada + preço com brilho</span></div>
+    <div class="stage">
+      <span class="fake-title">Elden Ring: Shadow of the Erdtree</span>
+      <div class="anchor">
+        <div class="ebadge e4-outer">
+          <div class="e4">
+            <div class="e4-top"><span class="e4-logo">STEAM · ENEBA</span><span class="e4-badge">Nota 86</span></div>
+            <div class="e4-price"><span class="big">R$ 134,50</span><span class="small">R$ 179,90</span></div>
+            <div class="e4-row"><span>🟢 92% Muito Positivas · 48,2 mil</span></div>
+            <div class="e4-save">Economize R$ 45,40 (-25%)</div>
+            <div class="e4-actions"><button>Revisar</button><button>☆</button><button>Mais</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="e5" class="section">
+    <div class="section-head"><h2>E5 — Apple Minimal</h2><span>whitespace generoso, um único acento de cor</span></div>
+    <div class="stage">
+      <span class="fake-title">Elden Ring: Shadow of the Erdtree</span>
+      <div class="anchor">
+        <div class="ebadge e5">
+          <span class="e5-tag">Nota 86</span>
+          <div class="e5-top"><span class="e5-logo">Steam</span><span class="e5-stars">★★★★☆ 92%</span></div>
+          <div class="e5-price"><span class="big">R$ 134,50</span><span class="small">Eneba</span></div>
+          <div class="e5-sub">Steam R$ 179,90 · <b>economize R$ 45,40</b></div>
+          <div class="e5-actions"><button>Revisar</button><button>☆ Favorito</button><button class="primary">Mais</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="e6" class="section">
+    <div class="section-head"><h2>E6 — Synthwave Sunset</h2><span>degradê retrô + horizonte em grade</span></div>
+    <div class="stage">
+      <span class="fake-title">Elden Ring: Shadow of the Erdtree</span>
+      <div class="anchor">
+        <div class="ebadge e6">
+          <div class="e6-sun"></div>
+          <div class="e6-grid"></div>
+          <div class="e6-body">
+            <div class="e6-top"><span>STEAM</span><span>92% · 48.2K</span></div>
+            <div class="e6-price">R$ 134,50<small>R$ 179,90</small></div>
+            <div class="e6-stats"><span>NOTA 86/100</span><span>RISCO BAIXO</span></div>
+            <div class="e6-save">-25% · ECONOMIA R$45,40</div>
+          </div>
+          <div class="e6-actions"><button>REVISAR</button><button>★</button><button>MAIS</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="e7" class="section">
+    <div class="section-head"><h2>E7 — Luxury Gold</h2><span>preto + fio de ouro, tipografia serifada</span></div>
+    <div class="stage">
+      <span class="fake-title">Elden Ring: Shadow of the Erdtree</span>
+      <div class="anchor">
+        <div class="ebadge e7-outer">
+          <div class="e7">
+            <div class="e7-top"><span class="e7-logo">STEAM · ENEBA</span><div class="e7-ring" title="Nota da compra"><i>86</i></div></div>
+            <div class="e7-price">R$ 134,50<small>R$ 179,90</small></div>
+            <div class="e7-div">◆ ◆ ◆</div>
+            <div class="e7-stats"><span>Avaliação 92% (48,2 mil)</span><span>Risco baixo</span></div>
+            <div class="e7-save">Economize R$ 45,40 · -25%</div>
+            <div class="e7-actions"><button>Revisar</button><button>☆</button><button>Mais</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="e8" class="section">
+    <div class="section-head"><h2>E8 — Mesh Gradient Dreamy</h2><span>blobs coloridos suaves atrás de vidro fosco</span></div>
+    <div class="stage">
+      <span class="fake-title">Elden Ring: Shadow of the Erdtree</span>
+      <div class="anchor">
+        <div class="ebadge e8">
+          <div class="e8-body">
+            <div class="e8-top"><span>STEAM → ENEBA</span><span>86/100</span></div>
+            <div class="e8-price">R$ 134,50<small>R$ 179,90</small></div>
+            <div class="e8-chips"><span>🟢 92%</span><span>48,2 mil</span><span>Risco baixo</span></div>
+            <div class="e8-save">Economize R$ 45,40 · -25%</div>
+          </div>
+          <div class="e8-actions"><button>Revisar</button><button>☆</button><button>Mais</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="e9" class="section">
+    <div class="section-head"><h2>E9 — Neumorphic Soft</h2><span>soft UI monocromático, tudo em relevo suave</span></div>
+    <div class="stage">
+      <span class="fake-title">Elden Ring: Shadow of the Erdtree</span>
+      <div class="anchor">
+        <div class="ebadge e9">
+          <div class="e9-top"><span class="e9-logo">STEAM · ENEBA</span><div class="e9-ring" title="Nota da compra">86</div></div>
+          <div class="e9-price">R$ 134,50<small>R$ 179,90</small></div>
+          <div class="e9-sub">🟢 92% Muito Positivas · 48,2 mil avaliações</div>
+          <div class="e9-save">Economize R$ 45,40 (-25%)</div>
+          <div class="e9-actions"><button>Revisar</button><button>☆</button><button>Mais</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="e10" class="section">
+    <div class="section-head"><h2>E10 — Cinematic Spotlight</h2><span>vinheta dramática + fita de "melhor oferta"</span></div>
+    <div class="stage">
+      <span class="fake-title">Elden Ring: Shadow of the Erdtree</span>
+      <div class="anchor">
+        <div class="ebadge e10">
+          <div class="e10-ribbon">MELHOR OFERTA</div>
+          <div class="e10-body">
+            <span class="e10-logo">STEAM · ENEBA</span>
+            <div class="e10-price"><span class="big">R$ 134,50</span><span class="small">R$ 179,90 na Steam</span></div>
+            <div class="e10-stats">
+              <span>Avaliação<b>92%</b></span>
+              <span>Nota<b>86/100</b></span>
+              <span>Economia<b>-25%</b></span>
+            </div>
+          </div>
+          <div class="e10-actions"><button>Revisar</button><button>☆</button><button>Mais</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>15 mockups estáticos — cores/base derivadas de eneba.css. Me diga qual(is) número(s) você quer que eu aplique de verdade no eneba.css/eneba.js.</footer>
+
+<script>
+  function toggle(btn){
+    let scope = btn.closest('.anchor');
+    const p = scope ? scope.querySelector('[data-panel]') : null;
+    if(!p) return;
+    p.classList.toggle('open');
+    if(getComputedStyle(p).display === 'none' && p.classList.contains('open')) p.style.display = 'block';
+    if(!p.classList.contains('open')) p.style.display = 'none';
+  }
+</script>
+</body>
+</html>

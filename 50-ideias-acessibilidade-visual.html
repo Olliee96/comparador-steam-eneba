@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>50 Ideias Extraordinárias — Acessibilidade & Visual</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0712;
+    --bg-soft: #120a20;
+    --card: #160f28;
+    --card-line: rgba(255,255,255,.08);
+    --ink: #f4eeff;
+    --ink-dim: #a89bc4;
+    --ink-faint: #6f6489;
+    --gold: #f5b40a;
+    --steam: #66c0f4;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(ellipse 900px 500px at 12% -10%, rgba(102,192,244,.10), transparent),
+      radial-gradient(ellipse 900px 600px at 88% 8%, rgba(245,180,10,.08), transparent),
+      var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .mono { font-family: 'IBM Plex Mono', ui-monospace, monospace; }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    position: relative;
+    padding: 96px 24px 80px;
+    max-width: 980px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .hero .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border: 1px solid var(--card-line);
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--ink-dim);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+  .eyebrow b { color: var(--gold); }
+  .hero h1 {
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: clamp(40px, 7vw, 84px);
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+    margin: 28px 0 20px;
+  }
+  .hero h1 .n { color: var(--gold); }
+  .hero h1 .x { color: var(--ink-faint); font-weight: 500; }
+  .hero p.lede {
+    max-width: 640px;
+    margin: 0 auto;
+    color: var(--ink-dim);
+    font-size: 17px;
+    line-height: 1.6;
+  }
+
+  /* price-tag centerpiece */
+  .tag {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 36px;
+    padding: 10px 22px 10px 18px;
+    background: linear-gradient(135deg, #1b2838, #3a2a5c 60%, #4a1f3d);
+    border-radius: 8px;
+    box-shadow: 0 20px 50px rgba(0,0,0,.5);
+    transform: rotate(-2deg);
+  }
+  .tag::before {
+    content: "";
+    position: absolute;
+    left: -7px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 14px;
+    height: 14px;
+    background: var(--bg);
+    border-radius: 50%;
+    border: 1px solid var(--card-line);
+  }
+  .tag span {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: #fff;
+    letter-spacing: .04em;
+  }
+  .tag b { color: var(--gold); }
+
+  /* ---------- SECTION NAV (contents) ---------- */
+  .toc {
+    max-width: 980px;
+    margin: 0 auto 40px;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 8px;
+  }
+  .toc a {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    color: var(--ink-dim);
+    text-decoration: none;
+    font-size: 13px;
+    transition: border-color .15s ease, color .15s ease, background .15s ease;
+  }
+  .toc a:hover { border-color: var(--card-line); background: var(--card); color: var(--ink); }
+  .toc a i { font-style: normal; color: var(--accent, var(--gold)); font-family: 'IBM Plex Mono', monospace; font-size: 11px; }
+
+  /* ---------- SECTIONS ---------- */
+  .board {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 0 24px 100px;
+  }
+  section.cluster {
+    margin-top: 76px;
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity .6s ease, transform .6s ease;
+  }
+  section.cluster.in { opacity: 1; transform: translateY(0); }
+  section.cluster:first-child { margin-top: 24px; }
+
+  .cluster-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    border-bottom: 1px solid var(--card-line);
+    padding-bottom: 14px;
+    margin-bottom: 22px;
+  }
+  .cluster-head .num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--accent);
+  }
+  .cluster-head h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 26px;
+    margin: 4px 0 0;
+    color: var(--ink);
+  }
+  .cluster-head p {
+    max-width: 320px;
+    margin: 0;
+    color: var(--ink-dim);
+    font-size: 13px;
+    line-height: 1.5;
+    text-align: right;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+  }
+
+  .idea {
+    position: relative;
+    padding: 18px 18px 20px;
+    background: var(--card);
+    border: 1px solid var(--card-line);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: border-color .15s ease, transform .15s ease;
+  }
+  .idea:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .idea::before {
+    content: attr(data-n);
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: 3px 9px 4px 10px;
+    background: var(--accent);
+    color: #100a1c;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    border-radius: 0 0 8px 0;
+  }
+  .idea h3 {
+    margin: 20px 0 8px;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+  .idea p {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--ink-dim);
+  }
+  .idea.is-done { border-color: rgba(74,222,128,.35); }
+  .idea .status {
+    position: absolute;
+    top: 0;
+    right: 0;
+    padding: 3px 9px 4px 10px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: .02em;
+    border-radius: 0 0 0 8px;
+  }
+  .idea .status.done { background: rgba(74,222,128,.18); color: #4ade80; }
+  .idea .status.skip { background: rgba(255,255,255,.06); color: var(--ink-faint); cursor: help; }
+
+  /* ---------- PROGRESS ---------- */
+  .progress {
+    max-width: 980px;
+    margin: 0 auto 8px;
+    padding: 0 24px;
+  }
+  .progress-bar {
+    height: 8px;
+    border-radius: 999px;
+    background: var(--card);
+    border: 1px solid var(--card-line);
+    overflow: hidden;
+  }
+  .progress-bar i {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, #4ade80, var(--gold));
+    border-radius: 999px;
+  }
+  .progress-label {
+    margin-top: 8px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    color: var(--ink-dim);
+    text-align: center;
+  }
+  .progress-label b { color: #4ade80; }
+
+  /* ---------- FOOTER ---------- */
+  footer {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 0 24px 120px;
+    text-align: center;
+  }
+  footer h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 24px;
+    margin-bottom: 10px;
+  }
+  footer p {
+    color: var(--ink-dim);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    section.cluster { opacity: 1; transform: none; transition: none; }
+    .idea:hover { transform: none; }
+  }
+  @media (max-width: 640px) {
+    .cluster-head { flex-direction: column; align-items: flex-start; }
+    .cluster-head p { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="hero">
+    <span class="eyebrow">comparador-steam-eneba <b>v2.21.0</b> · acessibilidade &amp; visual</span>
+    <h1><span class="n">50</span> ideias<br><span class="x">extraordinárias</span></h1>
+    <p class="lede">Um mapa focado em uma coisa só: fazer a extensão ser fácil de ver, ouvir, entender e usar — não importa como você enxerga, se move ou pensa — e em cima disso, novas funções que se encaixam no que a extensão já faz hoje.</p>
+    <div class="tag"><span>acessibilidade <b>&nbsp;∙&nbsp;</b> visual <b>&nbsp;∙&nbsp;</b> novas funções</span></div>
+  </div>
+
+  <div class="progress">
+    <div class="progress-bar"><i id="progressFill"></i></div>
+    <p class="progress-label" id="progressLabel"></p>
+  </div>
+
+  <nav class="toc" id="toc"></nav>
+
+  <main class="board" id="board"></main>
+
+  <footer>
+    <h3>Acessível não é um modo à parte. É o padrão.</h3>
+    <p>47 dessas 50 ideias já saíram do papel e estão na extensão. As 3 marcadas como "fora do escopo" ficaram de fora por um motivo concreto — API externa nova ou risco de mexer em página de terceiros sem poder testar ao vivo — não porque foram esquecidas.</p>
+  </footer>
+
+<script>
+const DATA = [
+  {
+    title: "Visão e contraste",
+    accent: "#f5b40a",
+    tagline: "Legível pra qualquer tipo de visão",
+    ideas: [
+      ["Modo alto contraste extremo", "Paleta alternativa com contraste WCAG AAA, pensada pra baixa visão, sem depender de zoom do navegador.", "done"],
+      ["Paletas para daltonismo", "Conjuntos de cor testados especificamente para protanopia, deuteranopia e tritanopia, não só um filtro genérico.", "done"],
+      ["Zoom de card sem quebrar layout", "Ampliar o texto de preço e desconto sem cortar informação ou empurrar o card pra fora da tela.", "done"],
+      ["Modo escuro/claro sincronizado com o sistema", "Segue automaticamente a preferência de tema do sistema operacional, sem precisar configurar de novo em cada aparelho.", "done"],
+      ["Indicadores por forma, não só por cor", "Ícones e padrões (não só verde/vermelho) para diferenciar oferta boa de oferta arriscada.", "done"],
+      ["Piso mínimo de tamanho de texto", "O preço e o desconto nunca ficam menores que um tamanho definido pelo usuário, mesmo em cards compactos.", "done"],
+      ["Modo texto puro", "Remove capas e imagens, mantendo só a informação essencial — mais rápido pra leitor de tela e pra conexão lenta.", "done"]
+    ]
+  },
+  {
+    title: "Navegação e teclado",
+    accent: "#66c0f4",
+    tagline: "Tudo alcançável sem precisar do mouse",
+    ideas: [
+      ["Modo somente teclado", "Navegação completa entre cards com Tab/setas, com indicador de foco grande e sempre visível.", "done"],
+      ["Atalhos remapeáveis", "Cada atalho de teclado pode ser redefinido pelo usuário, essencial pra quem navega só com teclado.", "done"],
+      ["Salto rápido entre boas ofertas", "Um atalho pula direto para o próximo card com desconto real e confiança alta, pulando o resto.", "done"],
+      ["Indicador de foco ampliado", "Contorno grosso e colorido no elemento com foco atual, fácil de acompanhar mesmo em telas cheias de cards.", "done"],
+      ["Ordem de leitura por importância", "Tab segue a ordem lógica de decisão (preço, desconto, confiança) em vez da ordem visual crua do HTML.", "skip:Reordenar o tabindex dentro do DOM de um site de terceiros é arriscado — pode quebrar a navegação nativa da página."],
+      ["Barra de comando (Ctrl+K)", "Busca de qualquer ação da extensão por texto — abrir aba, aplicar filtro, exportar — sem navegar por menus.", "done"]
+    ]
+  },
+  {
+    title: "Acessibilidade cognitiva",
+    accent: "#818cf8",
+    tagline: "Fácil de entender de primeira",
+    ideas: [
+      ["Leitura simplificada", "Modo com frases curtas e vocabulário direto, pensado pra dislexia ou pra quem está aprendendo português.", "done"],
+      ["\"Explica esse número\"", "Clicar em qualquer métrica (score, risco, confiança) mostra uma explicação de uma frase, sem jargão.", "done"],
+      ["Confiança em linguagem simples", "Em vez de \"87%\", a extensão escreve \"bem confiável\" — número técnico vira frase compreensível.", "done"],
+      ["Modo menos é mais", "Visual minimalista que esconde tudo exceto preço final e a decisão recomendada.", "done"],
+      ["Glossário embutido", "Termos técnicos como DLC, key, ativação por gift/conta aparecem explicados ao passar o mouse ou tocar.", "done"],
+      ["Sem pressão de tempo", "Remove qualquer elemento de contagem regressiva ou urgência visual, pra quem fica ansioso com prazos apertados.", "done"]
+    ]
+  },
+  {
+    title: "Sensorial e multimodal",
+    accent: "#f472b6",
+    tagline: "Além da tela: som, voz e toque",
+    ideas: [
+      ["Narração contínua", "Vai além do aria-live pontual: narra a experiência inteira de comparação para quem não enxerga a tela.", "done"],
+      ["Resumo em áudio do popup", "Ouvir um resumo falado das oportunidades do dia, sem precisar ler nada.", "done"],
+      ["Feedback tátil", "Vibração (quando suportada) como alerta não visual quando um preço-alvo é atingido.", "done"],
+      ["Legenda para todo alerta sonoro", "Toda notificação com som tem uma versão em texto detalhado equivalente.", "done"],
+      ["Compatibilidade testada com leitores de tela", "Ajustes específicos e testados de verdade com NVDA, JAWS e VoiceOver, não só suporte genérico a aria.", "skip:Apliquei boas práticas de ARIA em tudo que foi construído, mas não dá pra afirmar \"testado\" com leitores de tela reais neste ambiente."]
+    ]
+  },
+  {
+    title: "Personalização visual",
+    accent: "#e879f9",
+    tagline: "A interface do seu jeito",
+    ideas: [
+      ["Temas de cor customizáveis", "O usuário escolhe suas próprias cores de destaque, além dos temas prontos.", "done"],
+      ["Densidade ajustável", "Do compacto ao espaçado, controlando quanto conteúdo cabe na tela de uma vez.", "done"],
+      ["Layout alternativo de cards", "Alternar entre grade, lista e tabela, conforme a preferência de leitura.", "done"],
+      ["Fontes alternativas", "Inclui fontes desenhadas para dislexia, como OpenDyslexic, como opção de configuração.", "done"],
+      ["Modo sem animação", "Desliga toda transição e efeito de hover para quem tem sensibilidade a movimento na tela.", "done"],
+      ["Marcação de \"já vi isso\"", "Jogos revisados recentemente ficam visualmente diferentes dos que ainda não foram olhados.", "done"]
+    ]
+  },
+  {
+    title: "Onboarding e clareza",
+    accent: "#2dd4bf",
+    tagline: "Ninguém deveria precisar de manual",
+    ideas: [
+      ["Tour guiado na primeira abertura", "Passo a passo curto mostrando onde cada função importante está, só na primeira vez.", "done"],
+      ["Modo iniciante", "Esconde configurações avançadas até o usuário pedir mais controle explicitamente.", "done"],
+      ["Dica contextual por aba", "Um balão explicando o que aquela tela faz, mostrado uma única vez por aba.", "done"],
+      ["Central de ajuda embutida", "Respostas às dúvidas mais comuns sem sair da extensão e sem precisar de internet.", "done"],
+      ["Checklist de acessibilidade sugerida", "Recomenda ajustes com base em como a pessoa está interagindo (ex: muito uso de teclado sugere ativar atalhos).", "done"],
+      ["Modo demonstração", "Dados de exemplo pra explorar todas as telas da extensão antes mesmo de comparar um jogo de verdade.", "done"]
+    ]
+  },
+  {
+    title: "Comparação e preço",
+    accent: "#22c55e",
+    tagline: "Novas formas de decidir",
+    ideas: [
+      ["Comparação lado a lado fixa", "Fixa um card na tela pra comparar com outros enquanto você continua navegando.", "done"],
+      ["Alerta por faixa de preço", "Avisa quando o preço entra numa faixa (\"entre R$40 e R$60\"), não só abaixo de um valor único.", "done"],
+      ["Conversor de moeda embutido", "Mostra o preço também na moeda que o usuário pensa, sem precisar sair da extensão.", "skip:Precisaria de uma API externa de câmbio — um host_permission novo que a extensão não tem hoje."],
+      ["\"Vale a pena esperar\" direto no card", "O sinal de espera ou compra aparece no próprio card da Steam/Eneba, sem abrir o popup.", "done"],
+      ["Comparação de taxas por forma de pagamento", "Mostra como a taxa estimada da Eneba muda conforme o método de pagamento escolhido.", "done"],
+      ["Modo confronto", "Escolhe dois jogos específicos e vê lado a lado todas as métricas que importam pra decidir.", "done"],
+      ["Snapshot de preço com um clique", "Salva uma prova visual do preço no momento exato — útil pra reembolso ou disputa.", "done"]
+    ]
+  },
+  {
+    title: "Organização e acompanhamento",
+    accent: "#a78bfa",
+    tagline: "Sua lista, do jeito que faz sentido pra você",
+    ideas: [
+      ["Coleções personalizadas", "Agrupar jogos acompanhados em pastas temáticas, como \"presente de aniversário\" ou \"pra depois da faculdade\".", "done"],
+      ["Notas pessoais por jogo", "Campo livre de texto pra lembrar por que aquele jogo entrou na lista.", "done"],
+      ["Prioridade arrastável", "Reordenar manualmente os acompanhados por importância pessoal, não só por preço ou data.", "done"],
+      ["Meta de orçamento sempre visível", "Uma barra de progresso mostrando quanto do orçamento mensal já está \"reservado\" em metas.", "done"],
+      ["Histórico de decisões", "Registra quando você decidiu esperar e por quê, pra revisar a lógica depois.", "done"],
+      ["Exportar comparação como imagem", "Gera uma imagem organizada da comparação pra compartilhar, em vez de print cru de tela.", "done"],
+      ["Badge do ícone só com o essencial", "O ícone da extensão já mostra quantas oportunidades reais existem, sem precisar abrir o popup.", "done"]
+    ]
+  }
+];
+
+const board = document.getElementById("board");
+const toc = document.getElementById("toc");
+let counter = 0;
+let doneCount = 0;
+const totalCount = DATA.reduce((sum, cluster) => sum + cluster.ideas.length, 0);
+
+DATA.forEach((cluster, ci) => {
+  const secId = `c${ci+1}`;
+  const section = document.createElement("section");
+  section.className = "cluster";
+  section.id = secId;
+  section.style.setProperty("--accent", cluster.accent);
+
+  const head = document.createElement("div");
+  head.className = "cluster-head";
+  head.innerHTML = `
+    <div><div class="num">${String(ci+1).padStart(2,"0")} / ${DATA.length}</div><h2>${cluster.title}</h2></div>
+    <p>${cluster.tagline}</p>
+  `;
+  section.appendChild(head);
+
+  const grid = document.createElement("div");
+  grid.className = "grid";
+  cluster.ideas.forEach(([title, desc, status]) => {
+    counter += 1;
+    const isDone = status === "done";
+    if (isDone) doneCount += 1;
+    const skipReason = status && status.startsWith("skip:") ? status.slice(5) : "";
+    const card = document.createElement("article");
+    card.className = `idea${isDone ? " is-done" : ""}`;
+    card.dataset.n = String(counter).padStart(2, "0");
+    const badge = isDone
+      ? `<span class="status done">✓ implementado</span>`
+      : `<span class="status skip" title="${skipReason.replace(/"/g, "&quot;")}">fora do escopo</span>`;
+    card.innerHTML = `${badge}<h3>${title}</h3><p>${desc}</p>`;
+    grid.appendChild(card);
+  });
+  section.appendChild(grid);
+  board.appendChild(section);
+
+  const link = document.createElement("a");
+  link.href = `#${secId}`;
+  link.innerHTML = `<i>${String(ci+1).padStart(2,"0")}</i> ${cluster.title}`;
+  link.style.setProperty("--accent", cluster.accent);
+  toc.appendChild(link);
+});
+
+document.getElementById("progressFill").style.width = `${Math.round((doneCount / totalCount) * 100)}%`;
+document.getElementById("progressLabel").innerHTML = `<b>${doneCount} de ${totalCount}</b> ideias já implementadas`;
+
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("in");
+      io.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll("section.cluster").forEach((el) => io.observe(el));
+</script>
+</body>
+</html>

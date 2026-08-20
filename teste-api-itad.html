@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teste API IsThereAnyDeal</title>
+  <style>
+    body {
+      background: #0a0e16;
+      color: #e5e7eb;
+      font-family: monospace;
+      padding: 20px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .container {
+      background: #12161f;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      padding: 20px;
+    }
+    h1 {
+      color: #60a5fa;
+      margin-top: 0;
+    }
+    input {
+      background: #1a1f2a;
+      color: #e5e7eb;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 10px;
+      border-radius: 6px;
+      width: 100%;
+      margin: 10px 0;
+      box-sizing: border-box;
+    }
+    button {
+      background: #22c55e;
+      color: #0a0e16;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+    button:hover {
+      background: #16a34a;
+    }
+    .output {
+      background: #0a0e16;
+      border: 1px solid rgba(96, 165, 250, 0.3);
+      border-radius: 6px;
+      padding: 15px;
+      margin-top: 20px;
+      max-height: 400px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+    .success {
+      color: #86efac;
+    }
+    .error {
+      color: #fecaca;
+    }
+    .info {
+      color: #93c5fd;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🔍 Teste API IsThereAnyDeal</h1>
+
+    <label>Chave de API:</label>
+    <input type="text" id="apiKey" value="15f6b05b17666829bbc9f8a67d88fa07b9abdf2c">
+
+    <label>Steam App ID (ex: 730 para CS:GO):</label>
+    <input type="number" id="appId" value="730">
+
+    <button onclick="testarLookup()">1️⃣ Testar Lookup (traduzir appId)</button>
+    <button onclick="testarHistorico()">2️⃣ Testar Histórico</button>
+    <button onclick="testarCompleto()">3️⃣ Testar Completo (ambos)</button>
+
+    <div class="output" id="output">Aguardando teste...</div>
+  </div>
+
+  <script>
+    const output = document.getElementById('output');
+    const apiKey = document.getElementById('apiKey');
+    const appId = document.getElementById('appId');
+
+    function log(msg, type = 'info') {
+      const span = document.createElement('div');
+      span.className = type;
+      span.textContent = msg;
+      output.appendChild(span);
+      output.scrollTop = output.scrollHeight;
+    }
+
+    function limpar() {
+      output.innerHTML = '';
+    }
+
+    async function testarLookup() {
+      limpar();
+      log('🚀 Iniciando teste de Lookup...');
+
+      try {
+        const url = `https://api.isthereanydeal.com/games/lookup/v1?appid=${appId.value}`;
+        log(`📡 GET ${url}`);
+
+        const response = await fetch(url, {
+          headers: {
+            'ITAD-API-Key': apiKey.value,
+            'Accept': 'application/json'
+          }
+        });
+
+        log(`📊 Status: ${response.status} ${response.statusText}`);
+        const data = await response.json();
+
+        if (data.found) {
+          log(`✅ Jogo encontrado!`, 'success');
+          log(`Game ID: ${data.game.id}`);
+          log(`Título: ${data.game.title}`);
+          log(`URL: ${data.game.url}`);
+        } else {
+          log(`❌ Jogo NÃO encontrado`, 'error');
+          log(`Resposta: ${JSON.stringify(data, null, 2)}`);
+        }
+      } catch (error) {
+        log(`❌ ERRO: ${error.message}`, 'error');
+      }
+    }
+
+    async function testarHistorico() {
+      limpar();
+      log('🚀 Iniciando teste de Histórico...');
+
+      try {
+        // Primeiro faz lookup
+        log('📡 Passo 1: Fazendo lookup do appId...');
+        const lookupUrl = `https://api.isthereanydeal.com/games/lookup/v1?appid=${appId.value}`;
+        const lookupRes = await fetch(lookupUrl, {
+          headers: { 'ITAD-API-Key': apiKey.value }
+        });
+        const lookupData = await lookupRes.json();
+
+        if (!lookupData.found) {
+          log(`❌ Jogo não encontrado`, 'error');
+          return;
+        }
+
+        log(`✅ Jogo encontrado: ${lookupData.game.title}`);
+        const gameId = lookupData.game.id;
+
+        // Depois puxar histórico
+        log('📡 Passo 2: Puxando histórico de preço...');
+        const since = new Date();
+        since.setUTCMonth(since.getUTCMonth() - 24);
+        const historyUrl = new URL('https://api.isthereanydeal.com/games/history/v2');
+        historyUrl.searchParams.set('id', gameId);
+        historyUrl.searchParams.set('country', 'BR');
+        historyUrl.searchParams.set('shops', '617'); // Steam
+        historyUrl.searchParams.set('since', since.toISOString().replace(/\.\d{3}Z$/, 'Z'));
+
+        log(`📡 GET ${historyUrl.toString()}`);
+
+        const histRes = await fetch(historyUrl.toString(), {
+          headers: { 'ITAD-API-Key': apiKey.value }
+        });
+
+        log(`📊 Status: ${histRes.status}`);
+        const histData = await histRes.json();
+
+        if (Array.isArray(histData)) {
+          log(`✅ Histórico recebido com ${histData.length} pontos!`, 'success');
+          if (histData.length > 0) {
+            log(`Primeiro ponto: ${JSON.stringify(histData[0], null, 2)}`);
+            log(`Último ponto: ${JSON.stringify(histData[histData.length - 1], null, 2)}`);
+          }
+        } else {
+          log(`❌ Resposta inesperada:`, 'error');
+          log(JSON.stringify(histData, null, 2));
+        }
+      } catch (error) {
+        log(`❌ ERRO: ${error.message}`, 'error');
+      }
+    }
+
+    async function testarCompleto() {
+      limpar();
+      await testarLookup();
+      log('\n━━━━━━━━━━━━━━━━━━━━━\n');
+      await testarHistorico();
+    }
+  </script>
+</body>
+</html>

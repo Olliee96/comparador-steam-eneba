@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>205 ideias extraordinárias — funcionalidades</title>
+<style>
+  :root{ --bg:#0a0e16; }
+  *{box-sizing:border-box;}
+  body{margin:0; padding:32px 20px 90px; background:var(--bg); font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif; color:#e5e7eb;}
+  .wrap{max-width:980px; margin:0 auto;}
+  h1{font-size:21px; margin:0 0 6px;}
+  p.sub{color:#94a3b8; font-size:12.5px; margin:0 0 8px; max-width:780px; line-height:1.55;}
+  p.excluded{color:#5c6b80; font-size:10.5px; margin:0 0 18px; max-width:820px; line-height:1.6;}
+  .toolbar{position:sticky; top:0; z-index:20; background:rgba(10,14,22,.94); backdrop-filter:blur(8px); padding:10px 0 12px; border-bottom:1px solid rgba(255,255,255,.08); margin-bottom:18px; display:flex; gap:8px; align-items:center; flex-wrap:wrap;}
+  .toolbar input{flex:1 1 220px; min-width:180px; padding:8px 11px; border-radius:8px; border:1px solid rgba(255,255,255,.14); background:#12161f; color:#fff; font-size:12.5px;}
+  .toolbar input::placeholder{color:#5c6b80;}
+  .toolbar button{padding:8px 11px; border-radius:8px; border:1px solid rgba(255,255,255,.14); background:#12161f; color:#cbd5e1; font-size:11px; font-weight:700; cursor:pointer;}
+  .toolbar button:hover{background:#1a2030; color:#fff;}
+  .toolbar button.active{background:rgba(250,204,21,.16); border-color:rgba(250,204,21,.4); color:#fde68a;}
+  .toolbar .count{font-size:11px; color:#64748b; white-space:nowrap;}
+  .legend{display:flex; gap:12px; margin-bottom:20px; flex-wrap:wrap; font-size:10.5px; color:#94a3b8; align-items:center;}
+  .legend b{color:#e5e7eb;}
+  .legend .star-note{color:#fde68a; font-weight:700;}
+  details.cat{margin-bottom:8px; border:1px solid rgba(255,255,255,.08); border-radius:10px; overflow:hidden; background:#0e131c;}
+  details.cat > summary{list-style:none; cursor:pointer; padding:11px 13px; display:flex; align-items:center; gap:10px; background:#12161f; user-select:none;}
+  details.cat > summary::-webkit-details-marker{display:none;}
+  details.cat > summary::before{content:"▸"; color:#64748b; font-size:11px; transition:transform .15s ease;}
+  details.cat[open] > summary::before{transform:rotate(90deg);}
+  details.cat > summary h2{font-size:12.5px; margin:0; color:#fff; text-transform:uppercase; letter-spacing:.5px; flex:0 0 auto;}
+  details.cat > summary span.tag{font-size:10.5px; color:#64748b; flex:1 1 auto;}
+  details.cat > summary span.qty{font-size:10px; font-weight:800; color:#93c5fd; background:rgba(96,165,250,.14); padding:2px 7px; border-radius:999px; flex:0 0 auto;}
+  details.cat > summary span.qty.stars{color:#fde68a; background:rgba(250,204,21,.14); margin-left:2px;}
+  .rows{}
+  .row{display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:5px 13px; border-top:1px solid rgba(255,255,255,.05); font-size:11px; cursor:pointer;}
+  .row:hover{background:rgba(255,255,255,.03);}
+  .row.starred{background:rgba(250,204,21,.05);}
+  .row.starred:hover{background:rgba(250,204,21,.09);}
+  .row .n{flex:0 0 26px; color:#4b5768; font-weight:800; font-size:9px;}
+  .row .star{flex:0 0 auto; font-size:11px; margin-right:-2px;}
+  .row .name{flex:0 0 auto; max-width:200px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:700; color:#f1f5f9;}
+  .row.starred .name{color:#fde68a;}
+  .row .desc{flex:1 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:#8b96a5;}
+  .row.expanded .desc{white-space:normal; overflow:visible;}
+  .row.expanded .name{white-space:normal; max-width:none;}
+  .row .badge{flex:0 0 auto; font-size:8px; font-weight:800; padding:1px 6px; border-radius:999px; margin-left:3px;}
+  .impact-alto{background:rgba(34,197,94,.16); color:#86efac;}
+  .impact-medio{background:rgba(96,165,250,.16); color:#93c5fd;}
+  .impact-baixo{background:rgba(148,163,184,.16); color:#cbd5e1;}
+  .effort-facil{background:rgba(34,197,94,.1); color:#bbf7d0;}
+  .effort-medio{background:rgba(245,158,11,.1); color:#fde68a;}
+  .effort-dificil{background:rgba(239,68,68,.1); color:#fecaca;}
+  .status-done{background:rgba(34,197,94,.18); color:#86efac;}
+  .status-substituted{background:rgba(96,165,250,.18); color:#93c5fd;}
+  .status-deferred{background:rgba(148,163,184,.14); color:#94a3b8;}
+  .row.status-row-done{background:rgba(34,197,94,.045);}
+  .row.status-row-done:hover{background:rgba(34,197,94,.08);}
+  .row .note{display:none; flex-basis:100%; margin:4px 0 0 34px; padding:5px 8px; border-radius:6px; background:rgba(255,255,255,.03); color:#7d8ba0; font-size:10px; line-height:1.4;}
+  .row.expanded .note{display:block;}
+  .row.hidden{display:none;}
+  footer{max-width:980px; margin:30px auto 0; padding-top:16px; border-top:1px solid rgba(255,255,255,.08); color:#64748b; font-size:11px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>205 ideias extraordinárias — funcionalidades para a extensão</h1>
+  <p class="sub">Cada linha é compacta por padrão (1 linha só); clique nela pra expandir a descrição completa (e ver a nota de implementação, quando houver). Use a busca pra filtrar por qualquer palavra. <span class="star-note">⭐ marca as que eu realmente acho boas de verdade</span> — impacto alto e esforço fácil ou médio. Todas viáveis sem servidor, sem contas e sem APIs pagas.</p>
+  <p class="excluded"><b>Fora da lista (já descartadas):</b> sincronizar biblioteca real, completar coleção, custo por hora jogada, biblioteca compartilhada de família, busca em linguagem natural, resumo de reviews por IA, pacote sob medida, "vale a pena a DLC", narração de reviews, comando de voz, piloto automático de compra, overlay de streamer, app mobile, versão Steam Deck, API pública, mural comunitário, selos de reputação com servidor, desafio entre amigos, cashback/parcerias, assinatura.</p>
+
+  <div class="toolbar">
+    <input type="text" id="search" placeholder="Buscar ideia (ex: wishlist, cache, selo, badge)...">
+    <button id="onlyStars">⭐ Só as marcadas</button>
+    <button id="onlyImplemented">✅ Só implementadas</button>
+    <button id="expandAll">Expandir tudo</button>
+    <button id="collapseAll">Recolher tudo</button>
+    <span class="count" id="count"></span>
+  </div>
+
+  <div class="legend">
+    <span><b>Impacto</b> — <span class="badge impact-alto">Alto</span> <span class="badge impact-medio">Médio</span> <span class="badge impact-baixo">Baixo</span></span>
+    <span><b>Esforço</b> — <span class="badge effort-facil">Fácil</span> <span class="badge effort-medio">Médio</span> <span class="badge effort-dificil">Difícil</span></span>
+    <span><b>Status</b> — <span class="badge status-done">✅ Implementado</span> <span class="badge status-substituted">🔄 Substituído</span> <span class="badge status-deferred">⏸ Adiado</span></span>
+  </div>
+
+  <div id="categories"></div>
+</div>
+<footer>205 ideias no total, 25 marcadas com ⭐, 6 implementadas, 1 substituída, 1 adiada. Me diga os números que quer que eu detalhe com plano técnico.</footer>
+
+<script>
+const catInfo = {
+  gA: ["Inteligência local", "usa dados que a extensão já coleta, sem IA paga"],
+  gB: ["Redução de fricção", "menos cliques, menos espera"],
+  gC: ["Confiança e segurança", "tirar o medo de comprar na Eneba"],
+  gD: ["Hábito e engagement", "motivos pra voltar sem precisar comprar"],
+  gE: ["Performance e qualidade", "extensão mais rápida e mais estável"],
+  gF: ["Integração com a página Steam", "aparecer onde o usuário já está"]
+};
+
+// 6º valor de cada item = 1 quando é uma das ⭐ (impacto alto + esforço fácil/médio)
+const groups = {
+  gA: [
+    [1,"Seu ano em economia","Resumo tipo 'Spotify Wrapped': total economizado, jogo mais barato achado, loja que mais venceu no ano.","alto","medio",1,"done","Implementado como resumo da sessão no painel de ranking (economia potencial + loja que mais venceu). Não é 'do ano' — o histórico guarda os últimos pontos, não uma janela de calendário."],
+    [2,"Previsão de queda por padrão histórico","Usa o histórico já salvo pra estimar quando o jogo costuma entrar em promoção (sem IA, só estatística simples).","alto","dificil",0,"done","Mesclado com #6 numa frase só ('cai em média a cada X dias'), calculada a partir de quedas de preço reais já registradas. Só aparece com dados suficientes (≥2 quedas)."],
+    [3,"Menor preço já visto","Mostra o menor preço Steam/Eneba que a extensão já capturou daquele jogo, pra saber se agora é bom de verdade.","alto","facil",1,"done","Implementado no painel 'Mais': mostra o menor preço já visto (Steam/Eneba) e um selo 🏆 'Novo mínimo histórico' quando bate o recorde. Mesclado com #52."],
+    [4,"Detector de desconto falso","Avisa quando o % anunciado ainda está acima do menor preço histórico real já visto.","alto","medio",1],
+    [5,"Ranking pessoal de loja vencedora","Conta quantas vezes Steam x Eneba venceu nas suas comparações e mostra qual foi melhor pra você.","medio","facil"],
+    [6,"Alerta de sazonalidade","Baseado em quedas já observadas localmente, sugere 'espere mais X dias, historicamente cai aqui'.","medio","dificil",0,"done","Mesclado com #2 — mesma frase de padrão de queda no painel 'Mais', em vez de duas features quase iguais."],
+    [7,"Calculadora de taxa transparente","Mostra exatamente quanto a taxa de conversão está 'custando' sobre o preço bruto da Eneba.","medio","facil"],
+    [8,"Sparkline no badge","Gráfico minúsculo de linha com a variação de preço recente, direto no card, sem abrir histórico completo.","medio","medio"],
+    [41,"Índice de volatilidade do jogo","Mostra se o preço costuma variar muito ou pouco, baseado no histórico local, pra saber se vale esperar.","medio","medio"],
+    [42,"Dia da semana mais barato","Detecta, pelos registros locais, em que dia da semana os preços tendem a estar mais baixos.","medio","dificil"],
+    [43,"Padrão por editora","Agrega o histórico de vários jogos da mesma publisher pra sugerir 'essa editora costuma dar desconto a cada X dias'.","medio","dificil"],
+    [44,"Comparativo por gênero","Mostra se o desconto atual está acima ou abaixo da média histórica observada para jogos do mesmo gênero.","medio","dificil",0,"substituted","Não existe dado de gênero em lugar nenhum do código. Substituído por algo real: desconto atual vs. média histórica do PRÓPRIO jogo, implementado no painel 'Mais'."],
+    [45,"Intervalo de confiança do bom negócio","Em vez de nota fixa, mostra uma faixa ('entre bom e ótimo') baseada na variação normal de preço do jogo.","medio","medio"],
+    [46,"Dias desde a última mudança","Indicador de 'preço parado há X dias' ajuda a saber se está estagnado ou prestes a mudar.","baixo","facil"],
+    [47,"Delta edição padrão vs deluxe","Calcula se a diferença de preço entre edições se manteve consistente ao longo do tempo.","medio","medio"],
+    [48,"Auto-calibração do limiar de bom negócio","A extensão aprende, com base nos jogos que você realmente abriu/comprou, qual nota mínima costuma te interessar.","alto","dificil",0,"deferred","Não implementado: precisaria rastrear cliques/compras do usuário, o que não existe hoje. Fica como projeto à parte (criar esse rastreamento primeiro)."],
+    [49,"Mapa de calor mensal","Calendário simples marcando em quais meses aquele jogo historicamente teve os melhores preços vistos por você.","medio","medio"],
+    [50,"Projeção de quanto falta pro menor preço","Se o preço atual está X% acima do menor já visto, mostra a diferença em R$ que ainda falta cair.","alto","facil",1],
+    [51,"Câmbio implícito ao longo do tempo","Como o preço da Eneba muda com a taxa de conversão, só com o que a extensão já registrou (sem API externa).","baixo","dificil"],
+    [52,"Alerta de primeira vez abaixo de R$X","Quando o preço cruza um valor redondo pela primeira vez no seu histórico local.","medio","medio",0,"done","Mesclado com #3 — mesmo selo 🏆 'Novo mínimo histórico' no painel 'Mais'."],
+    [53,"Generosidade de desconto por loja","Compara se Steam ou Eneba historicamente dá descontos maiores nesse tipo de jogo.","medio","dificil"],
+    [54,"Detecção de reset de preço base","Identifica quando um jogo 'reseta' o preço base (aumento) comparado ao seu histórico salvo.","medio","medio"],
+    [55,"Timeline anotada","No histórico, marca visualmente picos e vales com pequenas legendas ('menor preço visto aqui').","medio","medio"],
+    [56,"Ontem vs hoje","Diferença direta de preço desde a sua última visita àquele jogo.","medio","facil"],
+    [57,"Ranking dos que mais caíram","Dentre os que você acompanha, lista os que tiveram queda percentual maior nos últimos registros.","alto","medio",1,"done","Já existia! É o modo 'Queda recente' do painel de ranking — não precisou de código novo."],
+    [58,"Economia acumulada por jogo","Soma quanto você já teria economizado historicamente sobre aquele título, olhando todas as comparações.","medio","facil"],
+    [59,"Alerta de estabilidade","Quando um preço fica igual por muitas visitas, sinaliza 'estável, sem pressa'.","baixo","facil"],
+    [60,"Cruzamento DLC vs jogo base","Soma o histórico de DLCs relacionadas pra estimar custo total da experiência completa ao longo do tempo.","medio","dificil"],
+    [61,"Melhor dia pra comprar pessoal","Cruza os dias em que você mais historicamente encontrou boas ofertas (seu padrão, não do mercado).","medio","medio"],
+    [62,"Quociente de paciência","Estima, pela sua própria história de espera vs compra, se você tende a esperar demais e perder promoções.","baixo","dificil"],
+    [63,"Preço voltando ao normal","Sinaliza quando uma promoção está prestes a acabar, com base na duração média de promoções similares já vistas.","alto","dificil"],
+    [64,"Score de raridade da promoção","Quantas vezes esse desconto específico já apareceu no seu histórico — raro pontua mais alto.","medio","medio"],
+    [65,"Picos e vales por trimestre","Visão condensada de quando os preços mais subiram/desceram nos últimos 3 meses.","baixo","medio"],
+    [66,"Detecção de erro de preço","Quando o valor cai muito abaixo de qualquer coisa já vista, sinaliza possível erro temporário, não promoção real.","alto","medio",1],
+    [67,"Comparador de família de jogos","Pra franquias com vários títulos, agrega o comportamento histórico de todos pra prever o próximo.","baixo","dificil"],
+    [68,"Espera vs compra com números, não opinião","Mostra só a frequência histórica de queda e a magnitude média, e deixa você decidir.","alto","medio",1],
+    [69,"Grau de certeza dos seus dados","Quantas vezes o preço foi confirmado manualmente vs estimado, dando um selo de confiança dos seus próprios dados.","medio","medio"],
+    [70,"Exportar meu histórico de preços","Botão pra baixar em CSV tudo que a extensão já observou daquele jogo.","baixo","facil"]
+  ],
+  gB: [
+    [9,"Copiar oferta pronta pra grupo","Expande o 'copiar oferta' pra já formatar nome + preço + link + desconto, pronto pra colar no WhatsApp/Discord.","medio","facil"],
+    [10,"Atalho de teclado global","Uma tecla (ex: C) abre/fecha o badge na página Steam sem precisar do mouse.","medio","facil"],
+    [11,"Modo só me avise se for bom","Colapsa o badge visualmente a menos que a nota da compra passe de um limiar configurável.","alto","medio",1],
+    [12,"Comparação em lote na wishlist","Um botão na própria wishlist da Steam roda a comparação de tudo de uma vez, ordenado por economia.","alto","dificil"],
+    [13,"Abrir Eneba já na página certa","Evita abrir a Eneba e ter que buscar de novo — vai direto pro produto já resolvido.","alto","medio",1],
+    [14,"Pré-carregamento no hover","Passar o mouse sobre um card já dispara a comparação em segundo plano, resultado pronto ao clicar.","medio","dificil"],
+    [71,"Menu de contexto (botão direito)","Botão direito em qualquer link de jogo na Steam mostra 'Comparar preço' sem precisar abrir a página.","alto","dificil"],
+    [72,"Preview instantâneo no hover","Segurar o mouse sobre um card de jogo já mostra um mini-tooltip com o preço Eneba.","alto","medio",1],
+    [73,"Barra de ferramentas fixa","Ícone fixo no canto da tela com acesso rápido às últimas 5 comparações.","medio","medio"],
+    [74,"Alternar região com um clique","Botão rápido pra recalcular o preço considerando outra região sem reabrir a página.","medio","medio"],
+    [75,"Comparar do clipboard","Colar qualquer link de jogo copiado e a extensão já compara, mesmo fora da página da Steam.","medio","dificil"],
+    [76,"Painel flutuante arrastável","O badge pode ser arrastado pra qualquer canto da tela e a extensão lembra a posição preferida.","medio","medio"],
+    [77,"Marcar todos como revisados","Ação em lote pra limpar de uma vez os pendentes de revisão acumulados.","medio","facil"],
+    [78,"Ignorar em lote","Selecionar múltiplos jogos irrelevantes e ignorar todos de uma vez.","medio","facil"],
+    [79,"Abrir Steam e Eneba juntos","Um clique abre as duas abas lado a lado já na página certa de cada uma.","medio","facil"],
+    [80,"Atalho recheck rápido","Re-consultar o preço de um jogo específico sem esperar o ciclo automático de atualização.","medio","facil"],
+    [81,"Presets de filtro salvos","Salvar combinações de filtro (ex: 'nota > 80 e risco baixo') pra alternar com um clique.","medio","medio"],
+    [82,"Indicador no ícone da extensão","O ícone da barra de ferramentas mostra um número com quantas boas ofertas foram encontradas na aba atual.","alto","facil",1],
+    [83,"Modo foco","Esconde avisos e chips extras, mostra só os cards com desconto real, com um botão.","medio","facil"],
+    [84,"Compactar todos de uma vez","Um botão recolhe todos os badges 'Mais' abertos na tela simultaneamente.","baixo","facil"],
+    [85,"Buscar por nome no popup","Campo de busca no popup pra pular direto pro jogo, sem rolar a página da Steam.","medio","medio"],
+    [86,"Copiar todos os links comparados","Gera uma lista única com todos os jogos comparados na sessão, pronta pra compartilhar.","baixo","facil"],
+    [87,"Zoom rápido do badge","Atalho pra aumentar temporariamente o tamanho do card sem mudar a configuração padrão.","baixo","facil"],
+    [88,"Não perguntar de novo (por sessão)","Silenciar avisos repetidos do mesmo tipo dentro da mesma sessão de navegação.","medio","facil"],
+    [89,"Reabrir última comparação fechada","Tipo 'reabrir aba fechada' do navegador, mas pro último badge dispensado.","baixo","medio"],
+    [90,"Toggle de moeda exibida","Alternar rapidamente entre preço bruto ou já com taxa aplicada, sem abrir configurações.","medio","facil"],
+    [91,"Scroll automático até o próximo pendente","Atalho que rola a página até o próximo card ainda não revisado.","baixo","medio"],
+    [92,"Duplo clique pra favoritar","Duplo clique no preço já favorita o jogo, sem abrir o menu de ações.","medio","facil"],
+    [93,"Modo teclado apenas","Navegar entre todos os cards da página usando só as setas do teclado.","baixo","dificil"],
+    [94,"Autocompletar busca na Eneba","Ao abrir a Eneba pela extensão, o campo de busca já vem preenchido com o nome exato do jogo.","alto","medio",1],
+    [95,"Resumo copiável em uma linha","Versão ultra curta ('Elden Ring: -25% na Eneba, R$134,50') pra colar rapidinho em qualquer lugar.","medio","facil"],
+    [96,"Painel lateral recolhível por gesto","Arrastar a borda do painel pra abrir/fechar, sem precisar clicar num botão.","baixo","medio"],
+    [97,"Fila de comparar depois","Arrastar um jogo pra uma fila e revisar tudo de uma vez mais tarde.","medio","medio"],
+    [98,"Indicador de progresso da varredura","Barra simples mostrando quantos cards da página já foram comparados.","baixo","facil"],
+    [99,"Desfazer ignorar com um clique","Desfazer a última ação de ignorar sem navegar até a lista de ignorados.","medio","facil"],
+    [100,"Modo compacto automático","A extensão detecta janela estreita e já muda pro layout compacto sozinha.","medio","medio"]
+  ],
+  gC: [
+    [15,"Selo verificado por você","Quando o usuário confirma manualmente o produto certo, o card ganha um selo de confiança diferenciado.","alto","facil",1],
+    [16,"Conta aberta da taxa","Tooltip mostrando o cálculo exato de como o preço final da Eneba foi estimado.","alto","facil",1],
+    [17,"Checklist de segurança antes de abrir","Lista visual (ativação, região, vendedor) como um 'confere antes de ir' educativo.","alto","medio",1],
+    [18,"Nota do vendedor daquele anúncio","Extrai e mostra a nota específica do vendedor daquele anúncio, não só da loja em geral.","medio","medio"],
+    [19,"Aviso de incompatibilidade regional","Alerta quando o tipo de ativação previsto não bate com o padrão esperado pra região informada.","medio","medio"],
+    [20,"Modo cético","Deixa todo resultado não confirmado manualmente com aviso de revisão bem visível, não escondido em 'Mais'.","medio","facil"],
+    [21,"Comparação visual de capa","Preview automático da capa/nome do produto na Eneba lado a lado com a capa da Steam.","medio","dificil"],
+    [101,"Consistência de vendedor ao longo do tempo","Alerta se o mesmo anúncio mudou de vendedor entre visitas.","medio","medio"],
+    [102,"Aviso preço bom demais","Quando o desconto foge muito do padrão histórico do próprio jogo, sinaliza pra conferir com atenção redobrada.","alto","medio",1],
+    [103,"Lembrete de instruções de resgate","Ao lado do preço, lembrete rápido de como ativar a chave Steam.","baixo","facil"],
+    [104,"Link direto pra política de reembolso","Acesso rápido à política de reembolso da Eneba, sem precisar procurar no site.","medio","facil"],
+    [105,"Aviso de idioma/legendas","Se a ficha expõe idioma disponível, alerta quando não inclui português.","medio","medio"],
+    [106,"Checagem de edição igual","Compara o nome exato da edição (Standard/Deluxe/GOTY) nos dois lados pra evitar comparar produtos diferentes.","alto","medio",1],
+    [107,"Aviso de classificação etária divergente","Sinaliza se a idade recomendada difere entre as fichas.","baixo","medio"],
+    [108,"Verificação de requisitos de sistema","Confere se os requisitos batem entre as duas fichas, indício extra de mesmo jogo/edição.","baixo","medio"],
+    [109,"Similaridade de título (fuzzy match)","Mostra um percentual de quão parecido é o nome encontrado com o nome real.","alto","medio",1],
+    [110,"Aviso de anúncio muito recente","Sinaliza quando o anúncio é novo demais pra ter histórico de confiança.","medio","facil"],
+    [111,"Selo de correspondência confirmada X vezes","Mostra quantas vezes você já confirmou aquele mesmo mapeamento appId↔produto.","medio","facil"],
+    [112,"Timer respire antes de comprar (opcional)","Segura o clique de abrir por 3 segundos em compras de valor alto, só pra evitar clique por impulso.","baixo","facil"],
+    [113,"Aviso de tipo de conta necessária","Lembrete se a ativação exige vincular a uma conta região-travada.","medio","medio"],
+    [114,"Comparador de capa lado a lado","Imagem da capa Steam e Eneba lado a lado pra conferência visual rápida.","medio","medio"],
+    [115,"Log local de decisões","Histórico privado de 'abri mas não comprei' vs 'comprei', só pra você revisar depois.","baixo","facil"]
+  ],
+  gD: [
+    [22,"Watchlist com notificação de preço","Favorita jogos ainda não comprados e recebe aviso do navegador quando o preço cai abaixo do seu alvo.","alto","medio",1],
+    [23,"Resumo da semana no popup","Ao abrir a extensão: quantos jogos comparou, quanto economizaria comprando na loja mais barata.","medio","facil"],
+    [24,"Modo caça-promoção","Tela dedicada que varre wishlist/favoritos e ordena por 'melhor negócio agora'.","alto","medio",1],
+    [25,"Conquistas locais","Badges tipo '10 comparações', 'primeira economia de R$100+', guardados só no armazenamento local.","baixo","facil"],
+    [26,"Retrospectiva mensal automática","Todo dia 1º, um resumo amigável do mês anterior aparece sozinho.","medio","facil"],
+    [27,"Lembrar em 3 dias","Se o usuário não decide na hora, oferece reabrir a comparação automaticamente numa próxima visita.","medio","medio"],
+    [28,"Modo descoberta na home da Steam","Destaca os jogos da lista de favoritos que já têm bom desconto na Eneba, mesmo fora da página do produto.","alto","dificil"],
+    [116,"Resumo diário opcional","Notificação leve uma vez por dia com 'hoje você viu X jogos com desconto melhor na Eneba'.","medio","facil"],
+    [117,"Contador de sequência (streak)","Quantos dias seguidos você abriu a extensão, só como curiosidade motivacional.","baixo","facil"],
+    [118,"Há um ano","Mostra quanto aquele jogo custava exatamente um ano atrás, se havia dado no seu histórico.","medio","medio"],
+    [119,"Spotlight rotativo de favoritos","A cada abertura do popup, destaca um jogo aleatório da sua lista de favoritos com o preço atual.","baixo","facil"],
+    [120,"Cartão de compartilhamento de vitória","Gera uma imagem simples com 'economizei R$X neste jogo' pra postar em qualquer lugar.","medio","medio"],
+    [121,"Aviso sonoro opcional","Som discreto (off por padrão) quando um jogo favoritado atinge a nota de compra desejada.","baixo","facil"],
+    [122,"Piscar o título da aba","Quando encontra uma oferta muito boa, o título da aba pisca brevemente pra chamar atenção.","baixo","facil"],
+    [123,"Alvo de economia por trimestre","Usuário define uma meta ('economizar R$300') e a extensão mostra o progresso.","medio","medio"],
+    [124,"Hall da fama pessoal","Lista das 10 melhores ofertas que você já aproveitou, guardada localmente.","baixo","facil"],
+    [125,"Onboarding em carrossel","Tour rápido e dispensável na primeira instalação mostrando os principais recursos.","medio","medio"],
+    [126,"Tema cosmético desbloqueável","Após marcos de uso (ex: 50 comparações), libera uma variação de cor pro badge, só estética.","baixo","medio"],
+    [127,"Animação em grande economia","Pequena celebração (confete discreto) quando a economia passa de um valor alto definido pelo usuário.","baixo","facil"],
+    [128,"Retrospectiva de fim de semana","Resumo leve toda segunda-feira do que rolou de comparações no fim de semana.","baixo","facil"],
+    [129,"Lembrete de wishlist esquecida","Se um jogo está favoritado há muito tempo sem atividade, sugere rever se ainda tem interesse.","medio","medio"],
+    [130,"Termômetro de atividade","Indicador visual de quantas comparações você fez essa semana vs a sua própria média.","baixo","medio"],
+    [131,"Convite pra revisar agendado","Se você marcou 'lembrar depois', a extensão sozinha reabre a comparação quando você volta à Steam.","medio","medio"],
+    [132,"Modo só descoberta passiva","Sinaliza silenciosamente na navegação normal sem exigir nenhuma ação.","medio","facil"],
+    [133,"Personalização do tom das mensagens","Usuário escolhe o tom (direto, engraçado, sóbrio) pros avisos de economia.","baixo","medio"],
+    [134,"Calendário de sazonalidade conhecida","Lembrete das datas públicas de grandes promoções sazonais da Steam (verão, inverno etc).","medio","facil"],
+    [135,"Widget de próxima decisão","Destaca automaticamente qual jogo está mais perto de 'virar uma boa hora' pelos seus próprios critérios.","alto","dificil"],
+    [136,"Exportar retrospectiva em imagem","Parecido com o cartão de vitória, mas pro resumo anual inteiro.","baixo","medio"],
+    [137,"Favoritos com prioridade manual","Reordenar sua lista de favoritos por prioridade pessoal (arrastar e soltar).","medio","medio"],
+    [138,"Lista de ainda não decidiu","Jogos que você abriu mas não marcou como comprado nem ignorado, pra revisar depois.","medio","facil"],
+    [139,"Notinha de contexto ao voltar","Ao reabrir a Steam depois de dias, um resumo rápido do que mudou nos jogos marcados.","medio","medio"],
+    [140,"Emblema de primeira economia","Reconhecimento na primeira vez que o usuário realmente usa a comparação pra decidir a compra.","baixo","facil"],
+    [141,"Configurar frequência de resumos","Escolher resumo diário, semanal, mensal ou nenhum — controle total, sem spam.","medio","facil"],
+    [142,"Reavaliação de preço-alvo","Depois de um tempo sem o alvo ser atingido, sugere 'esse alvo ainda faz sentido, ou quer ajustar?'.","medio","medio"],
+    [143,"Mini-jogo de estimativa","Antes de revelar o preço da Eneba, deixa o usuário 'adivinhar' o desconto, só por diversão.","baixo","medio"],
+    [144,"Diário de decisões","Espaço opcional pra anotar por que decidiu comprar ou esperar, guardado local.","baixo","facil"],
+    [145,"Você já olhou esse jogo X vezes","Reconhece padrão de indecisão, só como informação amigável, sem pressão.","medio","facil"],
+    [146,"Playlist de descobertas da semana","Reúne todos os jogos novos que apareceram com bom desconto durante a semana.","medio","medio"],
+    [147,"Boletim único no fim do dia","Em vez de várias notificações separadas, tudo condensado numa única mensagem.","medio","facil"],
+    [148,"Contador de quase comprei","Quantas vezes você abriu a Eneba pela extensão mas não voltou pra confirmar.","baixo","medio"],
+    [149,"Painel de metas múltiplas","Várias metas simultâneas, cada uma com sua barra de progresso.","medio","medio"],
+    [150,"Convite de retomada gentil","Se ficou muito tempo sem usar, uma mensagem única de 'bem-vindo de volta, olha o que mudou'.","medio","medio"],
+    [151,"Timeline pessoal de conquistas","Linha do tempo visual dos marcos que você foi batendo com a extensão.","baixo","medio"],
+    [152,"Modo férias","Pausa completamente notificações e resumos por X dias, sem desinstalar nada.","medio","facil"],
+    [153,"Revisão em massa mensal","Uma vez por mês, convite pra revisar de uma vez só todos os favoritos acumulados.","medio","facil"],
+    [154,"Compartilhar meta com texto pronto","Gera uma frase pronta sobre sua meta de economia pra colar onde quiser.","baixo","facil"],
+    [155,"Indicador de não teve novidade","Mensagem discreta confirmando que nada mudou, pra reduzir ansiedade de estar perdendo algo.","baixo","facil"]
+  ],
+  gE: [
+    [29,"Cache com expiração adaptativa","Jogos que raramente mudam de preço cacheiam mais tempo; lançamentos recentes atualizam mais rápido.","medio","medio"],
+    [30,"Modo leve pra conexão lenta","Desativa animações/blur, carrega preço primeiro e o resto depois, com prioridade.","medio","facil"],
+    [31,"Auditoria de listeners órfãos","Revisão do observer pattern pra garantir que badges removidos no scroll infinito não deixem listener acumulando.","medio","medio"],
+    [32,"Pré-computar nota em background","Move o cálculo do score pra rodar assim que o preço chega, não a cada render.","medio","medio"],
+    [33,"Modo depuração visual","Overlay com métricas (tempo de resposta, cache hit/miss) só pra você, nunca pro usuário final.","baixo","facil"],
+    [34,"Testes automáticos de regressão visual","Screenshot do badge em cada estado, comparado automaticamente após mudanças de CSS.","medio","dificil"]
+  ],
+  gF: [
+    [35,"Badge na busca da Steam","Mini-indicador de 'tem desconto na Eneba' direto na lista de resultados de busca, antes de abrir o jogo.","alto","dificil"],
+    [36,"Badge em páginas de DLC","Estende a mesma comparação pras páginas de DLC individual, não só jogo-base.","medio","medio"],
+    [37,"Aviso no carrinho da Steam","Ao adicionar ao carrinho, um aviso discreto 'tem oferta melhor na Eneba' antes de finalizar.","alto","medio",1],
+    [38,"Mini-resumo na wishlist","Ao lado de cada item da wishlist, um '-25%' compacto sem precisar abrir o badge inteiro.","alto","medio",1],
+    [39,"Histórico de preço local no Mais","Tipo SteamDB, mas construído só com os dados que você mesmo já capturou.","medio","medio"],
+    [40,"Indicador em telas de gênero/categoria","Nas listas de gênero da Steam, sinaliza quais já têm desconto melhor na Eneba.","medio","dificil"],
+    [156,"Badge na página de curadoria","Indicador nas listas recomendadas por curadores (Curators).","baixo","medio"],
+    [157,"Badge na Central de Comunidade","Indicador discreto na hub de comunidade do jogo.","baixo","medio"],
+    [158,"Badge na aba de Discussões","Aviso sutil de preço ao navegar nas discussões do jogo.","baixo","medio"],
+    [159,"Badge nas Screenshots","Mini-indicador flutuante na galeria de imagens do jogo.","baixo","facil"],
+    [160,"Badge no player de trailers","Indicador no canto do player de vídeo da página.","baixo","facil"],
+    [161,"Badge na aba de Workshop","Mostra info do jogo base relacionado ao item de workshop, quando aplicável.","baixo","dificil"],
+    [162,"Badge na página de Conquistas","Lembrete discreto do preço ao ver a lista de achievements.","baixo","facil"],
+    [163,"Badge nos requisitos de sistema","Ao rolar até essa seção, reforça o preço comparado.","baixo","facil"],
+    [164,"Badge na página do publisher","Lista rápida de quais jogos daquela editora têm desconto melhor na Eneba.","medio","dificil"],
+    [165,"Badge na página de franquia","Ao ver todos os jogos de uma série, sinaliza quais valem mais a pena.","medio","dificil"],
+    [166,"Badge em Bundles da Steam","Compara o preço do pacote combinado com a soma dos itens na Eneba.","alto","dificil"],
+    [167,"Badge em pré-vendas (upcoming)","Marca o jogo pra comparação automática assim que for lançado.","medio","medio"],
+    [168,"Badge na fila de descoberta","Indicador nos jogos sugeridos durante a navegação da Discovery Queue.","medio","dificil"],
+    [169,"Badge em Jogos Populares Agora","Sinaliza os mais jogados do momento que têm desconto melhor alhures.","medio","medio"],
+    [170,"Badge em Em Breve Com Desconto","Cruza a lista de pré-vendas com desconto já anunciado.","medio","medio"],
+    [171,"Badge nas Ofertas em Destaque","Reforça, na própria vitrine da Steam, quais já perdem pra Eneba.","alto","medio",1],
+    [172,"Badge em Novidades e Atualizações","Ao ver patch notes, lembrete discreto de preço se ainda não comprou.","baixo","facil"],
+    [173,"Badge em Jogos Relacionados","Estende a comparação pros itens sugeridos no rodapé da página.","medio","medio"],
+    [174,"Badge em eventos sazonais","Indicador nos jogos indicados/vencedores dos Steam Awards.","baixo","dificil"],
+    [175,"Badge na aba de Guias","Lembrete lateral do preço enquanto o usuário lê um guia do jogo.","baixo","medio"],
+    [176,"Badge na loja de Pontos Steam","Cruzamento se o jogo relacionado a um item de pontos tem desconto melhor.","baixo","dificil"],
+    [177,"Badge na comparação de edições","Mostra a comparação de preço lado a lado pra cada edição (Standard/Deluxe).","alto","medio",1],
+    [178,"Badge no carrossel de recomendados","Estende o indicador pros carrosséis 'você pode gostar de' na home.","medio","dificil"],
+    [179,"Badge nas tags clicáveis","Ao clicar numa tag de gênero, pré-carrega comparação da lista filtrada.","medio","dificil"],
+    [180,"Badge nas notificações nativas","Reforço cruzado no painel de notificações do cliente, quando acessível via web.","baixo","dificil"],
+    [181,"Badge na página de reviews","Indicador fixo enquanto o usuário rola as análises de outros jogadores.","medio","medio"],
+    [182,"Badge na aba de compatibilidade Deck","Cruza status de 'verificado' com preço, direto na seção web da própria Steam.","baixo","medio"],
+    [183,"Badge em Recently Viewed","Retoma comparação de onde parou nos itens recém-visualizados.","medio","facil"],
+    [184,"Badge na trilha sonora vinculada","Quando o jogo tem trilha sonora vendida separada, compara ambos os produtos.","baixo","medio"],
+    [185,"Badge em Complete o Pacote","Compara o upgrade de edição sugerido pela própria Steam via Eneba.","medio","medio"],
+    [186,"Badge em buscas por tag específica","Sinaliza os primeiros resultados de cada filtro de tag (Rogue-like, Metroidvania etc).","medio","dificil"],
+    [187,"Badge em Jogos Grátis com DLC paga","Quando aplicável, compara o complemento pago desses jogos gratuitos.","baixo","medio"],
+    [188,"Badge em atualizações de preço nativas","Cruzamento direto com o painel próprio da extensão, se a loja expuser isso.","baixo","dificil"],
+    [189,"Badge abaixo de Sobre Este Jogo","Posição alternativa mais central pra quem não olha o topo da página.","medio","facil"],
+    [190,"Badge na barra lateral nativa","Posição que imita o próprio layout da loja, ao lado do botão 'adicionar ao carrinho'.","alto","medio",1],
+    [191,"Badge no rodapé fixo (sticky)","Aparece só quando o usuário rola bastante e 'esquece' o preço.","medio","medio"],
+    [192,"Badge condicional por scroll","Só aparece quando o usuário chega na seção de preço da própria Steam.","medio","medio"],
+    [193,"Indicador no favicon da aba","Overlay no ícone da aba mostrando se há desconto melhor, enquanto navega naquele jogo.","baixo","dificil"],
+    [194,"Badge em Edições Físicas parceiras","Quando a Steam linka pra parceiros físicos, mostra alternativa Eneba ali também.","baixo","dificil"],
+    [195,"Badge na tela pós-compra","Sugestão de 'da próxima vez, confira a Eneba primeiro' com estimativa do que teria economizado.","medio","facil"],
+    [196,"Badge ao adicionar fundos na carteira","Lembrete de que aquele saldo poderia render mais comprando direto pela Eneba primeiro.","baixo","medio"],
+    [197,"Badge no fluxo de presente (Gift)","Compara o custo de presentear via Steam Gift vs Eneba Gift.","medio","dificil"],
+    [198,"Badge na ativação de produto","Mostra de onde veio a melhor oferta comparável, como referência educativa na tela de resgate.","baixo","facil"],
+    [199,"Badge sensível a idioma da ficha","Ao trocar o idioma da página, atualiza se a comparação de preço muda por região.","baixo","dificil"],
+    [200,"Badge no botão de compartilhar nativo","Adiciona uma opção extra 'compartilhar com preço comparado' no botão de compartilhamento da Steam.","medio","medio"],
+    [201,"Badge miniatura em grid view","Versão reduzida do indicador que cabe no card pequeno da visualização em grade.","medio","medio"],
+    [202,"Badge em linha única em list view","Versão em linha, adaptada ao layout mais denso da visualização em lista.","medio","medio"],
+    [203,"Badge em Ofertas que terminam em breve","Reforça quais dessas ofertas específicas realmente valem a pena vs Eneba.","medio","medio"],
+    [204,"Badge dentro da wishlist nativa com desconto","Insere a coluna Eneba diretamente dentro do painel nativo 'jogos da wishlist com desconto'.","alto","dificil"],
+    [205,"Badge configurável por padrão de URL","Usuário define manualmente em quais tipos de página o badge deve ou não aparecer — controle total.","medio","medio"]
+  ]
+};
+
+const statusLabels = {
+  done: "✅ Implementado",
+  substituted: "🔄 Substituído",
+  deferred: "⏸ Adiado"
+};
+
+const container = document.getElementById("categories");
+let totalCount = 0;
+let starCount = 0;
+let implementedCount = 0;
+for (const [id, [title, subtitle]] of Object.entries(catInfo)) {
+  const items = groups[id] || [];
+  totalCount += items.length;
+  const catStars = items.filter((it) => it[5]).length;
+  starCount += catStars;
+  const catImplemented = items.filter((it) => it[6] === "done").length;
+  implementedCount += catImplemented;
+  const det = document.createElement("details");
+  det.className = "cat";
+  det.dataset.cat = id;
+  det.innerHTML = `
+    <summary><h2>${title}</h2><span class="tag">${subtitle}</span><span class="qty">${items.length}</span>${catStars ? `<span class="qty stars">⭐ ${catStars}</span>` : ""}${catImplemented ? `<span class="qty stars" style="color:#86efac;background:rgba(34,197,94,.14)">✅ ${catImplemented}</span>` : ""}</summary>
+    <div class="rows">
+      ${items.map(([num,name,desc,impact,effort,star,status,note]) => `
+        <div class="row${star ? " starred" : ""}${status === "done" ? " status-row-done" : ""}" data-star="${star ? "1" : "0"}" data-status="${status || ""}" data-text="${(name+" "+desc+" "+(note||"")).toLowerCase().replace(/"/g,'&quot;')}">
+          <span class="n">#${num}</span>
+          ${star ? '<span class="star">⭐</span>' : ""}
+          <span class="name">${name}</span>
+          <span class="desc">${desc}</span>
+          ${status ? `<span class="badge status-${status}">${statusLabels[status] || status}</span>` : ""}
+          <span class="badge impact-${impact}">${impact==='alto'?'Alto':impact==='medio'?'Médio':'Baixo'}</span>
+          <span class="badge effort-${effort}">${effort==='facil'?'Fácil':effort==='medio'?'Médio':'Difícil'}</span>
+          ${note ? `<div class="note">${note}</div>` : ""}
+        </div>`).join("")}
+    </div>`;
+  container.appendChild(det);
+}
+document.getElementById("count").textContent = totalCount + " ideias · " + starCount + " marcadas ⭐ · " + implementedCount + " implementadas ✅";
+
+container.addEventListener("click", (e) => {
+  const row = e.target.closest(".row");
+  if (row) row.classList.toggle("expanded");
+});
+
+document.getElementById("expandAll").addEventListener("click", () => {
+  document.querySelectorAll("details.cat").forEach(d => d.open = true);
+});
+document.getElementById("collapseAll").addEventListener("click", () => {
+  document.querySelectorAll("details.cat").forEach(d => d.open = false);
+});
+
+let onlyStars = false;
+const starsBtn = document.getElementById("onlyStars");
+starsBtn.addEventListener("click", () => {
+  onlyStars = !onlyStars;
+  starsBtn.classList.toggle("active", onlyStars);
+  applyFilters();
+});
+
+let onlyImplemented = false;
+const implementedBtn = document.getElementById("onlyImplemented");
+implementedBtn.addEventListener("click", () => {
+  onlyImplemented = !onlyImplemented;
+  implementedBtn.classList.toggle("active", onlyImplemented);
+  applyFilters();
+});
+
+const searchInput = document.getElementById("search");
+searchInput.addEventListener("input", applyFilters);
+
+function applyFilters() {
+  const q = searchInput.value.trim().toLowerCase();
+  document.querySelectorAll("details.cat").forEach(det => {
+    let anyVisible = false;
+    det.querySelectorAll(".row").forEach(row => {
+      const textMatch = !q || row.dataset.text.includes(q);
+      const starMatch = !onlyStars || row.dataset.star === "1";
+      const implMatch = !onlyImplemented || row.dataset.status === "done";
+      const match = textMatch && starMatch && implMatch;
+      row.classList.toggle("hidden", !match);
+      if (match) anyVisible = true;
+    });
+    det.style.display = anyVisible ? "" : "none";
+    if ((q || onlyStars || onlyImplemented) && anyVisible) det.open = true;
+  });
+}
+</script>
+</body>
+</html>

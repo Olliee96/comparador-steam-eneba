@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>50 ideias extraordinárias — catálogo</title>
+<style>
+  :root{ --bg:#0a0e16; }
+  *{box-sizing:border-box;}
+  body{margin:0; padding:36px 24px 90px; background:var(--bg); font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif; color:#e5e7eb;}
+  .wrap{max-width:1300px; margin:0 auto;}
+  h1{font-size:23px; margin:0 0 6px;}
+  p.sub{color:#94a3b8; font-size:13px; margin:0 0 8px; max-width:760px; line-height:1.55;}
+  p.excluded{color:#5c6b80; font-size:11.5px; margin:0 0 34px; max-width:800px; line-height:1.6;}
+  .cat{margin:40px 0 16px; display:flex; align-items:baseline; gap:10px;}
+  .cat h2{font-size:14px; margin:0; color:#fff; text-transform:uppercase; letter-spacing:.6px;}
+  .cat span{font-size:11px; color:#64748b;}
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:12px;}
+  .idea{border-radius:12px; overflow:hidden; background:#12161f; border:1px solid rgba(255,255,255,.08); box-shadow:0 6px 16px rgba(0,0,0,.35); display:flex; flex-direction:column;}
+  .swatch{height:64px; position:relative;}
+  .idea .num{position:absolute; top:6px; left:8px; font-size:10px; font-weight:800; color:rgba(255,255,255,.75); background:rgba(0,0,0,.35); padding:1px 6px; border-radius:999px;}
+  .idea-body{padding:9px 11px 11px;}
+  .idea-body h3{font-size:12px; margin:0 0 4px; color:#fff;}
+  .idea-body p{font-size:10.5px; color:#9aa5b4; margin:0; line-height:1.4;}
+  footer{max-width:1300px; margin:40px auto 0; padding-top:20px; border-top:1px solid rgba(255,255,255,.08); color:#64748b; font-size:11.5px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>50 ideias extraordinárias — catálogo de direções visuais</h1>
+  <p class="sub">Conceitos novos para o card Eneba × Steam, nenhum repetindo o que já foi feito. Cada tile tem um preview de paleta/textura só pra dar a sensação — não são mockups funcionais ainda. Escolhe os números que quiser e eu monto o mockup de verdade (com preço Steam, preço Eneba, % avaliação e nota da compra).</p>
+  <p class="excluded"><b>Já usados (fora da lista):</b> Atual, Glass Minimal, Steam Native (implementado), Spotlight Ring, Compact Chip, Aurora Glass, Neon Cyberpunk, Fintech Premium, Holográfico, Apple Minimal, Synthwave Sunset, Luxury Gold, Mesh Gradient Dreamy, Neumorphic Soft, Cinematic Spotlight, Compacto 1 (pílula), Compacto 2 (implementado), Compacto 3 (barra + kebab).</p>
+
+  <div class="cat"><h2>Papelaria &amp; Editorial</h2><span>texturas físicas de papel, impressão e escrita</span></div>
+  <div class="grid" id="g1"></div>
+
+  <div class="cat"><h2>Retrô &amp; Nostálgico</h2><span>objetos e mídias de outras décadas</span></div>
+  <div class="grid" id="g2"></div>
+
+  <div class="cat"><h2>Tech &amp; HUD</h2><span>painéis, terminais e interfaces de máquina</span></div>
+  <div class="grid" id="g3"></div>
+
+  <div class="cat"><h2>Materiais &amp; Texturas</h2><span>superfícies físicas simuladas em CSS</span></div>
+  <div class="grid" id="g4"></div>
+
+  <div class="cat"><h2>Temáticos &amp; Lúdicos</h2><span>metáforas divertidas para "economia"</span></div>
+  <div class="grid" id="g5"></div>
+
+  <div class="cat"><h2>Elegante &amp; Institucional</h2><span>sóbrio, premium, confiável</span></div>
+  <div class="grid" id="g6"></div>
+</div>
+<footer>Me diga os números (ex.: "3, 17, 29 e 44") ou peça pra eu escolher os mais fortes — daí construo o mockup funcional dos escolhidos.</footer>
+
+<script>
+const groups = {
+  g1: [
+    ["01","Paper Cutout","camadas de papel recortado, sombra offset, cores flat pastel","linear-gradient(135deg,#fef3c7,#fca5a5)"],
+    ["02","Polaroid Snapshot","moldura branca de foto instantânea, leve rotação, fita adesiva no canto","linear-gradient(135deg,#fff,#e2e8f0)"],
+    ["03","Post-it Note","fundo amarelo colado na tela, fonte manuscrita no desconto","linear-gradient(135deg,#fde68a,#fbbf24)"],
+    ["04","Passaporte / Carimbo","carimbo de aprovado em ângulo, tinta vermelha desgastada","linear-gradient(135deg,#f5f0e1,#d6cbb0)"],
+    ["05","Jornal Impresso","colunas fake, manchete serifada 'ECONOMIZE'","linear-gradient(135deg,#f4f1ea,#c9c2b3)"],
+    ["06","Papiro Egípcio","textura envelhecida bege, ornamentos dourados","linear-gradient(135deg,#e8d5a3,#b8935a)"],
+    ["07","Prancheta de Médico","clipboard com receita de economia, carimbo de prescrição","linear-gradient(135deg,#eef2f5,#cbd5e1)"],
+    ["08","Selo de Correio","borda serrilhada, carimbo de data circular","linear-gradient(135deg,#fee2e2,#fecaca)"],
+    ["09","Livro Aberto (Storybook)","página com dobra central, tipografia clássica","linear-gradient(135deg,#fff7ed,#fed7aa)"],
+    ["10","Cartão de Visita","moldura executiva, relevo a seco","linear-gradient(135deg,#f8fafc,#e2e8f0)"]
+  ],
+  g2: [
+    ["11","Command Line Terminal","fundo preto, prompt $, texto verde fosforescente","linear-gradient(135deg,#000,#001a00)"],
+    ["12","Vinil (Disco)","capsule circular preto com sulcos, label central","radial-gradient(circle,#333,#000)"],
+    ["13","Cassete K7","moldura retrô, rolos girando","linear-gradient(135deg,#4b3621,#8a6d4a)"],
+    ["14","Bilhete de Raspadinha","textura raspadinha cinza metálica","linear-gradient(135deg,#cbd5e1,#94a3b8)"],
+    ["15","Grafite Urbano","parede de tijolo, spray com respingos","linear-gradient(135deg,#7c2d12,#facc15)"],
+    ["16","Placar de Estádio","LED 7 segmentos vermelho, fundo preto","linear-gradient(135deg,#1a0000,#4d0000)"],
+    ["17","Carta de Baralho","canto arredondado, naipe decorativo","linear-gradient(135deg,#fff,#dc2626)"],
+    ["18","Cartaz Noir","preto e branco, holofote diagonal dramático","linear-gradient(135deg,#000,#4b5563)"]
+  ],
+  g3: [
+    ["19","PCB / Circuit Board","trilhas verdes/douradas, pontos de solda","linear-gradient(135deg,#052e16,#166534)"],
+    ["20","Radar Ping","pulso circular tipo sonar, verde militar","radial-gradient(circle,#365314,#1a2e05)"],
+    ["21","Cofre / Vault","porta de cofre, indicador trancado/destrancado","linear-gradient(135deg,#334155,#0f172a)"],
+    ["22","Raio-X","fundo translúcido revelando o preço por trás","linear-gradient(135deg,#0c1a2e,#1e3a5f)"],
+    ["23","HUD Militar","mira tipo FPS, colchetes nos cantos, scanline","linear-gradient(135deg,#001a0d,#00331a)"],
+    ["24","Vending Machine","botões numerados, vidro refletindo","linear-gradient(135deg,#1e293b,#475569)"],
+    ["25","Painel de Rodovia","LED matrix laranja/preto tipo placa","linear-gradient(135deg,#1a0f00,#3d2400)"],
+    ["26","Cockpit de Avião","indicadores tipo altímetro, números verdes","linear-gradient(135deg,#0a0a0a,#111827)"]
+  ],
+  g4: [
+    ["27","Origami","dobras triangulares, sombra em baixo-relevo","linear-gradient(135deg,#a78bfa,#7c3aed)"],
+    ["28","Mármore","veios dourados sobre branco/preto elegante","linear-gradient(135deg,#f8fafc,#1e293b)"],
+    ["29","Cristal / Gema","facetas low-poly refletindo luz âmbar","linear-gradient(135deg,#fbbf24,#78350f)"],
+    ["30","Kintsugi","rachaduras douradas sobre cerâmica escura","linear-gradient(135deg,#1c1917,#facc15)"],
+    ["31","Textura de Couro","fundo costurado, fivela metálica","linear-gradient(135deg,#78350f,#451a03)"],
+    ["32","Frost Glass","vidro embaçado/gelado, arranhões de gelo","linear-gradient(135deg,#e0f2fe,#7dd3fc)"],
+    ["33","Azulejo Português","padrão de mosaico azul/branco","linear-gradient(135deg,#1e3a8a,#fff)"]
+  ],
+  g5: [
+    ["34","Aquarela","manchas suaves atrás do texto, bordas orgânicas","linear-gradient(135deg,#fbcfe8,#a5f3fc)"],
+    ["35","Vitral","segmentos poligonais coloridos, linhas de chumbo","linear-gradient(135deg,#7c2d12,#1d4ed8,#facc15)"],
+    ["36","Ticket de Cinema","borda serrilhada, código de barras, canhoto","linear-gradient(135deg,#7f1d1d,#450a0a)"],
+    ["37","Placa de Trânsito","amarelo/preto diagonal tipo alerta","repeating-linear-gradient(45deg,#facc15 0 10px,#000 10px 20px)"],
+    ["38","Aquário / Bolhas","fundo azul translúcido, bolhas subindo","linear-gradient(135deg,#0c4a6e,#0ea5e9)"],
+    ["39","Constelação","pontos conectados tipo mapa estelar","radial-gradient(circle,#1e1b4b,#000)"],
+    ["40","Sticker Pack","borda branca grossa tipo figurinha de chat","linear-gradient(135deg,#fde68a,#fb7185)"],
+    ["41","Cruz de Farmácia","neon verde pulsante, 'remédio pro bolso'","linear-gradient(135deg,#052e16,#22c55e)"],
+    ["42","Painel Solar","células hexagonais brilhando, economia de energia","linear-gradient(135deg,#082f49,#0369a1)"],
+    ["43","Mapa do Tesouro","papel envelhecido, X marca o local, bússola","linear-gradient(135deg,#d6cbb0,#92765a)"],
+    ["44","Bateria Carregando","barra tipo bateria de celular enchendo","linear-gradient(135deg,#052e16,#4ade80)"],
+    ["45","Boarding Pass","cartão de embarque, código de barras, portão","linear-gradient(135deg,#0c4a6e,#38bdf8)"]
+  ],
+  g6: [
+    ["46","Wax Seal Vintage","papel kraft, selo de cera vermelho com brasão, tipografia serifada antiga","linear-gradient(135deg,#d6b98c,#7f1d1d)"],
+    ["47","Vidro Fumê Automotivo","reflexo diagonal de luz tipo janela de carro","linear-gradient(135deg,#0f172a,#1e293b)"],
+    ["48","Billboard / Outdoor","moldura com holofotes nas bordas","linear-gradient(135deg,#1e1b4b,#312e81)"],
+    ["49","Lower Third Esportivo","faixa estilo transmissão de jogo ao vivo","linear-gradient(135deg,#7f1d1d,#1e3a8a)"],
+    ["50","Rótulo de Vinho","moldura premium, selo dourado de safra","linear-gradient(135deg,#450a0a,#78350f)"]
+  ]
+};
+for (const [id, items] of Object.entries(groups)) {
+  const el = document.getElementById(id);
+  el.innerHTML = items.map(([num,name,desc,grad]) => `
+    <div class="idea">
+      <div class="swatch" style="background:${grad}"><span class="num">#${num}</span></div>
+      <div class="idea-body"><h3>${name}</h3><p>${desc}</p></div>
+    </div>`).join("");
+}
+</script>
+</body>
+</html>

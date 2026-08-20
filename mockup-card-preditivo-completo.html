@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Card Preditivo - Mockup Completo</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      padding: 40px 20px;
+      min-height: 100vh;
+      color: #e5e7eb;
+    }
+
+    .wrapper {
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    h1 {
+      font-size: 42px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #86efac, #34d399, #10b981);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 12px;
+    }
+
+    .tagline {
+      font-size: 16px;
+      color: #94a3b8;
+      margin-bottom: 8px;
+    }
+
+    .description {
+      font-size: 14px;
+      color: #64748b;
+    }
+
+    /* LAYOUT: LADO A LADO */
+    .two-column {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 60px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #e5e7eb;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* STEAM - LISTAGEM */
+    .steam-list {
+      background: rgba(15, 23, 42, 0.5);
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 32px;
+      backdrop-filter: blur(10px);
+    }
+
+    .game-card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 20px;
+      transition: all 0.3s ease;
+    }
+
+    .game-card:hover {
+      border-color: #475569;
+      box-shadow: 0 8px 24px rgba(34, 197, 94, 0.08);
+    }
+
+    .game-header {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .game-icon {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, #475569, #334155);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    .game-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .game-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: #cbd5e1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .game-price {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+
+    .steam-price {
+      color: #93c5fd;
+      font-weight: 600;
+    }
+
+    /* BADGE STEAM */
+    .badge-steam {
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.08), rgba(29, 78, 216, 0.04));
+      border: 1px solid rgba(59, 130, 246, 0.2);
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 12px;
+      font-size: 11px;
+    }
+
+    .badge-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .badge-label {
+      color: #93c5fd;
+      font-weight: 600;
+    }
+
+    .badge-status {
+      color: #64748b;
+      font-size: 10px;
+    }
+
+    /* CARD PREDITIVO */
+    .pred-card {
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.12) 0%, rgba(52, 211, 153, 0.06) 100%);
+      border: 1.5px solid rgba(34, 197, 94, 0.35);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 10px;
+      animation: slideDown 0.4s ease-out;
+    }
+
+    .pred-card.high {
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.12) 0%, rgba(252, 165, 165, 0.06) 100%);
+      border-color: rgba(239, 68, 68, 0.35);
+    }
+
+    .pred-card.medium {
+      background: linear-gradient(135deg, rgba(234, 179, 8, 0.12) 0%, rgba(253, 224, 71, 0.06) 100%);
+      border-color: rgba(234, 179, 8, 0.35);
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .pred-icon {
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .pred-info {
+      flex: 1;
+    }
+
+    .pred-title {
+      font-weight: 700;
+      color: #86efac;
+      line-height: 1.2;
+    }
+
+    .pred-title.high {
+      color: #ef4444;
+    }
+
+    .pred-title.medium {
+      color: #eab308;
+    }
+
+    .pred-meta {
+      font-size: 8px;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+
+    .pred-action {
+      background: rgba(34, 197, 94, 0.25);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      border-radius: 4px;
+      padding: 4px 8px;
+      font-weight: 600;
+      color: #86efac;
+      font-size: 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .pred-action.high {
+      background: rgba(239, 68, 68, 0.25);
+      border-color: rgba(239, 68, 68, 0.35);
+      color: #ef4444;
+    }
+
+    .pred-action.medium {
+      background: rgba(234, 179, 8, 0.25);
+      border-color: rgba(234, 179, 8, 0.35);
+      color: #eab308;
+    }
+
+    /* ENEBA - PAINEL DETALHADO */
+    .eneba-panel {
+      background: rgba(15, 23, 42, 0.5);
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 32px;
+      backdrop-filter: blur(10px);
+    }
+
+    .panel-card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+    }
+
+    .panel-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #e5e7eb;
+    }
+
+    .panel-subtitle {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-top: 4px;
+    }
+
+    .close-button {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      font-size: 20px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .close-button:hover {
+      background: rgba(148, 163, 184, 0.1);
+      color: #cbd5e1;
+    }
+
+    /* CARD PREDITIVO DETALHADO */
+    .pred-detailed {
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.15) 0%, rgba(52, 211, 153, 0.08) 100%);
+      border: 2px solid rgba(34, 197, 94, 0.35);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .pred-detailed.high {
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.15) 0%, rgba(252, 165, 165, 0.08) 100%);
+      border-color: rgba(239, 68, 68, 0.35);
+    }
+
+    .pred-detailed.medium {
+      background: linear-gradient(135deg, rgba(234, 179, 8, 0.15) 0%, rgba(253, 224, 71, 0.08) 100%);
+      border-color: rgba(234, 179, 8, 0.35);
+    }
+
+    .pred-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 16px;
+    }
+
+    .pred-headline {
+      display: flex;
+      gap: 12px;
+    }
+
+    .pred-big-icon {
+      font-size: 32px;
+    }
+
+    .pred-headline-text {
+      flex: 1;
+    }
+
+    .pred-label {
+      font-size: 11px;
+      color: #94a3b8;
+      margin-bottom: 4px;
+    }
+
+    .pred-big-days {
+      font-size: 24px;
+      font-weight: 800;
+      color: #86efac;
+    }
+
+    .pred-big-days.high {
+      color: #ef4444;
+    }
+
+    .pred-big-days.medium {
+      color: #eab308;
+    }
+
+    .pred-confidence {
+      background: rgba(34, 197, 94, 0.3);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #86efac;
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    .pred-advice-box {
+      background: rgba(0, 0, 0, 0.2);
+      border-left: 3px solid #86efac;
+      border-radius: 6px;
+      padding: 12px;
+      font-size: 12px;
+      color: #cbd5e1;
+      text-align: center;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: #86efac;
+    }
+
+    .pred-advice-box.high {
+      border-left-color: #ef4444;
+      color: #ef4444;
+    }
+
+    .pred-advice-box.medium {
+      border-left-color: #eab308;
+      color: #eab308;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .stat-item {
+      background: rgba(96, 165, 250, 0.08);
+      border: 1px solid rgba(96, 165, 250, 0.15);
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .stat-item.gold {
+      background: rgba(250, 204, 21, 0.08);
+      border-color: rgba(250, 204, 21, 0.15);
+    }
+
+    .stat-label {
+      font-size: 10px;
+      color: #94a3b8;
+      margin-bottom: 6px;
+    }
+
+    .stat-value {
+      font-size: 16px;
+      font-weight: 800;
+      color: #93c5fd;
+    }
+
+    .stat-item.gold .stat-value {
+      color: #fde68a;
+    }
+
+    .stat-desc {
+      font-size: 8px;
+      color: #7f8dab;
+      margin-top: 4px;
+    }
+
+    .pred-tip {
+      background: rgba(0, 0, 0, 0.3);
+      border-left: 3px solid #86efac;
+      border-radius: 6px;
+      padding: 12px;
+      font-size: 11px;
+      color: #cbd5e1;
+      line-height: 1.6;
+    }
+
+    .pred-tip strong {
+      color: #86efac;
+    }
+
+    /* INFORMAÇÕES */
+    .info-box {
+      background: rgba(96, 165, 250, 0.08);
+      border: 1px solid rgba(96, 165, 250, 0.15);
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 16px;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .info-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .info-label {
+      color: #94a3b8;
+      font-weight: 600;
+    }
+
+    .info-value {
+      color: #e5e7eb;
+    }
+
+    .info-value.highlight {
+      color: #86efac;
+      font-weight: 600;
+    }
+
+    /* RESPONSIVO */
+    @media (max-width: 1024px) {
+      .two-column {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      h1 {
+        font-size: 32px;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .wrapper {
+        padding: 20px;
+      }
+
+      .steam-list,
+      .eneba-panel {
+        padding: 20px;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+
+      .section-title {
+        font-size: 16px;
+      }
+
+      .game-card {
+        padding: 12px;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 60px;
+      padding-top: 40px;
+      border-top: 1px solid #334155;
+      color: #64748b;
+      font-size: 12px;
+    }
+
+    .footer p {
+      margin: 4px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <!-- HEADER -->
+    <div class="header">
+      <h1>🎮 Card Preditivo - Mockup Completo</h1>
+      <p class="tagline">Visualização de Análise de Preço Preditiva</p>
+      <p class="description">Steam × Eneba Pro - Previsão inteligente de quedas de preço</p>
+    </div>
+
+    <!-- COMPARAÇÃO STEAM VS ENEBA -->
+    <div class="two-column">
+      <!-- COLUNA 1: STEAM LISTAGEM -->
+      <div class="steam-list">
+        <div class="section-title">📱 Steam - Listagem de Jogos</div>
+
+        <!-- GAME 1: ALTA URGÊNCIA -->
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-icon">🎮</div>
+            <div class="game-info">
+              <div class="game-name">Cyberpunk 2077</div>
+              <div class="game-price"><span class="steam-price">R$ 79,90</span> • -47%</div>
+            </div>
+          </div>
+
+          <div class="badge-steam">
+            <div class="badge-row">
+              <span class="badge-label">ENEBA</span>
+              <span class="badge-status">Consultando...</span>
+            </div>
+          </div>
+
+          <div class="pred-card high">
+            <span class="pred-icon">⚡</span>
+            <div class="pred-info">
+              <div class="pred-title high">📊 Em 1d</div>
+              <div class="pred-meta">±0d | 95%</div>
+            </div>
+            <div class="pred-action high">ALERTAR</div>
+          </div>
+        </div>
+
+        <!-- GAME 2: MÉDIA URGÊNCIA -->
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-icon">🎲</div>
+            <div class="game-info">
+              <div class="game-name">Elden Ring</div>
+              <div class="game-price"><span class="steam-price">R$ 159,90</span> • -20%</div>
+            </div>
+          </div>
+
+          <div class="badge-steam">
+            <div class="badge-row">
+              <span class="badge-label">ENEBA</span>
+              <span class="badge-status">R$ 185,00</span>
+            </div>
+          </div>
+
+          <div class="pred-card medium">
+            <span class="pred-icon">⏱️</span>
+            <div class="pred-info">
+              <div class="pred-title medium">📊 Em 5d</div>
+              <div class="pred-meta">±2d | 72%</div>
+            </div>
+            <div class="pred-action medium">MONITORAR</div>
+          </div>
+        </div>
+
+        <!-- GAME 3: BAIXA URGÊNCIA -->
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-icon">⚔️</div>
+            <div class="game-info">
+              <div class="game-name">Baldur's Gate 3</div>
+              <div class="game-price"><span class="steam-price">R$ 169,90</span> • -12%</div>
+            </div>
+          </div>
+
+          <div class="badge-steam">
+            <div class="badge-row">
+              <span class="badge-label">ENEBA</span>
+              <span class="badge-status">Sem oferta</span>
+            </div>
+          </div>
+
+          <div class="pred-card">
+            <span class="pred-icon">📅</span>
+            <div class="pred-info">
+              <div class="pred-title">📊 Em 18d</div>
+              <div class="pred-meta">±4d | 88%</div>
+            </div>
+            <div class="pred-action">ANOTAR</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COLUNA 2: ENEBA PAINEL DETALHADO -->
+      <div class="eneba-panel">
+        <div class="section-title">📊 Eneba - Painel Detalhado</div>
+
+        <!-- PAINEL 1: ALTA URGÊNCIA -->
+        <div class="panel-card">
+          <div class="panel-header">
+            <div>
+              <div class="panel-title">Análise Preditiva</div>
+              <div class="panel-subtitle">Cyberpunk 2077</div>
+            </div>
+            <button class="close-button">×</button>
+          </div>
+
+          <div class="pred-detailed high">
+            <div class="pred-header">
+              <div class="pred-headline">
+                <div class="pred-big-icon">⚡</div>
+                <div class="pred-headline-text">
+                  <div class="pred-label">Queda Esperada</div>
+                  <div class="pred-big-days high">em 1 dia</div>
+                </div>
+              </div>
+              <div class="pred-confidence">95%<br>confiança</div>
+            </div>
+
+            <div class="pred-advice-box high">
+              ⚡ ALERTAR AGORA - Queda muito próxima!
+            </div>
+
+            <div class="stats-grid">
+              <div class="stat-item">
+                <div class="stat-label">⏳ Intervalo</div>
+                <div class="stat-value">7d</div>
+                <div class="stat-desc">entre quedas</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-label">⏱️ Duração</div>
+                <div class="stat-value">4d</div>
+                <div class="stat-desc">de queda</div>
+              </div>
+              <div class="stat-item gold">
+                <div class="stat-label">📉 Média</div>
+                <div class="stat-value">-18%</div>
+                <div class="stat-desc">desconto</div>
+              </div>
+              <div class="stat-item gold">
+                <div class="stat-label">🔍 Histórico</div>
+                <div class="stat-value">42</div>
+                <div class="stat-desc">quedas</div>
+              </div>
+            </div>
+
+            <div class="pred-tip">
+              <strong>💡 Dica:</strong> Com base em 42 quedas anteriores, este jogo cai 18% em média a cada 7 dias. Compre agora!
+            </div>
+          </div>
+
+          <div class="info-box">
+            <div class="info-row">
+              <span class="info-label">Região:</span>
+              <span class="info-value">Global</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Tipo:</span>
+              <span class="info-value">Steam Key</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Nota:</span>
+              <span class="info-value highlight">85/100</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- PAINEL 2: MÉDIA URGÊNCIA -->
+        <div class="panel-card">
+          <div class="panel-header">
+            <div>
+              <div class="panel-title">Análise Preditiva</div>
+              <div class="panel-subtitle">Elden Ring</div>
+            </div>
+            <button class="close-button">×</button>
+          </div>
+
+          <div class="pred-detailed medium">
+            <div class="pred-header">
+              <div class="pred-headline">
+                <div class="pred-big-icon">⏱️</div>
+                <div class="pred-headline-text">
+                  <div class="pred-label">Queda Esperada</div>
+                  <div class="pred-big-days medium">em 5 dias</div>
+                </div>
+              </div>
+              <div class="pred-confidence">72%<br>confiança</div>
+            </div>
+
+            <div class="pred-advice-box medium">
+              ⏱️ MONITORAR - Em breve
+            </div>
+
+            <div class="stats-grid">
+              <div class="stat-item">
+                <div class="stat-label">⏳ Intervalo</div>
+                <div class="stat-value">14d</div>
+                <div class="stat-desc">entre quedas</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-label">⏱️ Duração</div>
+                <div class="stat-value">3d</div>
+                <div class="stat-desc">de queda</div>
+              </div>
+              <div class="stat-item gold">
+                <div class="stat-label">📉 Média</div>
+                <div class="stat-value">-25%</div>
+                <div class="stat-desc">desconto</div>
+              </div>
+              <div class="stat-item gold">
+                <div class="stat-label">🔍 Histórico</div>
+                <div class="stat-value">18</div>
+                <div class="stat-desc">quedas</div>
+              </div>
+            </div>
+
+            <div class="pred-tip">
+              <strong>💡 Dica:</strong> Com base em 18 quedas anteriores, este jogo cai 25% em média a cada 14 dias.
+            </div>
+          </div>
+
+          <div class="info-box">
+            <div class="info-row">
+              <span class="info-label">Região:</span>
+              <span class="info-value">LATAM</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Tipo:</span>
+              <span class="info-value">Steam Gift</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Nota:</span>
+              <span class="info-value highlight">92/100</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+      <p>✨ Mockup interativo com cards preditivos integrados</p>
+      <p>📱 Design responsivo e totalmente customizável</p>
+      <p>🎯 Estados de urgência: ⚡ ALERTAR | ⏱️ MONITORAR | 📅 ANOTAR</p>
+    </div>
+  </div>
+</body>
+</html>

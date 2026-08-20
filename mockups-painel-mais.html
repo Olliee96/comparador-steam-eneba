@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5 Mockups - Reorganização do Painel "Mais"</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 24px;
+    background: #0a0e16;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: #e5e7eb;
+  }
+  .container { max-width: 1400px; margin: 0 auto; }
+  h1 { font-size: 28px; margin: 0 0 8px; color: #fff; }
+  .subtitle { color: #94a3b8; margin-bottom: 24px; }
+
+  .tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid rgba(255,255,255,.1);
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    padding: 12px 16px;
+    background: transparent;
+    border: none;
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+  }
+  .tab-btn:hover { color: #cbd5e1; }
+  .tab-btn.active {
+    color: #fde68a;
+    border-bottom-color: #fde68a;
+  }
+
+  .mockup-container {
+    display: none;
+    animation: fadeIn 0.3s;
+  }
+  .mockup-container.active { display: block; }
+
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .mockup-box {
+    background: #12161f;
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+
+  .mockup-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0 0 16px;
+    color: #fff;
+  }
+
+  .mockup-desc {
+    font-size: 12px;
+    color: #94a3b8;
+    margin-bottom: 16px;
+    line-height: 1.5;
+  }
+
+  /* MOCKUP 1: Abas */
+  .tabs-mockup {
+    background: #0e131c;
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .tabs-mockup-header {
+    display: flex;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    background: #12161f;
+  }
+
+  .tab-item {
+    flex: 1;
+    padding: 12px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    background: transparent;
+    border-right: 1px solid rgba(255,255,255,.04);
+    color: #64748b;
+    cursor: pointer;
+  }
+
+  .tab-item:last-child { border-right: none; }
+  .tab-item.active {
+    background: rgba(250,204,21,.1);
+    color: #fde68a;
+  }
+
+  .tab-content {
+    padding: 16px;
+    display: none;
+  }
+
+  .tab-content.active { display: block; }
+
+  .info-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,.04);
+    font-size: 13px;
+  }
+
+  .info-item:last-child { border-bottom: none; }
+  .info-label { color: #94a3b8; }
+  .info-value {
+    font-weight: 700;
+    color: #86efac;
+  }
+
+  /* MOCKUP 2: Cards Stacked */
+  .cards-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .card-item {
+    background: linear-gradient(135deg, rgba(34,197,94,.1) 0%, rgba(34,197,94,.05) 100%);
+    border: 1px solid rgba(34,197,94,.2);
+    border-radius: 8px;
+    padding: 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .card-item:hover {
+    border-color: rgba(34,197,94,.4);
+    background: linear-gradient(135deg, rgba(34,197,94,.15) 0%, rgba(34,197,94,.08) 100%);
+  }
+
+  .card-icon { font-size: 18px; margin-bottom: 6px; }
+  .card-title { font-size: 12px; color: #cbd5e1; font-weight: 600; margin-bottom: 4px; }
+  .card-value { font-size: 16px; color: #86efac; font-weight: 700; }
+  .card-subtext { font-size: 11px; color: #64748b; margin-top: 4px; }
+
+  /* MOCKUP 3: Sidebar */
+  .sidebar-mockup {
+    display: grid;
+    grid-template-columns: 1fr 240px;
+    gap: 16px;
+    align-items: start;
+  }
+
+  .badge-main {
+    background: linear-gradient(135deg, rgba(96,165,250,.15) 0%, rgba(96,165,250,.05) 100%);
+    border: 1px solid rgba(96,165,250,.3);
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .badge-price { font-size: 28px; font-weight: 700; color: #93c5fd; margin: 10px 0; }
+  .badge-discount { font-size: 14px; color: #86efac; font-weight: 600; }
+  .badge-btn {
+    background: rgba(96,165,250,.2);
+    border: 1px solid rgba(96,165,250,.3);
+    color: #93c5fd;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 12px;
+    width: 100%;
+    transition: all 0.2s;
+  }
+  .badge-btn:hover {
+    background: rgba(96,165,250,.3);
+    border-color: rgba(96,165,250,.5);
+  }
+
+  .sidebar-panel {
+    background: #0e131c;
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .sidebar-section {
+    border-bottom: 1px solid rgba(255,255,255,.04);
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .sidebar-section:hover { background: rgba(255,255,255,.02); }
+  .sidebar-section:last-child { border-bottom: none; }
+
+  .sidebar-header {
+    padding: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: #cbd5e1;
+  }
+
+  .sidebar-chevron { color: #64748b; font-size: 10px; }
+  .sidebar-content {
+    padding: 8px 12px;
+    font-size: 11px;
+    color: #94a3b8;
+    background: rgba(255,255,255,.01);
+    line-height: 1.6;
+    display: none;
+    max-height: 120px;
+    overflow-y: auto;
+  }
+
+  .sidebar-section.expanded .sidebar-content { display: block; }
+  .sidebar-section.expanded .sidebar-chevron { transform: rotate(180deg); }
+
+  @media (max-width: 768px) {
+    .sidebar-mockup { grid-template-columns: 1fr; }
+  }
+
+  /* MOCKUP 4: Modal */
+  .modal-mockup {
+    display: flex;
+    gap: 16px;
+  }
+
+  .badge-compact {
+    background: linear-gradient(135deg, rgba(34,197,94,.15) 0%, rgba(34,197,94,.05) 100%);
+    border: 1px solid rgba(34,197,94,.3);
+    border-radius: 8px;
+    padding: 16px;
+    font-size: 12px;
+    color: #cbd5e1;
+    flex-shrink: 0;
+    width: 200px;
+  }
+
+  .badge-compact-price { font-size: 20px; font-weight: 700; color: #86efac; margin: 8px 0; }
+  .badge-compact-btn {
+    background: rgba(34,197,94,.2);
+    border: 1px solid rgba(34,197,94,.3);
+    color: #86efac;
+    padding: 6px 10px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 8px;
+    transition: all 0.2s;
+  }
+  .badge-compact-btn:hover {
+    background: rgba(34,197,94,.3);
+    border-color: rgba(34,197,94,.5);
+  }
+
+  .modal-content {
+    flex: 1;
+    background: linear-gradient(135deg, rgba(96,165,250,.08) 0%, rgba(96,165,250,.02) 100%);
+    border: 1px solid rgba(96,165,250,.2);
+    border-radius: 8px;
+    padding: 16px;
+  }
+
+  .modal-header { font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 12px; }
+  .chart-mock {
+    height: 100px;
+    background: linear-gradient(90deg, rgba(96,165,250,.1) 0%, rgba(96,165,250,.05) 50%, rgba(96,165,250,.1) 100%);
+    border-radius: 4px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    padding: 8px;
+  }
+
+  .chart-bar {
+    width: 4px;
+    background: #93c5fd;
+    border-radius: 2px;
+  }
+
+  .modal-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    font-size: 11px;
+  }
+
+  .modal-metric {
+    background: rgba(255,255,255,.02);
+    padding: 8px;
+    border-radius: 4px;
+    border: 1px solid rgba(255,255,255,.04);
+  }
+
+  .modal-metric-label { color: #64748b; font-size: 10px; }
+  .modal-metric-value { color: #93c5fd; font-weight: 700; margin-top: 2px; }
+
+  /* MOCKUP 5: Smart Collapsing */
+  .smart-collapse {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .collapse-section {
+    background: #0e131c;
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .collapse-header {
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background 0.2s;
+  }
+
+  .collapse-header:hover { background: rgba(255,255,255,.02); }
+
+  .collapse-icon {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 8px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .section-critical { background: rgba(239,68,68,.2); color: #fecaca; border-top: 2px solid #dc2626; }
+  .section-warning { background: rgba(245,158,11,.2); color: #fde68a; border-top: 2px solid #f59e0b; }
+  .section-info { background: rgba(96,165,250,.2); color: #93c5fd; border-top: 2px solid #3b82f6; }
+
+  .collapse-icon.critical { background: rgba(239,68,68,.3); }
+  .collapse-icon.warning { background: rgba(245,158,11,.3); }
+  .collapse-icon.info { background: rgba(96,165,250,.3); }
+
+  .collapse-body {
+    padding: 12px;
+    border-top: 1px solid rgba(255,255,255,.04);
+    background: rgba(0,0,0,.2);
+    display: none;
+    font-size: 12px;
+    color: #cbd5e1;
+    line-height: 1.6;
+  }
+
+  .collapse-section.expanded .collapse-body { display: block; }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .stat {
+    background: rgba(255,255,255,.04);
+    padding: 8px;
+    border-radius: 4px;
+    border: 1px solid rgba(255,255,255,.08);
+  }
+
+  .stat-label { font-size: 10px; color: #64748b; }
+  .stat-value { font-size: 14px; font-weight: 700; color: #cbd5e1; margin-top: 2px; }
+
+  .comparison-table {
+    width: 100%;
+    margin-top: 20px;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+
+  .comparison-table th {
+    background: rgba(255,255,255,.04);
+    padding: 12px;
+    text-align: left;
+    font-weight: 600;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    color: #cbd5e1;
+  }
+
+  .comparison-table td {
+    padding: 12px;
+    border-bottom: 1px solid rgba(255,255,255,.04);
+  }
+
+  .score-high { color: #86efac; font-weight: 600; }
+  .score-med { color: #fde68a; font-weight: 600; }
+  .score-low { color: #fecaca; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>🎨 5 Mockups - Reorganização do Painel "Mais"</h1>
+  <p class="subtitle">Visualize como cada proposta ficaria. Use as abas abaixo pra navegar.</p>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showMockup(0)">1️⃣ Abas Progressivas</button>
+    <button class="tab-btn" onclick="showMockup(1)">2️⃣ Cards Stacked</button>
+    <button class="tab-btn" onclick="showMockup(2)">3️⃣ Sidebar Colapsável</button>
+    <button class="tab-btn" onclick="showMockup(3)">4️⃣ Dashboard Modal</button>
+    <button class="tab-btn" onclick="showMockup(4)">5️⃣ Smart Collapsing</button>
+  </div>
+
+  <!-- MOCKUP 1: Abas -->
+  <div class="mockup-container active">
+    <div class="mockup-box">
+      <div class="mockup-title">1️⃣ Abas Progressivas</div>
+      <div class="mockup-desc">
+        <strong>Ideia:</strong> Dividir informação em 4 abas (Resumo | Histórico | Alertas | Detalhes)<br>
+        <strong>Pro:</strong> Usuário vê só o essencial por padrão. Pode explorar se quiser.<br>
+        <strong>Contra:</strong> Mais cliques pra ver tudo. Requer mais UI.<br>
+        <strong>Esforço:</strong> ⭐ Fácil (1-2 dias) | <strong>Impacto:</strong> ⭐⭐ Alto
+      </div>
+
+      <div class="tabs-mockup">
+        <div class="tabs-mockup-header">
+          <div class="tab-item active" onclick="switchTab(event, 0)">📊 Resumo</div>
+          <div class="tab-item" onclick="switchTab(event, 1)">📈 Histórico</div>
+          <div class="tab-item" onclick="switchTab(event, 2)">🎯 Alertas</div>
+          <div class="tab-item" onclick="switchTab(event, 3)">📋 Detalhes</div>
+        </div>
+
+        <div class="tab-content active">
+          <div class="info-item">
+            <span class="info-label">🏆 Menor Preço</span>
+            <span class="info-value">R$ 80 (-55%)</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">💰 Economia Potencial</span>
+            <span class="info-value">R$ 200</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">🛒 Melhor Loja</span>
+            <span class="info-value">Eneba</span>
+          </div>
+        </div>
+
+        <div class="tab-content">
+          <div class="info-item">
+            <span class="info-label">Última semana</span>
+            <span class="info-value">-15% (R$95)</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Último mês</span>
+            <span class="info-value">-20% (R$85)</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">3 meses</span>
+            <span class="info-value">-55% (R$80)</span>
+          </div>
+        </div>
+
+        <div class="tab-content">
+          <div class="info-item">
+            <span class="info-label">⚠️ Preço Anormalmente Baixo</span>
+            <span class="info-value">⚠️ Atenção</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">📉 Queda Prevista</span>
+            <span class="info-value">-10% em 5 dias</span>
+          </div>
+        </div>
+
+        <div class="tab-content">
+          <div class="info-item">
+            <span class="info-label">Volatilidade</span>
+            <span class="info-value">Média</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Melhor dia</span>
+            <span class="info-value">Terça</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Freq. queda</span>
+            <span class="info-value">15 dias</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOCKUP 2: Cards Stacked -->
+  <div class="mockup-container">
+    <div class="mockup-box">
+      <div class="mockup-title">2️⃣ Cards Stacked</div>
+      <div class="mockup-desc">
+        <strong>Ideia:</strong> Informações como cards mini, scrolláveis, mobile-first<br>
+        <strong>Pro:</strong> Super visual, mobile-friendly, prioridades claras<br>
+        <strong>Contra:</strong> Pode ficar repetitivo se muita info<br>
+        <strong>Esforço:</strong> ⭐ Fácil (1 dia) | <strong>Impacto:</strong> ⭐⭐ Alto
+      </div>
+
+      <div class="cards-container">
+        <div class="card-item">
+          <div class="card-icon">🏆</div>
+          <div class="card-title">NOVO MÍNIMO HISTÓRICO</div>
+          <div class="card-value">R$ 80</div>
+          <div class="card-subtext">-55% vs Steam (R$ 180)</div>
+        </div>
+
+        <div class="card-item">
+          <div class="card-icon">📉</div>
+          <div class="card-title">QUEDA PREVISTA</div>
+          <div class="card-value">-10% em 5 dias</div>
+          <div class="card-subtext">Historicamente cai terças</div>
+        </div>
+
+        <div class="card-item">
+          <div class="card-icon">💰</div>
+          <div class="card-title">ECONOMIA POTENCIAL</div>
+          <div class="card-value">R$ 200</div>
+          <div class="card-subtext">Se cair conforme previsto</div>
+        </div>
+
+        <div class="card-item">
+          <div class="card-icon">⏰</div>
+          <div class="card-title">PADRÃO DETECTADO</div>
+          <div class="card-value">A cada 15 dias</div>
+          <div class="card-subtext">Desconto médio -25%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOCKUP 3: Sidebar -->
+  <div class="mockup-container">
+    <div class="mockup-box">
+      <div class="mockup-title">3️⃣ Sidebar Colapsável</div>
+      <div class="mockup-desc">
+        <strong>Ideia:</strong> Badge grande + sidebar à direita com seções colapsáveis<br>
+        <strong>Pro:</strong> Mantém badge limpo, sidebar oferece depth gradual<br>
+        <strong>Contra:</strong> Precisa de mais espaço horizontal<br>
+        <strong>Esforço:</strong> ⭐⭐ Médio (2 dias) | <strong>Impacto:</strong> ⭐⭐ Alto
+      </div>
+
+      <div class="sidebar-mockup">
+        <div class="badge-main">
+          <div style="font-size: 12px; color: #64748b;">Melhor preço encontrado</div>
+          <div class="badge-price">R$ 80</div>
+          <div class="badge-discount">-55% OFF (melhor que Steam)</div>
+          <button class="badge-btn">📊 Análise Completa</button>
+        </div>
+
+        <div class="sidebar-panel">
+          <div class="sidebar-section expanded">
+            <div class="sidebar-header">
+              📊 Resumo
+              <span class="sidebar-chevron">▼</span>
+            </div>
+            <div class="sidebar-content">
+              Economia: R$ 200<br/>
+              Loja: Eneba<br/>
+              Atualizado: agora
+            </div>
+          </div>
+
+          <div class="sidebar-section">
+            <div class="sidebar-header">
+              📈 Histórico
+              <span class="sidebar-chevron">▼</span>
+            </div>
+            <div class="sidebar-content">
+              Última semana: R$ 95<br/>
+              Último mês: R$ 85<br/>
+              Melhor: R$ 80
+            </div>
+          </div>
+
+          <div class="sidebar-section">
+            <div class="sidebar-header">
+              🎯 Alertas
+              <span class="sidebar-chevron">▼</span>
+            </div>
+            <div class="sidebar-content">
+              ⚠️ Preço bom demais?<br/>
+              📉 Queda em 5 dias<br/>
+              ✅ Seguro comprar
+            </div>
+          </div>
+
+          <div class="sidebar-section">
+            <div class="sidebar-header">
+              🔍 Análise
+              <span class="sidebar-chevron">▼</span>
+            </div>
+            <div class="sidebar-content">
+              Volatilidade: Média<br/>
+              Melhor dia: Terça<br/>
+              Freq: 15 dias
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOCKUP 4: Modal -->
+  <div class="mockup-container">
+    <div class="mockup-box">
+      <div class="mockup-title">4️⃣ Dashboard Modal</div>
+      <div class="mockup-desc">
+        <strong>Ideia:</strong> Badge compacto + clica "Ver análise" abre modal profundo<br>
+        <strong>Pro:</strong> Badge super limpo, usuário escolhe quando mergulhar fundo<br>
+        <strong>Contra:</strong> Mais um clique, precisa construir modal<br>
+        <strong>Esforço:</strong> ⭐⭐ Médio (2-3 dias) | <strong>Impacto:</strong> ⭐⭐⭐ Muito Alto
+      </div>
+
+      <div class="modal-mockup">
+        <div class="badge-compact">
+          <div style="font-size: 11px; color: #64748b;">Eneba</div>
+          <div class="badge-compact-price">R$ 80</div>
+          <div style="font-size: 11px; color: #86efac; font-weight: 600;">-55%</div>
+          <button class="badge-compact-btn" onclick="alert('Modal abriria aqui!')">📊 Ver Análise</button>
+        </div>
+
+        <div class="modal-content">
+          <div class="modal-header">Análise Completa - Elden Ring</div>
+
+          <div>Histórico de 3 meses:</div>
+          <div class="chart-mock">
+            <div class="chart-bar" style="height: 60%;"></div>
+            <div class="chart-bar" style="height: 75%;"></div>
+            <div class="chart-bar" style="height: 85%;"></div>
+            <div class="chart-bar" style="height: 100%;"></div>
+            <div class="chart-bar" style="height: 70%;"></div>
+            <div class="chart-bar" style="height: 90%;"></div>
+            <div class="chart-bar" style="height: 65%;"></div>
+            <div class="chart-bar" style="height: 100%; background: #86efac;"></div>
+          </div>
+
+          <div class="modal-grid">
+            <div class="modal-metric">
+              <div class="modal-metric-label">Menor Preço</div>
+              <div class="modal-metric-value">R$ 80</div>
+            </div>
+            <div class="modal-metric">
+              <div class="modal-metric-label">Maior Preço</div>
+              <div class="modal-metric-value">R$ 180</div>
+            </div>
+            <div class="modal-metric">
+              <div class="modal-metric-label">Média</div>
+              <div class="modal-metric-value">R$ 125</div>
+            </div>
+            <div class="modal-metric">
+              <div class="modal-metric-label">Volatilidade</div>
+              <div class="modal-metric-value">Média</div>
+            </div>
+            <div class="modal-metric">
+              <div class="modal-metric-label">Freq Queda</div>
+              <div class="modal-metric-value">15 dias</div>
+            </div>
+            <div class="modal-metric">
+              <div class="modal-metric-label">Melhor Dia</div>
+              <div class="modal-metric-value">Terça</div>
+            </div>
+          </div>
+
+          <div style="font-size: 12px; margin-top: 12px; color: #cbd5e1;">
+            💡 <strong>Recomendação:</strong> Bom momento pra comprar. Preço está no mínimo histórico.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOCKUP 5: Smart Collapsing -->
+  <div class="mockup-container">
+    <div class="mockup-box">
+      <div class="mockup-title">5️⃣ Smart Collapsing (Hierarquia por Cores)</div>
+      <div class="mockup-desc">
+        <strong>Ideia:</strong> Sections colapsáveis, coloridas por importância (Crítico > Aviso > Info)<br>
+        <strong>Pro:</strong> Visual claro, usuario sabe por onde começar, simples de implementar<br>
+        <strong>Contra:</strong> Menos espaço se expandir tudo<br>
+        <strong>Esforço:</strong> ⭐ Fácil (1 dia) | <strong>Impacto:</strong> ⭐⭐ Alto
+      </div>
+
+      <div class="smart-collapse">
+        <div class="collapse-section expanded">
+          <div class="collapse-header section-critical">
+            <span class="collapse-icon critical">!</span>
+            🔴 SEGURANÇA
+          </div>
+          <div class="collapse-body">
+            <strong>Preço Anormalmente Baixo</strong><br/>
+            Este preço está 35% abaixo do seu histórico usual. Pode ser erro de preço temporário. Confira o vendedor.
+            <div class="stats-grid">
+              <div class="stat">
+                <div class="stat-label">Vendedor</div>
+                <div class="stat-value">Novo (1 mês)</div>
+              </div>
+              <div class="stat">
+                <div class="stat-label">Risco</div>
+                <div class="stat-value">Médio</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="collapse-section expanded">
+          <div class="collapse-header section-warning">
+            <span class="collapse-icon warning">!</span>
+            🟡 HISTÓRICO
+          </div>
+          <div class="collapse-body">
+            <strong>Padrão Detectado</strong><br/>
+            Este jogo tende a cair em preço a cada 15 dias, média de -25%. Última queda foi há 3 dias.
+            <div class="stats-grid">
+              <div class="stat">
+                <div class="stat-label">Menor Preço</div>
+                <div class="stat-value">R$ 80</div>
+              </div>
+              <div class="stat">
+                <div class="stat-label">Freq. Queda</div>
+                <div class="stat-value">15 dias</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="collapse-section">
+          <div class="collapse-header section-info">
+            <span class="collapse-icon info">ℹ</span>
+            ⚪ ANÁLISE DETALHADA
+          </div>
+          <div class="collapse-body">
+            <strong>Métricas de Preço</strong><br/>
+            Volatilidade média, com picos todas as terças-feiras. Melhor hora: madrugada de terça.
+            <div class="stats-grid">
+              <div class="stat">
+                <div class="stat-label">Volatilidade</div>
+                <div class="stat-value">Média</div>
+              </div>
+              <div class="stat">
+                <div class="stat-label">Melhor Dia</div>
+                <div class="stat-value">Terça</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabela de Comparação -->
+  <div class="mockup-box" style="margin-top: 32px;">
+    <div class="mockup-title">📊 Comparação Rápida das 5 Propostas</div>
+
+    <table class="comparison-table">
+      <thead>
+        <tr>
+          <th>Proposta</th>
+          <th>Impacto Visual</th>
+          <th>Curva de Aprendizado</th>
+          <th>Mobile-Friendly</th>
+          <th>Esforço</th>
+          <th>Melhor Para</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. Abas</strong></td>
+          <td><span class="score-high">Alto</span></td>
+          <td><span class="score-high">Muito Fácil</span></td>
+          <td><span class="score-med">Médio</span></td>
+          <td><span class="score-high">Fácil</span></td>
+          <td>Usuários exploram conteúdo</td>
+        </tr>
+        <tr>
+          <td><strong>2. Cards</strong></td>
+          <td><span class="score-high">Muito Alto</span></td>
+          <td><span class="score-high">Muito Fácil</span></td>
+          <td><span class="score-high">Excelente</span></td>
+          <td><span class="score-high">Fácil</span></td>
+          <td>Mobile-first, visual limpo</td>
+        </tr>
+        <tr>
+          <td><strong>3. Sidebar</strong></td>
+          <td><span class="score-high">Alto</span></td>
+          <td><span class="score-high">Fácil</span></td>
+          <td><span class="score-low">Fraco</span></td>
+          <td><span class="score-med">Médio</span></td>
+          <td>Desktop, descoberta gradual</td>
+        </tr>
+        <tr>
+          <td><strong>4. Modal</strong></td>
+          <td><span class="score-high">Muito Alto</span></td>
+          <td><span class="score-high">Fácil</span></td>
+          <td><span class="score-high">Bom</span></td>
+          <td><span class="score-med">Médio</span></td>
+          <td>Profundidade sem poluição</td>
+        </tr>
+        <tr>
+          <td><strong>5. Smart Collapse</strong></td>
+          <td><span class="score-high">Alto</span></td>
+          <td><span class="score-high">Muito Fácil</span></td>
+          <td><span class="score-med">Médio</span></td>
+          <td><span class="score-high">Fácil</span></td>
+          <td>Hierarquia clara, prioridades</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="mockup-box" style="margin-top: 24px; background: rgba(34,197,94,.05); border-color: rgba(34,197,94,.2);">
+    <div class="mockup-title" style="color: #86efac;">🎯 Recomendação</div>
+    <p style="color: #cbd5e1; margin: 0;">
+      <strong>Melhor combo:</strong> Usar <strong>#2 (Cards Stacked)</strong> como principal (limpo, mobile-friendly, visual) + <strong>#4 (Modal)</strong> para "Ver análise completa" (power users). Simples, eficaz, escalável.<br/><br/>
+      <strong>Segunda opção:</strong> #5 (Smart Collapsing) se quiser tudo em um lugar com hierarquia visual clara.
+    </p>
+  </div>
+</div>
+
+<script>
+  function showMockup(index) {
+    const containers = document.querySelectorAll('.mockup-container');
+    const buttons = document.querySelectorAll('.tab-btn');
+    containers.forEach(el => el.classList.remove('active'));
+    buttons.forEach(el => el.classList.remove('active'));
+    containers[index].classList.add('active');
+    buttons[index].classList.add('active');
+  }
+
+  function switchTab(event, tabIndex) {
+    const headers = event.currentTarget.parentElement.querySelectorAll('.tab-item');
+    const contents = event.currentTarget.parentElement.parentElement.querySelectorAll('.tab-content');
+    headers.forEach(el => el.classList.remove('active'));
+    contents.forEach(el => el.classList.remove('active'));
+    headers[tabIndex].classList.add('active');
+    contents[tabIndex].classList.add('active');
+  }
+
+  function toggleCollapse(element) {
+    const section = element.closest('.collapse-section') || element.closest('.sidebar-section');
+    if (section) section.classList.toggle('expanded');
+  }
+
+  // Sidebar interativo
+  document.querySelectorAll('.sidebar-section').forEach(section => {
+    section.addEventListener('click', function() {
+      this.classList.toggle('expanded');
+    });
+  });
+
+  // Collapse sections interativas
+  document.querySelectorAll('.collapse-header').forEach(header => {
+    header.addEventListener('click', function() {
+      this.closest('.collapse-section').classList.toggle('expanded');
+    });
+  });
+</script>
+
+</body>
+</html>

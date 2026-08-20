@@ -1,0 +1,3246 @@
+/* v2.18.0 — tokens de cor únicos para status (bom/atenção/risco/loja),
+   reaproveitados nos selos novos do card e do painel. Mesma paleta usada em eneba.css. */
+:root {
+  --sxe-good: #22c55e;
+  --sxe-good-bg: rgba(34, 197, 94, .22);
+  --sxe-good-text: #86efac;
+  --sxe-review: #f59e0b;
+  --sxe-review-bg: rgba(245, 158, 11, .24);
+  --sxe-review-text: #fcd34d;
+  --sxe-steam: #60a5fa;
+  --sxe-steam-bg: rgba(96, 165, 250, .16);
+  --sxe-steam-text: #7dd3fc;
+  --sxe-eneba: #fbbf24;
+  --sxe-eneba-bg: rgba(245, 158, 11, .16);
+  --sxe-eneba-text: #fde68a;
+  --sxe-neutral-bg: rgba(148, 163, 184, .18);
+  --sxe-neutral-text: #cbd5e1;
+  --sxe-top-bg: #f5b40a;
+  --sxe-top-text: #2a1a02;
+}
+
+/* Paleta segura para daltonismo — troca o eixo verde/vermelho por
+   cyan/laranja/índigo/rosa, ativada via classe no <html>. */
+:root.sxe-colorblind-safe {
+  --sxe-good: #22d3ee;
+  --sxe-good-bg: rgba(34, 211, 238, .22);
+  --sxe-good-text: #a5f3fc;
+  --sxe-review: #fb923c;
+  --sxe-review-bg: rgba(251, 146, 60, .24);
+  --sxe-review-text: #fed7aa;
+  --sxe-steam: #818cf8;
+  --sxe-steam-bg: rgba(129, 140, 248, .18);
+  --sxe-steam-text: #c7d2fe;
+  --sxe-eneba: #f472b6;
+  --sxe-eneba-bg: rgba(244, 114, 182, .18);
+  --sxe-eneba-text: #fbcfe8;
+}
+
+.sxe-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-weight: 800;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+@keyframes sxe-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .55; }
+}
+
+.sxe-top-ribbon {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  z-index: 9998;
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: var(--sxe-top-bg);
+  color: var(--sxe-top-text);
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .01em;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .35);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.sxe-card-top {
+  box-shadow: 0 0 0 2px var(--sxe-top-bg) !important;
+  border-radius: 10px !important;
+}
+
+#sxe-comparator-panel {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 2147483647;
+  width: min(360px, calc(100vw - 24px));
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  background: #111827;
+  color: #f8fafc;
+  box-shadow: 0 18px 55px rgba(0, 0, 0, 0.45);
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+#sxe-comparator-panel * {
+  box-sizing: border-box;
+}
+
+#sxe-comparator-panel .sxe-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 14px 12px;
+  background: linear-gradient(135deg, #1b2838, #6b21a8);
+}
+
+#sxe-comparator-panel .sxe-header strong,
+#sxe-comparator-panel .sxe-header span {
+  display: block;
+}
+
+#sxe-comparator-panel .sxe-header strong {
+  font-size: 15px;
+}
+
+#sxe-comparator-panel .sxe-header span {
+  margin-top: 2px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 11px;
+}
+
+#sxe-comparator-panel .sxe-close {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.12);
+  color: white;
+  cursor: pointer;
+  font-size: 22px;
+  line-height: 30px;
+}
+
+#sxe-comparator-panel .sxe-body {
+  padding: 14px;
+}
+
+#sxe-comparator-panel .sxe-game {
+  margin-bottom: 12px;
+  overflow: hidden;
+  color: #e2e8f0;
+  font-size: 13px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#sxe-comparator-panel .sxe-price-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 7px 0;
+  padding: 10px 11px;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+#sxe-comparator-panel .sxe-payment-row {
+  margin: 4px 0;
+  padding: 7px 11px;
+  font-size: 11px;
+  opacity: .85;
+}
+
+#sxe-comparator-panel .sxe-price-row span {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+#sxe-comparator-panel .sxe-price-row strong {
+  font-size: 14px;
+}
+
+#sxe-comparator-panel .sxe-eneba-row {
+  margin-top: 0;
+}
+
+#sxe-comparator-panel .sxe-status,
+#sxe-comparator-panel .sxe-winner {
+  margin: 10px 0;
+  padding: 10px 11px;
+  border-radius: 10px;
+  background: rgba(148, 163, 184, 0.12);
+  color: #cbd5e1;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+#sxe-comparator-panel .sxe-status.loading {
+  background: rgba(59, 130, 246, 0.14);
+  color: #bfdbfe;
+}
+
+#sxe-comparator-panel .sxe-status.error {
+  background: rgba(239, 68, 68, 0.12);
+  color: #fecaca;
+}
+
+#sxe-comparator-panel .sxe-winner.eneba {
+  background: rgba(34, 197, 94, 0.14);
+  color: #bbf7d0;
+}
+
+#sxe-comparator-panel .sxe-winner.steam {
+  background: rgba(59, 130, 246, 0.14);
+  color: #bfdbfe;
+}
+
+#sxe-comparator-panel .sxe-compare {
+  width: 100%;
+  margin-top: 8px;
+  padding: 11px 14px;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #7c3aed, #2563eb);
+  color: white;
+  cursor: pointer;
+  font-weight: 800;
+}
+
+#sxe-comparator-panel .sxe-compare:disabled {
+  cursor: progress;
+  opacity: 0.68;
+}
+
+#sxe-comparator-panel .sxe-manual,
+#sxe-comparator-panel .sxe-offer {
+  display: block;
+  margin-top: 10px;
+  color: #93c5fd;
+  font-size: 12px;
+  text-align: center;
+  text-decoration: none;
+}
+
+#sxe-comparator-panel .sxe-offer {
+  padding: 9px 10px;
+  border: 1px solid rgba(147, 197, 253, 0.22);
+  border-radius: 9px;
+  text-align: left;
+}
+
+#sxe-comparator-panel .sxe-manual:hover,
+#sxe-comparator-panel .sxe-offer:hover {
+  text-decoration: underline;
+}
+
+#sxe-comparator-panel .sxe-warning,
+#sxe-comparator-panel .sxe-meta {
+  margin: 10px 0 0;
+  color: #7f8dab;
+  font-size: 10px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  #sxe-comparator-panel {
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+    width: auto;
+  }
+}
+
+/* v2.7.0 — preço da Eneba diretamente nos cards da Steam */
+.sxe-steam-card-host {
+  position: relative !important;
+}
+
+.sxe-eneba-price-badge {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  bottom: auto;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 118px;
+  max-width: 158px;
+  padding: 7px 9px;
+  border: 1px solid rgba(167, 139, 250, .42);
+  border-radius: 10px;
+  background: rgba(20, 11, 38, .95);
+  color: #fff;
+  box-shadow: 0 7px 20px rgba(0, 0, 0, .38);
+  cursor: pointer;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.15;
+  text-align: left;
+  backdrop-filter: blur(8px);
+  transition: background-color .25s ease, border-color .25s ease, transform .15s ease;
+}
+
+.sxe-eneba-price-badge:hover,
+.sxe-eneba-price-badge:focus-visible {
+  border-color: #c4b5fd;
+  outline: none;
+  transform: translateY(-1px);
+}
+
+.sxe-eneba-price-badge[data-state="loading"] .sxe-eneba-card-label {
+  animation: sxe-pulse 1.6s ease-in-out infinite;
+}
+
+.sxe-eneba-badge-top {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.sxe-eneba-price-badge .sxe-eneba-card-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  background: var(--sxe-eneba-bg);
+  color: var(--sxe-eneba-text);
+  font-size: 7.5px;
+  letter-spacing: .06em;
+}
+
+.sxe-eneba-confidence {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--sxe-neutral-bg);
+  color: var(--sxe-neutral-text);
+  font-size: 9px;
+  line-height: 15px;
+  transition: background-color .2s ease, color .2s ease;
+}
+
+.sxe-eneba-confidence[data-level="good"] {
+  background: var(--sxe-good-bg);
+  color: var(--sxe-good-text);
+}
+
+.sxe-eneba-confidence[data-level="review"] {
+  background: var(--sxe-review-bg);
+  color: var(--sxe-review-text);
+}
+
+.sxe-eneba-badge-main {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.sxe-eneba-price-badge strong,
+.sxe-eneba-price-badge small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sxe-eneba-price-badge strong {
+  min-width: 0;
+  flex: 1 1 auto;
+  color: #f8fafc;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.sxe-eneba-discount {
+  flex: 0 0 auto;
+  background: var(--sxe-good-bg);
+  color: var(--sxe-good-text);
+  font-size: 9px;
+}
+
+.sxe-eneba-price-badge small {
+  color: #a5b4c8;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.sxe-eneba-price-badge[data-state="loading"] {
+  border-color: rgba(96, 165, 250, .38);
+  background: rgba(14, 35, 62, .95);
+}
+
+.sxe-eneba-price-badge[data-state="best"] {
+  border-color: rgba(34, 197, 94, .52);
+  background: rgba(7, 49, 34, .96);
+}
+
+.sxe-eneba-price-badge[data-state="best"] strong,
+.sxe-eneba-price-badge[data-state="good"] strong {
+  color: #bbf7d0;
+}
+
+.sxe-eneba-price-badge[data-state="review"] {
+  border-color: rgba(245, 158, 11, .55);
+  background: rgba(69, 39, 6, .96);
+}
+
+.sxe-eneba-price-badge[data-state="review"] strong {
+  color: #fde68a;
+}
+
+.sxe-eneba-price-badge[data-state="steam"] {
+  border-color: rgba(96, 165, 250, .5);
+  background: rgba(10, 38, 65, .96);
+}
+
+.sxe-eneba-price-badge[data-state="unavailable"],
+.sxe-eneba-price-badge[data-state="error"] {
+  border-color: rgba(148, 163, 184, .3);
+  background: rgba(30, 41, 59, .96);
+  opacity: .9;
+}
+
+#sxe-comparator-panel .sxe-status.review {
+  background: rgba(245, 158, 11, .14);
+  color: #fde68a;
+}
+
+/* Listas horizontais da Steam têm pouco espaço; o selo fica ainda mais compacto. */
+.tab_row_item > .sxe-eneba-price-badge,
+.search_result_row > .sxe-eneba-price-badge {
+  top: 5px;
+  right: 8px;
+  bottom: auto;
+  min-width: 108px;
+  padding: 5px 7px;
+}
+
+/* Linhas ".tab_item" (Novo no Steam, Em alta, etc.) são baixas (~69px) e a
+   faixa de desconto+preço nativa da Steam fica no centro-direita da linha,
+   longe da capa. O selo vai por cima da capa, à esquerda, pra nunca disputar
+   espaço com o preço nativo. */
+.tab_item > .sxe-eneba-price-badge {
+  top: 2px;
+  left: 2px;
+  right: auto;
+  bottom: auto;
+  min-width: 90px;
+  max-width: 150px;
+  padding: 3px 5px;
+  gap: 2px;
+}
+
+.tab_item > .sxe-eneba-price-badge .sxe-eneba-card-label {
+  font-size: 7px;
+}
+
+.tab_item > .sxe-eneba-price-badge strong {
+  font-size: 9px;
+}
+
+.tab_item > .sxe-eneba-price-badge [data-role="detail"],
+.tab_item > .sxe-eneba-price-badge .sxe-eneba-opportunity {
+  display: none;
+}
+
+/* Na página de Promoções os capsules (.sale_capsule / .cluster_capsule) são
+   baixos e a faixa de desconto+preço nativa da Steam fica colada na base do
+   card. O selo padrão (com linha de detalhe) é alto demais e acaba cobrindo
+   essa faixa — aqui ele fica restrito ao topo da capa e sem a linha de detalhe. */
+.sale_capsule > .sxe-eneba-price-badge,
+.cluster_capsule > .sxe-eneba-price-badge {
+  top: 4px;
+  right: 4px;
+  bottom: auto;
+  min-width: 92px;
+  max-width: 118px;
+  padding: 4px 6px;
+  gap: 2px;
+}
+
+.sale_capsule > .sxe-eneba-price-badge .sxe-eneba-card-label,
+.cluster_capsule > .sxe-eneba-price-badge .sxe-eneba-card-label {
+  font-size: 7px;
+}
+
+.sale_capsule > .sxe-eneba-price-badge strong,
+.cluster_capsule > .sxe-eneba-price-badge strong {
+  font-size: 10px;
+}
+
+.sale_capsule > .sxe-eneba-price-badge [data-role="detail"],
+.cluster_capsule > .sxe-eneba-price-badge [data-role="detail"],
+.sale_capsule > .sxe-eneba-price-badge .sxe-eneba-opportunity,
+.cluster_capsule > .sxe-eneba-price-badge .sxe-eneba-opportunity {
+  display: none;
+}
+
+/* Na wishlist o preço nativo da Steam fica colado na borda direita da linha;
+   o selo vai para a esquerda (sobre a capa) para não tampar o preço. */
+:root.sxe-wishlist-page .wishlist_row > .sxe-eneba-price-badge {
+  top: 6px;
+  left: 6px;
+  right: auto;
+  bottom: auto;
+  min-width: 104px;
+  max-width: 136px;
+  padding: 5px 7px;
+}
+
+@media (max-width: 700px) {
+  .sxe-eneba-price-badge {
+    top: 4px;
+    right: 4px;
+    bottom: auto;
+    min-width: 102px;
+    max-width: 132px;
+    padding: 5px 6px;
+    border-radius: 8px;
+  }
+  .sxe-eneba-price-badge strong { font-size: 9px; }
+  .sxe-eneba-price-badge small { font-size: 7px; }
+  .sxe-eneba-price-badge .sxe-eneba-card-label { font-size: 7px; }
+  .sxe-eneba-confidence { width: 13px; height: 13px; font-size: 8px; }
+  .sxe-eneba-discount { font-size: 8px; padding: 1px 4px; }
+}
+
+/* v2.7.4 — painel de filtros na Steam, sincronizado com a Eneba */
+.sxe-steam-filter-hidden {
+  display: none !important;
+}
+
+#sxe-steam-filter-panel {
+  position: fixed;
+  top: 78px;
+  left: 14px;
+  z-index: 2147483646;
+  width: 370px;
+  max-height: calc(100vh - 94px);
+  overflow: hidden;
+  border: 1px solid rgba(139, 92, 246, .35);
+  border-radius: 16px;
+  background: rgba(10, 15, 27, .97);
+  color: #f8fafc;
+  box-shadow: 0 18px 55px rgba(0, 0, 0, .48);
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  backdrop-filter: blur(16px);
+}
+
+#sxe-steam-filter-panel,
+#sxe-steam-filter-panel * {
+  box-sizing: border-box;
+}
+
+#sxe-steam-filter-panel button,
+#sxe-steam-filter-panel input,
+#sxe-steam-filter-panel summary {
+  font: inherit;
+}
+
+#sxe-steam-filter-panel .sxe-steam-filter-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 12px;
+  background: linear-gradient(135deg, rgba(30, 41, 59, .98), rgba(88, 28, 135, .96));
+}
+
+#sxe-steam-filter-panel .sxe-steam-filter-header > div,
+#sxe-steam-filter-panel .sxe-steam-filter-header > div > span:last-child {
+  display: flex;
+  min-width: 0;
+}
+
+#sxe-steam-filter-panel .sxe-steam-filter-header > div {
+  align-items: center;
+  gap: 9px;
+}
+
+#sxe-steam-filter-panel .sxe-steam-filter-header > div > span:last-child {
+  flex-direction: column;
+}
+
+#sxe-steam-filter-panel .sxe-steam-filter-header strong,
+#sxe-steam-filter-panel .sxe-steam-filter-header small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#sxe-steam-filter-panel .sxe-steam-filter-header strong {
+  font-size: 12px;
+  line-height: 1.25;
+}
+
+#sxe-steam-filter-panel .sxe-steam-filter-header small {
+  margin-top: 2px;
+  color: rgba(255,255,255,.68);
+  font-size: 8px;
+}
+
+#sxe-steam-filter-panel .sxe-steam-filter-logo {
+  display: grid;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 9px;
+  background: rgba(255,255,255,.12);
+  font-size: 14px;
+  font-weight: 900;
+}
+
+#sxe-steam-filter-panel [data-collapse] {
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: rgba(255,255,255,.12);
+  color: #fff;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+#sxe-steam-filter-panel .sxe-steam-filter-body {
+  max-height: calc(100vh - 142px);
+  overflow: auto;
+  padding: 10px;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+
+#sxe-steam-filter-panel.collapsed .sxe-steam-filter-body {
+  display: none;
+}
+
+#sxe-steam-filter-panel.collapsed {
+  width: 370px;
+  max-height: none;
+}
+
+#sxe-steam-filter-panel .sxe-steam-filter-summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 9px;
+  padding: 7px;
+  border: 1px solid rgba(148,163,184,.13);
+  border-radius: 9px;
+  background: rgba(255,255,255,.035);
+  color: #94a3b8;
+  font-size: 9px;
+}
+
+#sxe-steam-filter-panel .sxe-steam-filter-summary b {
+  color: #e2e8f0;
+}
+
+#sxe-steam-filter-panel .sxe-steam-filter-summary i {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #64748b;
+}
+
+#sxe-steam-filter-panel .sxe-steam-filter-search {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 10px;
+  padding: 8px 9px;
+  border: 1px solid rgba(148,163,184,.2);
+  border-radius: 10px;
+  background: rgba(15,23,42,.92);
+}
+
+#sxe-steam-filter-panel .sxe-steam-filter-search span {
+  color: #a78bfa;
+  font-size: 15px;
+}
+
+#sxe-steam-filter-panel .sxe-steam-filter-search input {
+  min-width: 0;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #f8fafc;
+  font-size: 11px;
+}
+
+#sxe-steam-filter-panel .sxe-steam-filter-search input::placeholder {
+  color: #7f8dab;
+}
+
+#sxe-steam-filter-panel .sxe-steam-section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 7px;
+}
+
+#sxe-steam-filter-panel .sxe-steam-section-title > span {
+  display: flex;
+  flex-direction: column;
+}
+
+#sxe-steam-filter-panel .sxe-steam-section-title strong {
+  font-size: 10px;
+}
+
+#sxe-steam-filter-panel .sxe-steam-section-title small {
+  margin-top: 1px;
+  color: #7f8dab;
+  font-size: 7px;
+}
+
+#sxe-steam-filter-panel .sxe-steam-section-title button {
+  padding: 4px 7px;
+  border: 1px solid rgba(148,163,184,.18);
+  border-radius: 7px;
+  background: rgba(255,255,255,.04);
+  color: #94a3b8;
+  cursor: pointer;
+  font-size: 8px;
+}
+
+#sxe-steam-filter-panel .sxe-steam-quality-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+#sxe-steam-filter-panel .sxe-steam-quality-grid button {
+  display: grid;
+  grid-template-columns: 22px 1fr auto;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  padding: 7px;
+  border: 1px solid rgba(148,163,184,.14);
+  border-radius: 9px;
+  background: rgba(255,255,255,.035);
+  color: #cbd5e1;
+  cursor: pointer;
+  text-align: left;
+}
+
+#sxe-steam-filter-panel .sxe-steam-quality-grid button > b {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border-radius: 7px;
+  background: rgba(148,163,184,.12);
+  font-size: 10px;
+}
+
+#sxe-steam-filter-panel .sxe-steam-quality-grid button > span {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+#sxe-steam-filter-panel .sxe-steam-quality-grid strong {
+  overflow: hidden;
+  font-size: 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#sxe-steam-filter-panel .sxe-steam-quality-grid small {
+  margin-top: 1px;
+  overflow: hidden;
+  color: #7f8dab;
+  font-size: 6.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#sxe-steam-filter-panel .sxe-steam-quality-grid em {
+  color: #7f8dab;
+  font-size: 8px;
+  font-style: normal;
+}
+
+#sxe-steam-filter-panel .sxe-steam-quality-grid button:hover,
+#sxe-steam-filter-panel .sxe-steam-quality-grid button.active {
+  border-color: rgba(167,139,250,.58);
+  background: rgba(124,58,237,.16);
+  color: #fff;
+}
+
+#sxe-steam-filter-panel .sxe-steam-quality-grid .excellent.active { border-color: rgba(34,197,94,.65); background: rgba(34,197,94,.13); }
+#sxe-steam-filter-panel .sxe-steam-quality-grid .good.active { border-color: rgba(59,130,246,.65); background: rgba(59,130,246,.13); }
+#sxe-steam-filter-panel .sxe-steam-quality-grid .regular.active { border-color: rgba(148,163,184,.55); background: rgba(148,163,184,.12); }
+#sxe-steam-filter-panel .sxe-steam-quality-grid .review.active { border-color: rgba(245,158,11,.65); background: rgba(245,158,11,.13); }
+#sxe-steam-filter-panel .sxe-steam-quality-grid .favorite.active { border-color: rgba(236,72,153,.65); background: rgba(236,72,153,.13); }
+
+#sxe-steam-filter-panel .sxe-steam-active-filter {
+  margin-top: 7px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: rgba(124,58,237,.09);
+  color: #c4b5fd;
+  font-size: 7.5px;
+  line-height: 1.35;
+}
+
+#sxe-steam-filter-panel .sxe-steam-advanced {
+  margin-top: 9px;
+  border: 1px solid rgba(148,163,184,.13);
+  border-radius: 10px;
+  background: rgba(255,255,255,.025);
+}
+
+#sxe-steam-filter-panel .sxe-steam-advanced summary {
+  padding: 8px 9px;
+  color: #cbd5e1;
+  cursor: pointer;
+  font-size: 9px;
+  font-weight: 700;
+  list-style: none;
+}
+
+#sxe-steam-filter-panel .sxe-steam-advanced summary::-webkit-details-marker { display: none; }
+
+#sxe-steam-filter-panel .sxe-steam-advanced[open] summary {
+  border-bottom: 1px solid rgba(148,163,184,.1);
+}
+
+#sxe-steam-filter-panel .sxe-steam-score-control {
+  display: block;
+  padding: 8px 9px 4px;
+}
+
+#sxe-steam-filter-panel .sxe-steam-score-control span {
+  display: flex;
+  justify-content: space-between;
+  color: #94a3b8;
+  font-size: 8px;
+}
+
+#sxe-steam-filter-panel .sxe-steam-score-control output {
+  color: #ddd6fe;
+  font-weight: 800;
+}
+
+#sxe-steam-filter-panel .sxe-steam-score-control input {
+  width: 100%;
+  margin-top: 5px;
+  accent-color: #8b5cf6;
+}
+
+#sxe-steam-filter-panel .sxe-steam-safe-toggle {
+  width: calc(100% - 18px);
+  margin: 4px 9px 7px;
+  padding: 7px 8px;
+  border: 1px solid rgba(34,197,94,.24);
+  border-radius: 8px;
+  background: rgba(34,197,94,.07);
+  color: #86efac;
+  cursor: pointer;
+  font-size: 8px;
+  font-weight: 700;
+}
+
+#sxe-steam-filter-panel .sxe-steam-safe-toggle.active {
+  border-color: rgba(34,197,94,.7);
+  background: rgba(34,197,94,.18);
+  color: #dcfce7;
+}
+
+#sxe-steam-filter-panel .sxe-steam-range-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 0 9px 8px;
+}
+
+#sxe-steam-filter-panel .sxe-steam-range-grid label {
+  color: #7f8dab;
+  font-size: 7px;
+}
+
+#sxe-steam-filter-panel .sxe-steam-range-grid input {
+  width: 100%;
+  margin-top: 3px;
+  padding: 6px 7px;
+  border: 1px solid rgba(148,163,184,.15);
+  border-radius: 7px;
+  outline: 0;
+  background: rgba(15,23,42,.9);
+  color: #e2e8f0;
+  font-size: 9px;
+}
+
+#sxe-steam-filter-panel .sxe-steam-store-filters {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 0 9px 9px;
+}
+
+#sxe-steam-filter-panel .sxe-steam-store-filters button,
+#sxe-steam-filter-panel .sxe-steam-filter-actions button {
+  padding: 7px 8px;
+  border: 1px solid rgba(148,163,184,.16);
+  border-radius: 8px;
+  background: rgba(255,255,255,.035);
+  color: #cbd5e1;
+  cursor: pointer;
+  font-size: 7.5px;
+  font-weight: 700;
+}
+
+#sxe-steam-filter-panel .sxe-steam-store-filters button.active {
+  border-color: rgba(96,165,250,.58);
+  background: rgba(37,99,235,.15);
+  color: #dbeafe;
+}
+
+#sxe-steam-filter-panel .sxe-steam-store-filters span {
+  float: right;
+  color: #94a3b8;
+}
+
+#sxe-steam-filter-panel .sxe-steam-filter-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  margin-top: 9px;
+}
+
+#sxe-steam-filter-panel .sxe-steam-filter-actions button {
+  border-color: rgba(139,92,246,.3);
+  background: rgba(124,58,237,.12);
+  color: #ddd6fe;
+}
+
+
+
+/* v2.8.2 — filtros compactos e área maior para a lista */
+#sxe-steam-filter-panel .sxe-steam-quick-section {
+  margin-top: 2px;
+}
+
+#sxe-steam-filter-panel .sxe-steam-quick-filters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+
+#sxe-steam-filter-panel .sxe-steam-quick-filters button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  min-width: 0;
+  padding: 7px 8px;
+  border: 1px solid rgba(148,163,184,.14);
+  border-radius: 8px;
+  background: rgba(255,255,255,.035);
+  color: #cbd5e1;
+  cursor: pointer;
+  font-size: 8px;
+  font-weight: 750;
+}
+
+#sxe-steam-filter-panel .sxe-steam-quick-filters button b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#sxe-steam-filter-panel .sxe-steam-quick-filters button em {
+  flex: 0 0 auto;
+  color: #7f8dab;
+  font-size: 7px;
+  font-style: normal;
+}
+
+#sxe-steam-filter-panel .sxe-steam-quick-filters button:hover,
+#sxe-steam-filter-panel .sxe-steam-quick-filters button.active {
+  border-color: rgba(167,139,250,.58);
+  background: rgba(124,58,237,.16);
+  color: #fff;
+}
+
+#sxe-steam-filter-panel .sxe-steam-quick-filters .review.active {
+  border-color: rgba(245,158,11,.65);
+  background: rgba(245,158,11,.13);
+}
+
+#sxe-steam-filter-panel .sxe-steam-quick-filters .favorite.active {
+  border-color: rgba(236,72,153,.65);
+  background: rgba(236,72,153,.13);
+}
+
+#sxe-steam-filter-panel .sxe-steam-active-filter {
+  margin-top: 5px;
+  padding-block: 5px;
+}
+
+/* v2.8.1 — ranking visual com capas oficiais da Steam */
+#sxe-steam-filter-panel .sxe-steam-ranking-section {
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px solid rgba(148,163,184,.13);
+}
+
+#sxe-steam-filter-panel .sxe-steam-ranking-title {
+  align-items: flex-end;
+}
+
+#sxe-steam-filter-panel .sxe-steam-ranking-title-stats {
+  display: block;
+  color: #7f8dab;
+  font-size: 7px;
+  white-space: nowrap;
+}
+
+#sxe-steam-filter-panel .sxe-steam-ranking-title-stats b {
+  color: #ddd6fe;
+  font-size: 8px;
+}
+
+#sxe-steam-filter-panel .sxe-steam-ranking-sort {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  margin-bottom: 7px;
+}
+
+#sxe-steam-filter-panel .sxe-steam-ranking-sort button {
+  min-width: 0;
+  padding: 6px 3px;
+  border: 1px solid rgba(148,163,184,.14);
+  border-radius: 7px;
+  background: rgba(255,255,255,.03);
+  color: #94a3b8;
+  cursor: pointer;
+  font-size: 6.5px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+#sxe-steam-filter-panel .sxe-steam-ranking-sort button:hover,
+#sxe-steam-filter-panel .sxe-steam-ranking-sort button.active {
+  border-color: rgba(139,92,246,.62);
+  background: rgba(124,58,237,.16);
+  color: #f5f3ff;
+}
+
+#sxe-steam-filter-panel .sxe-steam-ranking-overview {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  margin-bottom: 6px;
+}
+
+#sxe-steam-filter-panel .sxe-steam-ranking-overview span {
+  min-width: 0;
+  padding: 5px 3px;
+  border-radius: 7px;
+  background: rgba(255,255,255,.035);
+  color: #7f8dab;
+  font-size: 6px;
+  text-align: center;
+}
+
+#sxe-steam-filter-panel .sxe-steam-ranking-overview b {
+  display: block;
+  overflow: hidden;
+  margin-bottom: 1px;
+  color: #e2e8f0;
+  font-size: 8px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#sxe-steam-filter-panel .sxe-steam-deal-list {
+  display: grid;
+  gap: 5px;
+  height: clamp(300px, 55vh, 540px);
+  max-height: calc(100vh - 330px);
+  overflow-y: auto;
+  padding: 1px 3px 1px 1px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(139,92,246,.55) rgba(15,23,42,.45);
+  overscroll-behavior: contain;
+}
+
+#sxe-steam-filter-panel .sxe-steam-deal-list::-webkit-scrollbar { width: 6px; }
+#sxe-steam-filter-panel .sxe-steam-deal-list::-webkit-scrollbar-track { border-radius: 99px; background: rgba(15,23,42,.5); }
+#sxe-steam-filter-panel .sxe-steam-deal-list::-webkit-scrollbar-thumb { border-radius: 99px; background: rgba(139,92,246,.55); }
+
+#sxe-steam-filter-panel .sxe-steam-deal-item {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) 27px;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  padding: 5px;
+  border: 1px solid rgba(148,163,184,.13);
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(17,24,39,.97), rgba(30,41,59,.86));
+}
+
+#sxe-steam-filter-panel .sxe-steam-deal-item:hover {
+  border-color: rgba(139,92,246,.48);
+  background: linear-gradient(135deg, rgba(30,41,59,.98), rgba(76,29,149,.22));
+}
+
+#sxe-steam-filter-panel .sxe-steam-deal-position {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #6d28d9, #1d4ed8);
+  color: #fff;
+  font-size: 8px;
+  font-weight: 900;
+}
+
+#sxe-steam-filter-panel .sxe-steam-deal-main {
+  display: grid;
+  grid-template-columns: 66px minmax(0, 1fr);
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+#sxe-steam-filter-panel .sxe-steam-deal-cover {
+  position: relative;
+  display: grid;
+  width: 66px;
+  height: 42px;
+  overflow: hidden;
+  place-items: center;
+  border: 1px solid rgba(148,163,184,.12);
+  border-radius: 7px;
+  background: #0f172a;
+  color: #475569;
+  font-size: 15px;
+}
+
+#sxe-steam-filter-panel .sxe-steam-deal-cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#sxe-steam-filter-panel .sxe-steam-deal-cover:has(img)::after {
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  padding: 1px 3px;
+  border-radius: 3px;
+  background: rgba(10, 20, 32, .78);
+  color: #c7d5e0;
+  content: "STEAM";
+  font-size: 5px;
+  font-weight: 900;
+  letter-spacing: .3px;
+  pointer-events: none;
+}
+
+#sxe-steam-filter-panel .sxe-steam-deal-info,
+#sxe-steam-filter-panel .sxe-steam-deal-name,
+#sxe-steam-filter-panel .sxe-steam-deal-prices,
+#sxe-steam-filter-panel .sxe-steam-deal-saving {
+  display: flex;
+  min-width: 0;
+}
+
+#sxe-steam-filter-panel .sxe-steam-deal-info { flex-direction: column; }
+#sxe-steam-filter-panel .sxe-steam-deal-name { align-items: center; gap: 4px; }
+
+#sxe-steam-filter-panel .sxe-steam-deal-name strong {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  color: #f8fafc;
+  font-size: 8px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#sxe-steam-filter-panel .sxe-steam-deal-name em {
+  flex: 0 0 auto;
+  padding: 2px 4px;
+  border-radius: 99px;
+  font-size: 6px;
+  font-style: normal;
+  font-weight: 900;
+}
+
+#sxe-steam-filter-panel .sxe-steam-deal-name em.excellent { background: rgba(34,197,94,.16); color: #86efac; }
+#sxe-steam-filter-panel .sxe-steam-deal-name em.good { background: rgba(59,130,246,.16); color: #93c5fd; }
+#sxe-steam-filter-panel .sxe-steam-deal-name em.regular { background: rgba(139,92,246,.17); color: #c4b5fd; }
+#sxe-steam-filter-panel .sxe-steam-deal-name em.review { background: rgba(245,158,11,.15); color: #fcd34d; }
+
+#sxe-steam-filter-panel .sxe-steam-deal-prices {
+  gap: 4px;
+  margin-top: 3px;
+}
+
+#sxe-steam-filter-panel .sxe-steam-deal-prices small {
+  min-width: 0;
+  padding: 2px 4px;
+  border-radius: 5px;
+  background: rgba(15,23,42,.88);
+  color: #7f8dab;
+  font-size: 5.7px;
+  white-space: nowrap;
+}
+
+#sxe-steam-filter-panel .sxe-steam-deal-prices b { color: #e2e8f0; }
+#sxe-steam-filter-panel .sxe-steam-deal-prices i { color: #86efac; font-style: normal; }
+
+#sxe-steam-filter-panel .sxe-steam-deal-saving {
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  margin-top: 3px;
+}
+
+#sxe-steam-filter-panel .sxe-steam-deal-saving b {
+  overflow: hidden;
+  color: #86efac;
+  font-size: 6px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#sxe-steam-filter-panel .sxe-steam-deal-saving small {
+  color: #fde68a;
+  font-size: 6px;
+  white-space: nowrap;
+}
+
+#sxe-steam-filter-panel .sxe-steam-deal-progress {
+  display: block;
+  height: 3px;
+  margin-top: 3px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: rgba(15,23,42,.95);
+}
+
+#sxe-steam-filter-panel .sxe-steam-deal-progress i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #8b5cf6, #22c55e);
+}
+
+#sxe-steam-filter-panel .sxe-steam-deal-open {
+  display: grid;
+  width: 27px;
+  height: 27px;
+  padding: 0;
+  place-items: center;
+  border: 1px solid rgba(139,92,246,.3);
+  border-radius: 8px;
+  background: rgba(124,58,237,.12);
+  color: #ddd6fe;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+#sxe-steam-filter-panel .sxe-steam-deal-open:hover {
+  border-color: rgba(139,92,246,.72);
+  background: rgba(124,58,237,.25);
+  color: #fff;
+}
+
+#sxe-steam-filter-panel .sxe-steam-ranking-footer {
+  margin-top: 5px;
+  color: #7f8dab;
+  font-size: 6.5px;
+  text-align: center;
+}
+
+#sxe-steam-filter-panel .sxe-steam-ranking-empty {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 9px;
+  border: 1px dashed rgba(148,163,184,.18);
+  border-radius: 9px;
+  background: rgba(255,255,255,.02);
+  color: #94a3b8;
+  font-size: 7.5px;
+  line-height: 1.4;
+}
+
+#sxe-steam-filter-panel .sxe-steam-ranking-empty b { font-size: 16px; }
+
+.sxe-steam-card-highlight {
+  outline: 3px solid rgba(139,92,246,.85) !important;
+  outline-offset: 3px !important;
+  transition: outline-color .25s ease;
+}
+
+@media (max-width: 760px) {
+  #sxe-steam-filter-panel {
+    top: auto;
+    right: 8px;
+    bottom: 8px;
+    left: 8px;
+    width: auto;
+    max-height: min(78vh, 620px);
+    border-radius: 16px;
+  }
+
+  #sxe-steam-filter-panel .sxe-steam-filter-body {
+    max-height: calc(min(78vh, 620px) - 52px);
+  }
+
+  #sxe-steam-filter-panel.collapsed {
+    right: 8px;
+    left: auto;
+    width: min(344px, calc(100vw - 16px));
+  }
+}
+
+
+@media (max-width: 760px) {
+  #sxe-steam-filter-panel .sxe-steam-deal-list { height: min(46vh, 390px); max-height: calc(78vh - 245px); }
+  #sxe-steam-filter-panel .sxe-steam-deal-main { grid-template-columns: 58px minmax(0, 1fr); }
+  #sxe-steam-filter-panel .sxe-steam-deal-cover { width: 58px; height: 38px; }
+  #sxe-steam-filter-panel .sxe-steam-ranking-sort button { min-height: 34px; font-size: 7px; }
+}
+
+/* v2.9.4 — histórico detalhado do preço Steam */
+#sxe-comparator-panel {
+  max-height: calc(100vh - 36px);
+}
+
+#sxe-comparator-panel .sxe-body {
+  max-height: calc(100vh - 92px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+#sxe-comparator-panel .sxe-section-title {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #94a3b8;
+  margin-bottom: 12px;
+}
+
+#sxe-comparator-panel .sxe-steam-timeline {
+  margin: 10px 0 12px;
+  padding: 11px;
+  border: 1px solid rgba(96, 165, 250, .20);
+  border-radius: 12px;
+  background: rgba(15, 23, 42, .82);
+}
+
+#sxe-comparator-panel .sxe-timeline-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 9px;
+}
+
+#sxe-comparator-panel .sxe-timeline-head strong {
+  color: #dbeafe;
+  font-size: 12px;
+}
+
+#sxe-comparator-panel .sxe-timeline-head button {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid rgba(147, 197, 253, .22);
+  border-radius: 8px;
+  background: rgba(59, 130, 246, .12);
+  color: #bfdbfe;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+#sxe-comparator-panel .sxe-timeline-head button:disabled {
+  cursor: progress;
+  opacity: .6;
+}
+
+#sxe-comparator-panel .sxe-timeline-loading,
+#sxe-comparator-panel .sxe-timeline-empty {
+  padding: 10px;
+  color: #94a3b8;
+  font-size: 11px;
+  text-align: center;
+}
+
+#sxe-comparator-panel .sxe-timeline-verdict {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  margin-bottom: 9px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  font-size: 11px;
+  font-weight: 800;
+  text-align: left;
+}
+
+#sxe-comparator-panel .sxe-timeline-verdict.good {
+  background: rgba(34, 197, 94, .14);
+  color: #bbf7d0;
+}
+
+#sxe-comparator-panel .sxe-timeline-verdict.warning {
+  background: rgba(245, 158, 11, .14);
+  color: #fde68a;
+}
+
+#sxe-comparator-panel .sxe-timeline-verdict.neutral {
+  background: rgba(148, 163, 184, .12);
+  color: #cbd5e1;
+}
+
+#sxe-comparator-panel .sxe-timeline-current {
+  margin: 0 0 10px;
+}
+
+#sxe-comparator-panel .sxe-timeline-current strong,
+#sxe-comparator-panel .sxe-timeline-current span {
+  display: block;
+}
+
+#sxe-comparator-panel .sxe-timeline-current strong {
+  color: #f8fafc;
+  font-size: 28px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+#sxe-comparator-panel .sxe-timeline-current span {
+  margin-top: 5px;
+  color: #34d399;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+#sxe-comparator-panel .sxe-timeline-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  margin-bottom: 9px;
+}
+
+#sxe-comparator-panel .sxe-timeline-stats > div {
+  min-width: 0;
+  min-height: 57px;
+  padding: 8px 7px;
+  border: 1px solid rgba(148, 163, 184, .16);
+  border-radius: 10px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, .055), rgba(255, 255, 255, .025));
+  text-align: left;
+}
+
+#sxe-comparator-panel .sxe-timeline-stats span,
+#sxe-comparator-panel .sxe-timeline-stats strong,
+#sxe-comparator-panel .sxe-timeline-stats small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#sxe-comparator-panel .sxe-timeline-stats span {
+  color: #94a3b8;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+#sxe-comparator-panel .sxe-timeline-stats strong {
+  margin-top: 5px;
+  color: #f8fafc;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+#sxe-comparator-panel .sxe-timeline-stats small {
+  margin-top: 2px;
+  color: #94a3b8;
+  font-size: 8px;
+}
+
+#sxe-comparator-panel .sxe-timeline-stats .low strong {
+  color: #4ade80;
+}
+
+#sxe-comparator-panel .sxe-timeline-stats .high strong {
+  color: #f87171;
+}
+
+#sxe-comparator-panel .sxe-timeline-stats .economy strong {
+  color: #60a5fa;
+  font-size: 16px;
+}
+
+#sxe-comparator-panel .sxe-timeline-range {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  overflow: hidden;
+  margin: 0 0 7px;
+  border: 1px solid rgba(148, 163, 184, .18);
+  border-radius: 9px;
+  background: rgba(15, 23, 42, .65);
+}
+
+#sxe-comparator-panel .sxe-timeline-range button {
+  min-width: 0;
+  height: 31px;
+  padding: 0 4px;
+  border: 0;
+  border-right: 1px solid rgba(148, 163, 184, .14);
+  background: transparent;
+  color: #94a3b8;
+  cursor: pointer;
+  font: inherit;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+#sxe-comparator-panel .sxe-timeline-range button:last-child {
+  border-right: 0;
+}
+
+#sxe-comparator-panel .sxe-timeline-range button:hover {
+  background: rgba(59, 130, 246, .10);
+  color: #dbeafe;
+}
+
+#sxe-comparator-panel .sxe-timeline-range button.active {
+  background: linear-gradient(135deg, rgba(37, 99, 235, .55), rgba(67, 56, 202, .55));
+  color: #fff;
+  box-shadow: inset 0 0 0 1px rgba(147, 197, 253, .22);
+}
+
+#sxe-comparator-panel .sxe-timeline-chart-wrap {
+  overflow: hidden;
+  border-radius: 9px;
+  background: rgba(2, 8, 23, .24);
+}
+
+#sxe-comparator-panel .sxe-timeline-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  overflow: visible;
+}
+
+#sxe-comparator-panel .sxe-chart-axis {
+  stroke: rgba(148, 163, 184, .32);
+  stroke-width: 1;
+}
+
+#sxe-comparator-panel .sxe-chart-grid {
+  stroke: rgba(148, 163, 184, .15);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+}
+
+#sxe-comparator-panel .sxe-chart-area {
+  fill: url(#sxe-timeline-area);
+}
+
+#sxe-comparator-panel .sxe-chart-line {
+  fill: none;
+  stroke: #34d399;
+  stroke-width: 2.7;
+  stroke-linejoin: miter;
+  stroke-linecap: square;
+}
+
+#sxe-comparator-panel .sxe-chart-hit {
+  fill: transparent;
+  stroke: transparent;
+  pointer-events: all;
+}
+
+#sxe-comparator-panel .sxe-chart-low {
+  fill: #22c55e;
+  stroke: #dcfce7;
+  stroke-width: 1.7;
+}
+
+#sxe-comparator-panel .sxe-chart-current {
+  fill: #22c55e;
+  stroke: #f0fdf4;
+  stroke-width: 1.8;
+}
+
+#sxe-comparator-panel .sxe-chart-axis-label {
+  fill: #94a3b8;
+  font-size: 8px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+#sxe-comparator-panel .sxe-chart-value rect {
+  fill: rgba(9, 18, 35, .96);
+  stroke: rgba(96, 165, 250, .58);
+  stroke-width: 1;
+}
+
+#sxe-comparator-panel .sxe-chart-value text {
+  fill: #f8fafc;
+  font-size: 8.5px;
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
+}
+
+#sxe-comparator-panel .sxe-chart-value.high rect {
+  stroke: rgba(248, 113, 113, .85);
+}
+
+#sxe-comparator-panel .sxe-chart-value.high text {
+  fill: #fca5a5;
+}
+
+#sxe-comparator-panel .sxe-chart-value.low rect,
+#sxe-comparator-panel .sxe-chart-value.current rect {
+  fill: rgba(6, 78, 59, .97);
+  stroke: rgba(74, 222, 128, .92);
+}
+
+#sxe-comparator-panel .sxe-chart-value.low text,
+#sxe-comparator-panel .sxe-chart-value.current text {
+  fill: #dcfce7;
+}
+
+#sxe-comparator-panel .sxe-chart-help {
+  margin: -2px 0 0;
+  padding: 0 8px 7px;
+  color: #7f8dab;
+  font-size: 8px;
+  text-align: center;
+}
+
+#sxe-comparator-panel .sxe-timeline-change {
+  margin-top: 8px;
+  padding: 9px 10px;
+  border: 1px solid rgba(96, 165, 250, .16);
+  border-radius: 9px;
+  background: rgba(30, 41, 59, .56);
+}
+
+#sxe-comparator-panel .sxe-timeline-change strong,
+#sxe-comparator-panel .sxe-timeline-change small {
+  display: block;
+}
+
+#sxe-comparator-panel .sxe-timeline-change strong {
+  color: #e2e8f0;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+#sxe-comparator-panel .sxe-timeline-change strong span {
+  color: #f87171;
+}
+
+#sxe-comparator-panel .sxe-timeline-change strong b {
+  color: #4ade80;
+}
+
+#sxe-comparator-panel .sxe-timeline-change small {
+  margin-top: 4px;
+  color: #93c5fd;
+  font-size: 9px;
+}
+
+#sxe-comparator-panel .sxe-timeline-change.up strong span {
+  color: #4ade80;
+}
+
+#sxe-comparator-panel .sxe-timeline-change.up strong b,
+#sxe-comparator-panel .sxe-timeline-change.up small {
+  color: #fca5a5;
+}
+
+#sxe-comparator-panel .sxe-timeline-last-change {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3px 7px;
+  margin-top: 7px;
+  padding: 8px 9px;
+  border-top: 1px solid rgba(148, 163, 184, .14);
+  color: #94a3b8;
+  font-size: 9px;
+}
+
+#sxe-comparator-panel .sxe-timeline-last-change strong {
+  color: #e2e8f0;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+#sxe-comparator-panel .sxe-timeline-last-change i {
+  color: #4ade80;
+  font-style: normal;
+}
+
+#sxe-comparator-panel .sxe-timeline-last-change small {
+  width: 100%;
+  color: #7f8dab;
+  font-size: 8px;
+}
+
+#sxe-comparator-panel .sxe-timeline-seasonality,
+#sxe-comparator-panel .sxe-timeline-radar {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 7px;
+  padding: 8px 9px;
+  border-top: 1px solid rgba(148, 163, 184, .14);
+}
+
+/* v2.22.2 — Sinais de mercado (sazonalidade, radar, urgência) promovidos para
+   fora da seção "Análise Detalhada", que nasce colapsada. Como agora ficam
+   soltos no corpo do painel, e não mais colados no bloco do gráfico, recebem a
+   mesma moldura dos cards de insight para não parecerem texto órfão. */
+#sxe-comparator-panel #sxe-signals-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+#sxe-comparator-panel #sxe-signals-container:empty {
+  display: none;
+  margin-bottom: 0;
+}
+
+#sxe-comparator-panel #sxe-signals-container > * {
+  margin-top: 0;
+  border-top: 0;
+  border: 1px solid rgba(148, 163, 184, .18);
+  border-radius: 10px;
+  background: rgba(15, 23, 42, .82);
+}
+
+#sxe-comparator-panel .sxe-timeline-seasonality span,
+#sxe-comparator-panel .sxe-timeline-radar span {
+  color: #7f8dab;
+  font-size: 8px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+#sxe-comparator-panel .sxe-timeline-seasonality strong,
+#sxe-comparator-panel .sxe-timeline-radar strong {
+  color: #e2e8f0;
+  font-size: 10.5px;
+}
+
+#sxe-comparator-panel .sxe-timeline-radar.good strong {
+  color: #4ade80;
+}
+
+#sxe-comparator-panel .sxe-timeline-seasonality small,
+#sxe-comparator-panel .sxe-timeline-radar small {
+  color: #7f8dab;
+  font-size: 8px;
+  line-height: 1.35;
+}
+
+#sxe-comparator-panel .sxe-timeline-urgency,
+#sxe-comparator-panel .sxe-timeline-dlc,
+#sxe-comparator-panel .sxe-timeline-bundle {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 7px;
+  padding: 8px 9px;
+  border-top: 1px solid rgba(148, 163, 184, .14);
+}
+
+#sxe-comparator-panel .sxe-timeline-urgency span,
+#sxe-comparator-panel .sxe-timeline-dlc span,
+#sxe-comparator-panel .sxe-timeline-bundle span {
+  color: #7f8dab;
+  font-size: 8px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+#sxe-comparator-panel .sxe-timeline-urgency strong,
+#sxe-comparator-panel .sxe-timeline-dlc strong,
+#sxe-comparator-panel .sxe-timeline-bundle strong {
+  color: #e2e8f0;
+  font-size: 10.5px;
+}
+
+#sxe-comparator-panel .sxe-timeline-bundle small {
+  color: #94a3b8;
+  font-size: 8px;
+  line-height: 1.35;
+}
+
+#sxe-comparator-panel .sxe-timeline-bundle ul {
+  display: grid;
+  gap: 2px;
+  margin: 4px 0 0;
+  padding-left: 14px;
+  color: #94a3b8;
+  font-size: 8.5px;
+}
+
+#sxe-comparator-panel .sxe-timeline-bundle li a { color: #93c5fd; }
+#sxe-comparator-panel .sxe-timeline-bundle li b { color: #cbd5e1; }
+
+#sxe-comparator-panel .sxe-timeline-urgency.good strong { color: #4ade80; }
+#sxe-comparator-panel .sxe-timeline-urgency.warning strong { color: #fcd34d; }
+
+#sxe-comparator-panel .sxe-timeline-dlc-alert {
+  display: block;
+  margin-top: 2px;
+  color: #fcd34d;
+  font-size: 8px;
+  line-height: 1.35;
+}
+
+#sxe-comparator-panel .sxe-timeline-dlc ul {
+  display: grid;
+  gap: 2px;
+  margin: 4px 0 0;
+  padding-left: 14px;
+  color: #94a3b8;
+  font-size: 8.5px;
+}
+
+#sxe-comparator-panel .sxe-timeline-dlc li b { color: #cbd5e1; }
+
+#sxe-comparator-panel .sxe-timeline-source,
+#sxe-comparator-panel .sxe-timeline-error {
+  margin-top: 6px;
+  font-size: 9px;
+  line-height: 1.35;
+  text-align: center;
+}
+
+#sxe-comparator-panel .sxe-timeline-source {
+  color: #7f8dab;
+}
+
+#sxe-comparator-panel .sxe-timeline-error {
+  color: #fca5a5;
+}
+
+#sxe-comparator-panel .sxe-steamdb-link {
+  display: block;
+  margin-top: 8px;
+  color: #93c5fd;
+  font-size: 10px;
+  text-align: center;
+  text-decoration: none;
+}
+
+#sxe-comparator-panel .sxe-steamdb-link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  #sxe-comparator-panel {
+    max-height: calc(100vh - 24px);
+  }
+
+  #sxe-comparator-panel .sxe-body {
+    max-height: calc(100vh - 82px);
+  }
+}
+
+/* v2.10.0 — tipografia legível em toda a interface da Steam */
+.sxe-eneba-price-badge {
+  min-width: 132px;
+  max-width: 180px;
+  padding: 8px 10px;
+  gap: 1px 8px;
+  line-height: 1.2;
+}
+
+.sxe-eneba-price-badge .sxe-eneba-card-label { font-size: 9px; }
+.sxe-eneba-price-badge strong { font-size: 13px; }
+.sxe-eneba-price-badge small { font-size: 9.5px; }
+
+#sxe-steam-filter-panel {
+  width: 430px;
+  font-size: 12px;
+}
+
+#sxe-steam-filter-panel.collapsed { width: 430px; }
+#sxe-steam-filter-panel .sxe-steam-filter-header { padding: 13px 14px; }
+#sxe-steam-filter-panel .sxe-steam-filter-header strong { font-size: 15px; }
+#sxe-steam-filter-panel .sxe-steam-filter-header small { margin-top: 3px; font-size: 10.5px; }
+#sxe-steam-filter-panel .sxe-steam-filter-logo { flex-basis: 34px; width: 34px; height: 34px; font-size: 17px; }
+#sxe-steam-filter-panel [data-collapse] { width: 34px; height: 34px; flex-basis: 34px; font-size: 20px; }
+#sxe-steam-filter-panel .sxe-steam-filter-body { max-height: calc(100vh - 150px); padding: 12px; }
+#sxe-steam-filter-panel .sxe-steam-filter-summary { padding: 9px; font-size: 11px; }
+#sxe-steam-filter-panel .sxe-steam-filter-search { min-height: 43px; padding: 9px 11px; }
+#sxe-steam-filter-panel .sxe-steam-filter-search input { font-size: 13px; }
+#sxe-steam-filter-panel .sxe-steam-section-title strong { font-size: 12.5px; }
+#sxe-steam-filter-panel .sxe-steam-section-title small { margin-top: 2px; font-size: 9.5px; }
+#sxe-steam-filter-panel .sxe-steam-section-title button { min-height: 31px; padding: 6px 9px; font-size: 10px; }
+#sxe-steam-filter-panel .sxe-steam-quick-filters { gap: 7px; }
+#sxe-steam-filter-panel .sxe-steam-quick-filters button { min-height: 38px; padding: 9px 10px; font-size: 10.5px; }
+#sxe-steam-filter-panel .sxe-steam-quick-filters button em { font-size: 9.5px; }
+#sxe-steam-filter-panel .sxe-steam-active-filter { padding: 7px 9px; font-size: 9.5px; }
+#sxe-steam-filter-panel .sxe-steam-ranking-title-stats { font-size: 9.5px; }
+#sxe-steam-filter-panel .sxe-steam-ranking-title-stats b { font-size: 10.5px; }
+#sxe-steam-filter-panel .sxe-steam-ranking-sort { gap: 6px; margin-bottom: 9px; }
+#sxe-steam-filter-panel .sxe-steam-ranking-sort button { min-height: 35px; padding: 7px 4px; font-size: 9px; }
+#sxe-steam-filter-panel .sxe-steam-ranking-overview { gap: 6px; margin-bottom: 8px; }
+#sxe-steam-filter-panel .sxe-steam-ranking-overview span { padding: 7px 5px; font-size: 9px; }
+#sxe-steam-filter-panel .sxe-steam-ranking-overview b { font-size: 11px; }
+#sxe-steam-filter-panel .sxe-steam-deal-list { gap: 7px; max-height: calc(100vh - 365px); }
+#sxe-steam-filter-panel .sxe-steam-deal-item {
+  grid-template-columns: 28px minmax(0, 1fr) 34px;
+  gap: 7px;
+  min-height: 72px;
+  padding: 7px;
+}
+#sxe-steam-filter-panel .sxe-steam-deal-position { width: 28px; height: 28px; font-size: 10px; }
+#sxe-steam-filter-panel .sxe-steam-deal-main { grid-template-columns: 82px minmax(0, 1fr); gap: 9px; }
+#sxe-steam-filter-panel .sxe-steam-deal-cover { width: 82px; height: 52px; font-size: 18px; }
+#sxe-steam-filter-panel .sxe-steam-deal-cover:has(img)::after { font-size: 7px; }
+#sxe-steam-filter-panel .sxe-steam-deal-name strong { font-size: 11.5px; }
+#sxe-steam-filter-panel .sxe-steam-deal-name em { padding: 3px 5px; font-size: 9px; }
+#sxe-steam-filter-panel .sxe-steam-deal-prices { gap: 5px; margin-top: 4px; }
+#sxe-steam-filter-panel .sxe-steam-deal-prices small { padding: 3px 5px; font-size: 8.5px; }
+#sxe-steam-filter-panel .sxe-steam-deal-saving { margin-top: 4px; }
+#sxe-steam-filter-panel .sxe-steam-deal-saving b,
+#sxe-steam-filter-panel .sxe-steam-deal-saving small { font-size: 9px; }
+#sxe-steam-filter-panel .sxe-steam-deal-progress { height: 4px; margin-top: 4px; }
+#sxe-steam-filter-panel .sxe-steam-deal-open { width: 34px; height: 34px; font-size: 16px; }
+#sxe-steam-filter-panel .sxe-steam-ranking-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 8px;
+  font-size: 9.5px;
+  text-align: left;
+}
+#sxe-steam-filter-panel .sxe-steam-ranking-footer button {
+  min-width: 92px;
+  padding: 8px 12px;
+  border: 1px solid rgba(139, 92, 246, .5);
+  border-radius: 8px;
+  background: linear-gradient(135deg, rgba(124, 58, 237, .82), rgba(37, 99, 235, .78));
+  color: #fff;
+  cursor: pointer;
+  font-size: 10.5px;
+  font-weight: 850;
+}
+#sxe-steam-filter-panel .sxe-steam-ranking-empty { padding: 14px 11px; font-size: 10.5px; }
+#sxe-steam-filter-panel .sxe-steam-advanced summary { padding: 10px 11px; font-size: 11px; }
+#sxe-steam-filter-panel .sxe-steam-safe-toggle { min-height: 36px; font-size: 10px; }
+#sxe-steam-filter-panel .sxe-steam-range-grid label { font-size: 9.5px; }
+#sxe-steam-filter-panel .sxe-steam-range-grid input { min-height: 36px; padding: 7px 8px; font-size: 11px; }
+#sxe-steam-filter-panel .sxe-steam-store-filters button,
+#sxe-steam-filter-panel .sxe-steam-filter-actions button { min-height: 37px; padding: 8px; font-size: 10px; }
+
+#sxe-comparator-panel { width: min(410px, calc(100vw - 24px)); }
+#sxe-comparator-panel .sxe-header strong { font-size: 17px; }
+#sxe-comparator-panel .sxe-header span { font-size: 12.5px; }
+#sxe-comparator-panel .sxe-game { font-size: 15px; }
+#sxe-comparator-panel .sxe-price-row span { font-size: 13.5px; }
+#sxe-comparator-panel .sxe-price-row strong { font-size: 16px; }
+#sxe-comparator-panel .sxe-status,
+#sxe-comparator-panel .sxe-winner,
+#sxe-comparator-panel .sxe-manual,
+#sxe-comparator-panel .sxe-offer { font-size: 13px; }
+#sxe-comparator-panel .sxe-warning,
+#sxe-comparator-panel .sxe-meta { font-size: 11.5px; }
+
+/* v2.12 — selo explícito de correspondência e atualização. */
+#sxe-comparator-panel .sxe-trust-check {
+  display: grid;
+  gap: 3px;
+  margin: 8px 0;
+  padding: 10px 11px;
+  border: 1px solid rgba(52, 211, 153, .28);
+  border-radius: 9px;
+  background: rgba(6, 78, 59, .18);
+}
+#sxe-comparator-panel .sxe-trust-check.review {
+  border-color: rgba(250, 204, 21, .30);
+  background: rgba(113, 63, 18, .20);
+}
+#sxe-comparator-panel .sxe-trust-check strong {
+  color: #6ee7b7;
+  font-size: 13px;
+}
+#sxe-comparator-panel .sxe-trust-check.review strong { color: #fde68a; }
+#sxe-comparator-panel .sxe-trust-check span {
+  color: #cbd5e1;
+  font-size: 11.5px;
+  line-height: 1.4;
+}
+#sxe-comparator-panel .sxe-timeline-head strong { font-size: 14px; }
+#sxe-comparator-panel .sxe-timeline-loading,
+#sxe-comparator-panel .sxe-timeline-empty,
+#sxe-comparator-panel .sxe-timeline-verdict { font-size: 12.5px; }
+#sxe-comparator-panel .sxe-timeline-current span { font-size: 12px; }
+#sxe-comparator-panel .sxe-timeline-stats span { font-size: 10.5px; }
+#sxe-comparator-panel .sxe-timeline-stats strong { font-size: 13.5px; }
+#sxe-comparator-panel .sxe-timeline-stats small { font-size: 9.5px; }
+#sxe-comparator-panel .sxe-timeline-range button { height: 36px; font-size: 10.5px; }
+#sxe-comparator-panel .sxe-chart-axis-label { font-size: 9.5px; }
+#sxe-comparator-panel .sxe-chart-value text { font-size: 10px; }
+#sxe-comparator-panel .sxe-chart-help,
+#sxe-comparator-panel .sxe-timeline-change small,
+#sxe-comparator-panel .sxe-timeline-last-change,
+#sxe-comparator-panel .sxe-timeline-source,
+#sxe-comparator-panel .sxe-timeline-error { font-size: 10.5px; }
+#sxe-comparator-panel .sxe-timeline-change strong { font-size: 12.5px; }
+#sxe-comparator-panel .sxe-timeline-last-change strong,
+#sxe-comparator-panel .sxe-steamdb-link { font-size: 11.5px; }
+#sxe-comparator-panel .sxe-timeline-last-change small { font-size: 9.5px; }
+#sxe-comparator-panel .sxe-timeline-seasonality strong,
+#sxe-comparator-panel .sxe-timeline-radar strong { font-size: 11.5px; }
+#sxe-comparator-panel .sxe-timeline-seasonality small,
+#sxe-comparator-panel .sxe-timeline-radar small,
+#sxe-comparator-panel .sxe-timeline-seasonality span,
+#sxe-comparator-panel .sxe-timeline-radar span { font-size: 9.5px; }
+#sxe-comparator-panel .sxe-timeline-urgency strong,
+#sxe-comparator-panel .sxe-timeline-dlc strong,
+#sxe-comparator-panel .sxe-timeline-bundle strong { font-size: 11.5px; }
+#sxe-comparator-panel .sxe-timeline-urgency span,
+#sxe-comparator-panel .sxe-timeline-dlc span,
+#sxe-comparator-panel .sxe-timeline-dlc-alert,
+#sxe-comparator-panel .sxe-timeline-dlc li,
+#sxe-comparator-panel .sxe-timeline-bundle span,
+#sxe-comparator-panel .sxe-timeline-bundle small,
+#sxe-comparator-panel .sxe-timeline-bundle li { font-size: 9.5px; }
+
+/* Gerenciador "Ver mais" da Steam */
+.sxe-steam-manager-overlay,
+.sxe-steam-manager-overlay * { box-sizing: border-box; }
+
+.sxe-steam-manager-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(2, 6, 23, .78);
+  color: #f8fafc;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  backdrop-filter: blur(10px);
+}
+
+.sxe-steam-manager-dialog {
+  display: flex;
+  width: min(1120px, calc(100vw - 48px));
+  height: min(820px, calc(100vh - 48px));
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(139, 92, 246, .42);
+  border-radius: 18px;
+  background: #0b1220;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, .62);
+}
+
+.sxe-steam-manager-dialog > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 17px 20px;
+  background: linear-gradient(135deg, #1e293b, #4c1d95);
+}
+
+.sxe-steam-manager-dialog > header strong,
+.sxe-steam-manager-dialog > header span { display: block; }
+.sxe-steam-manager-dialog > header strong { font-size: 19px; }
+.sxe-steam-manager-dialog > header span { margin-top: 3px; color: #ddd6fe; font-size: 12px; }
+.sxe-steam-manager-dialog > header button {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .12);
+  color: #fff;
+  cursor: pointer;
+  font-size: 25px;
+}
+
+.sxe-steam-manager-toolbar {
+  flex: 0 0 auto;
+  padding: 14px 16px 12px;
+  border-bottom: 1px solid rgba(148, 163, 184, .14);
+  background: #111827;
+}
+
+.sxe-steam-manager-toolbar label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 12px;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  background: #0f172a;
+}
+
+.sxe-steam-manager-toolbar label span { color: #a78bfa; font-size: 20px; }
+.sxe-steam-manager-toolbar input {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+}
+
+.sxe-steam-manager-sorts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 10px;
+}
+
+.sxe-steam-manager-sorts button {
+  min-height: 34px;
+  padding: 7px 11px;
+  border: 1px solid rgba(148, 163, 184, .18);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, .035);
+  color: #94a3b8;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.sxe-steam-manager-sorts button.active {
+  border-color: rgba(139, 92, 246, .72);
+  background: rgba(124, 58, 237, .22);
+  color: #f5f3ff;
+}
+
+.sxe-steam-manager-content {
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 14px 16px 18px;
+  scrollbar-width: thin;
+}
+
+.sxe-steam-manager-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+  margin-bottom: 13px;
+}
+
+.sxe-steam-manager-summary span {
+  padding: 11px;
+  border: 1px solid rgba(148, 163, 184, .12);
+  border-radius: 10px;
+  background: #121c2d;
+  color: #94a3b8;
+  font-size: 10.5px;
+  text-align: center;
+}
+
+.sxe-steam-manager-summary b { display: block; margin-bottom: 3px; color: #fff; font-size: 16px; }
+.sxe-steam-manager-list { display: grid; gap: 10px; }
+
+.sxe-steam-manager-card {
+  display: grid;
+  grid-template-columns: 40px 156px minmax(0, 1fr);
+  gap: 12px;
+  min-width: 0;
+  padding: 11px;
+  border: 1px solid rgba(148, 163, 184, .14);
+  border-radius: 13px;
+  background: linear-gradient(135deg, rgba(17, 24, 39, .98), rgba(30, 41, 59, .88));
+}
+
+.sxe-steam-manager-rank {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  align-self: center;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #6d28d9, #2563eb);
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.sxe-steam-manager-cover {
+  position: relative;
+  display: grid;
+  width: 156px;
+  height: 88px;
+  overflow: hidden;
+  place-items: center;
+  align-self: center;
+  border-radius: 9px;
+  background: #0f172a;
+  color: #7f8dab;
+  font-size: 25px;
+}
+
+.sxe-steam-manager-cover img { width: 100%; height: 100%; object-fit: cover; }
+.sxe-steam-manager-main { min-width: 0; }
+.sxe-steam-manager-title { display: flex; align-items: center; gap: 10px; }
+.sxe-steam-manager-title > strong {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  font-size: 15px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sxe-steam-manager-title em {
+  flex: 0 0 auto;
+  padding: 5px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 900;
+}
+.sxe-steam-manager-title em small { font-size: 9px; font-weight: 700; opacity: .8; }
+.sxe-steam-manager-title em.excellent { background: rgba(34, 197, 94, .16); color: #86efac; }
+.sxe-steam-manager-title em.good { background: rgba(59, 130, 246, .16); color: #93c5fd; }
+.sxe-steam-manager-title em.regular { background: rgba(139, 92, 246, .17); color: #c4b5fd; }
+.sxe-steam-manager-title em.review { background: rgba(245, 158, 11, .15); color: #fcd34d; }
+
+.sxe-steam-manager-review { margin-top: 7px; }
+.sxe-steam-manager-review strong,
+.sxe-steam-manager-review span { display: block; }
+.sxe-steam-manager-review strong { font-size: 12.5px; }
+.sxe-steam-manager-review span { margin-top: 2px; color: #94a3b8; font-size: 10.5px; }
+.sxe-steam-manager-review.excellent strong { color: #4ade80; }
+.sxe-steam-manager-review.good strong { color: #60a5fa; }
+.sxe-steam-manager-review.mixed strong { color: #facc15; }
+.sxe-steam-manager-review.bad strong { color: #f87171; }
+.sxe-steam-manager-review.loading strong,
+.sxe-steam-manager-review.unavailable strong { color: #cbd5e1; }
+
+.sxe-steam-manager-prices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.sxe-steam-manager-prices span {
+  padding: 5px 7px;
+  border-radius: 7px;
+  background: #0f172a;
+  color: #94a3b8;
+  font-size: 10.5px;
+}
+.sxe-steam-manager-prices b { color: #f8fafc; }
+.sxe-steam-manager-prices i { margin-left: 4px; color: #86efac; font-style: normal; }
+.sxe-steam-manager-prices .winner { color: #86efac; }
+.sxe-steam-manager-prices .winner b { color: #fde68a; }
+
+.sxe-steam-manager-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 9px;
+}
+
+.sxe-steam-manager-actions button {
+  min-height: 34px;
+  padding: 7px 11px;
+  border: 1px solid rgba(148, 163, 184, .18);
+  border-radius: 8px;
+  background: #172033;
+  color: #cbd5e1;
+  cursor: pointer;
+  font-size: 10.5px;
+  font-weight: 800;
+}
+
+.sxe-steam-manager-actions button.primary {
+  border-color: rgba(139, 92, 246, .5);
+  background: linear-gradient(135deg, #6d28d9, #2563eb);
+  color: #fff;
+}
+
+.sxe-steam-manager-empty {
+  padding: 32px;
+  border: 1px dashed #334155;
+  border-radius: 12px;
+  color: #94a3b8;
+  font-size: 13px;
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .sxe-eneba-price-badge { min-width: 120px; max-width: 155px; }
+  .sxe-eneba-price-badge strong { font-size: 12px; }
+  .sxe-eneba-price-badge small { font-size: 9px; }
+  .sxe-eneba-price-badge .sxe-eneba-card-label { font-size: 8px; }
+  #sxe-steam-filter-panel.collapsed { width: min(410px, calc(100vw - 16px)); }
+  #sxe-steam-filter-panel .sxe-steam-ranking-sort button { min-height: 38px; font-size: 9px; }
+  #sxe-steam-filter-panel .sxe-steam-deal-main { grid-template-columns: 76px minmax(0, 1fr); }
+  #sxe-steam-filter-panel .sxe-steam-deal-cover { width: 76px; height: 50px; }
+  .sxe-steam-manager-overlay { padding: 0; }
+  .sxe-steam-manager-dialog { width: 100%; height: 100dvh; border: 0; border-radius: 0; }
+  .sxe-steam-manager-dialog > header { padding: 13px 14px; }
+  .sxe-steam-manager-dialog > header strong { font-size: 16px; }
+  .sxe-steam-manager-dialog > header span { font-size: 10.5px; }
+  .sxe-steam-manager-toolbar { padding: 11px; }
+  .sxe-steam-manager-sorts { flex-wrap: nowrap; overflow-x: auto; }
+  .sxe-steam-manager-sorts button { flex: 0 0 auto; min-height: 42px; }
+  .sxe-steam-manager-content { padding: 10px; }
+  .sxe-steam-manager-summary { grid-template-columns: 1fr 1fr; gap: 6px; }
+  .sxe-steam-manager-card { grid-template-columns: 32px 92px minmax(0, 1fr); gap: 8px; padding: 9px; }
+  .sxe-steam-manager-rank { width: 30px; height: 30px; font-size: 11px; }
+  .sxe-steam-manager-cover { width: 92px; height: 62px; }
+  .sxe-steam-manager-title > strong { font-size: 13px; }
+  .sxe-steam-manager-title em small { display: none; }
+  .sxe-steam-manager-review span { white-space: normal; }
+  .sxe-steam-manager-actions { grid-column: 1 / -1; }
+  .sxe-steam-manager-actions button { min-height: 42px; }
+}
+
+.sxe-eneba-opportunity {
+  display: block;
+  margin-top: 2px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: rgba(148, 163, 184, .18);
+  color: #cbd5e1;
+  font-size: 8.5px;
+  line-height: 1.3;
+}
+
+.sxe-eneba-opportunity[data-recommendation="buy"] {
+  background: var(--sxe-good-bg);
+  color: var(--sxe-good-text);
+}
+
+.sxe-eneba-opportunity[data-recommendation="review"] {
+  background: var(--sxe-review-bg);
+  color: var(--sxe-review-text);
+}
+
+/* v2.22.0 — os dois botões (acompanhar/fixar) viviam em position:absolute
+   com padding-right calculado no badge inteiro pra abrir espaço. Isso
+   funcionava com um botão só, mas com dois o padding ficou grande demais e
+   espremeu o preço em cards estreitos (ex.: estado "na fila"). Agora os
+   botões vivem no fluxo normal da linha do topo — sem sobrepor nada abaixo. */
+.sxe-eneba-badge-top .sxe-steam-card-track,
+.sxe-eneba-badge-top .sxe-steam-card-pin {
+  position: static;
+  flex: 0 0 auto;
+  display: grid;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  place-items: center;
+  border: 1px solid rgba(196, 181, 253, .35);
+  border-radius: 5px;
+  background: rgba(15, 23, 42, .7);
+  color: #c4b5fd;
+  cursor: pointer;
+  font-size: 11px;
+  line-height: 1;
+}
+
+.sxe-eneba-badge-top .sxe-steam-card-track.active {
+  border-color: rgba(250, 204, 21, .62);
+  background: rgba(113, 63, 18, .86);
+  color: #fde047;
+}
+
+.sxe-eneba-badge-top .sxe-steam-card-pin {
+  border-color: rgba(125, 211, 252, .35);
+  color: #7dd3fc;
+}
+
+.sxe-eneba-badge-top .sxe-steam-card-pin.active {
+  border-color: rgba(96, 165, 250, .65);
+  background: rgba(30, 58, 138, .86);
+  color: #bfdbfe;
+}
+
+#sxe-pin-tray {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2147483000;
+  display: grid;
+  gap: 6px;
+  width: 260px;
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(96, 165, 250, .3);
+  background: rgba(10, 15, 28, .96);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, .5);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.sxe-pin-tray-head {
+  color: #93c5fd;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+.sxe-pin-tray-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 22px;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 7px;
+  border-radius: 8px;
+  background: rgba(30, 41, 59, .7);
+}
+
+.sxe-pin-tray-item span {
+  overflow: hidden;
+  color: #e2e8f0;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sxe-pin-tray-item strong {
+  color: #86efac;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.sxe-pin-tray-item button {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: rgba(127, 29, 29, .5);
+  color: #fecaca;
+  cursor: pointer;
+  font-size: 12px;
+  line-height: 1;
+}
+
+/* v2.22.0 — Wishlist priorizada por orçamento + Faxina de wishlist */
+#sxe-wishlist-panel {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 2147483000;
+  display: grid;
+  gap: 8px;
+  width: 280px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(96, 165, 250, .3);
+  background: rgba(10, 15, 28, .96);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, .5);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+#sxe-wishlist-panel .sxe-wishlist-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: rgba(148, 163, 184, .16);
+  color: #cbd5e1;
+  cursor: pointer;
+  font-size: 12px;
+  line-height: 1;
+}
+
+#sxe-wishlist-panel .sxe-wishlist-empty {
+  padding: 6px 2px;
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.sxe-wishlist-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding-right: 24px;
+}
+
+.sxe-wishlist-head strong {
+  color: #f8fafc;
+  font-size: 13px;
+}
+
+.sxe-wishlist-head span {
+  color: #7f8dab;
+  font-size: 10px;
+}
+
+.sxe-wishlist-budget {
+  margin: 0;
+  color: #93c5fd;
+  font-size: 10.5px;
+  line-height: 1.4;
+}
+
+.sxe-wishlist-list {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: sxe-wishlist;
+}
+
+.sxe-wishlist-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: rgba(30, 41, 59, .7);
+  counter-increment: sxe-wishlist;
+}
+
+.sxe-wishlist-list li::before {
+  content: counter(sxe-wishlist) ".";
+  flex: 0 0 auto;
+  color: #7f8dab;
+  font-size: 10px;
+}
+
+.sxe-wishlist-list li span {
+  flex: 1 1 auto;
+  overflow: hidden;
+  min-width: 0;
+  color: #e2e8f0;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sxe-wishlist-list li b {
+  flex: 0 0 auto;
+  color: #86efac;
+  font-size: 11px;
+}
+
+.sxe-wishlist-stale {
+  display: grid;
+  gap: 2px;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px dashed rgba(245, 158, 11, .35);
+  background: rgba(120, 53, 15, .16);
+}
+
+.sxe-wishlist-stale strong {
+  color: #fcd34d;
+  font-size: 10.5px;
+}
+
+.sxe-wishlist-stale span {
+  color: #fde68a;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+#sxe-steam-filter-panel .sxe-steam-deal-item {
+  grid-template-columns: 28px minmax(0, 1fr) 34px 34px;
+}
+
+#sxe-steam-filter-panel .sxe-steam-deal-track {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  place-items: center;
+  border: 1px solid rgba(196, 181, 253, .3);
+  border-radius: 8px;
+  background: rgba(91, 33, 182, .12);
+  color: #c4b5fd;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+#sxe-steam-filter-panel .sxe-steam-deal-track.active,
+.sxe-steam-manager-actions [data-manager-track].active {
+  border-color: rgba(250, 204, 21, .58);
+  background: rgba(113, 63, 18, .55);
+  color: #fde047;
+}
+
+#sxe-comparator-panel .sxe-track-current {
+  width: 100%;
+  min-height: 42px;
+  margin: 9px 0 2px;
+  border: 1px solid rgba(139, 92, 246, .5);
+  border-radius: 10px;
+  background: rgba(91, 33, 182, .2);
+  color: #ede9fe;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 850;
+}
+
+#sxe-comparator-panel .sxe-track-current.active {
+  border-color: rgba(250, 204, 21, .58);
+  background: rgba(113, 63, 18, .45);
+  color: #fde047;
+}
+
+#sxe-comparator-panel .sxe-tracked-preview {
+  margin: 10px 0;
+}
+
+@media (max-width: 760px) {
+  #sxe-steam-filter-panel .sxe-steam-deal-item {
+    grid-template-columns: 28px minmax(0, 1fr) 38px 38px;
+  }
+  #sxe-steam-filter-panel .sxe-steam-deal-track,
+  #sxe-steam-filter-panel .sxe-steam-deal-open {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+/* v2.20.0 — respeita quem prefere menos movimento na tela (acessibilidade) */
+@media (prefers-reduced-motion: reduce) {
+  .sxe-eneba-price-badge,
+  .sxe-eneba-confidence,
+  .sxe-eneba-price-badge[data-state="loading"] .sxe-eneba-card-label {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* v2.21.0 — aviso de baixa detecção (possível mudança de layout da Steam) */
+.sxe-detection-warning {
+  margin: 0 0 8px;
+  padding: 8px 9px;
+  border: 1px solid rgba(245, 158, 11, .4);
+  border-radius: 8px;
+  background: var(--sxe-review-bg, rgba(245, 158, 11, .18));
+  color: var(--sxe-review-text, #fde68a);
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+/* v2.21.0 — região viva para leitor de tela (progresso da comparação),
+   visualmente oculta mas anunciada por leitores de tela. */
+.sxe-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* v2.22.0 — lote de acessibilidade e visual */
+:root.sxe-high-contrast #sxe-comparator-panel,
+:root.sxe-high-contrast #sxe-steam-filter-panel,
+:root.sxe-high-contrast .sxe-eneba-price-badge {
+  filter: contrast(1.35) saturate(1.25);
+}
+
+:root.sxe-large-text #sxe-comparator-panel,
+:root.sxe-large-text #sxe-steam-filter-panel,
+:root.sxe-large-text .sxe-eneba-price-badge {
+  zoom: 1.18;
+}
+
+:root.sxe-text-only #sxe-comparator-panel img,
+:root.sxe-text-only #sxe-steam-filter-panel img,
+:root.sxe-text-only .sxe-eneba-price-badge img {
+  display: none !important;
+}
+
+:root.sxe-reduce-motion [class*="sxe-"] {
+  transition: none !important;
+  animation: none !important;
+}
+
+:root.sxe-minimal-mode .sxe-timeline-seasonality,
+:root.sxe-minimal-mode .sxe-timeline-radar,
+:root.sxe-minimal-mode .sxe-timeline-urgency,
+:root.sxe-minimal-mode .sxe-timeline-dlc,
+:root.sxe-minimal-mode .sxe-timeline-source {
+  display: none;
+}
+
+:root.sxe-hide-urgency .sxe-timeline-urgency,
+:root.sxe-hide-urgency .sxe-timeline-radar {
+  display: none;
+}
+
+:root.sxe-shape-indicators .sxe-eneba-price-badge[data-state="best"]::before,
+:root.sxe-shape-indicators .sxe-eneba-price-badge[data-state="good"]::before {
+  content: "\2713  ";
+}
+
+:root.sxe-shape-indicators .sxe-eneba-price-badge[data-state="review"]::before {
+  content: "\26A0  ";
+}
+
+:root.sxe-shape-indicators .sxe-eneba-price-badge[data-state="unavailable"]::before,
+:root.sxe-shape-indicators .sxe-eneba-price-badge[data-state="error"]::before {
+  content: "\2715  ";
+}
+
+/* Fontes para dislexia — aproximação com espaçamento maior e fontes do
+   sistema mais legíveis, já que não é possível carregar um arquivo de
+   fonte externo (como OpenDyslexic) sem uma requisição de rede. */
+:root.sxe-dyslexia-font #sxe-comparator-panel,
+:root.sxe-dyslexia-font #sxe-steam-filter-panel,
+:root.sxe-dyslexia-font .sxe-eneba-price-badge {
+  font-family: Verdana, Tahoma, "Comic Sans MS", sans-serif !important;
+  letter-spacing: .02em;
+  word-spacing: .06em;
+  line-height: 1.6 !important;
+}
+
+/* ==========================================================================
+   V3.3 MINIMAL CLEAN BADGE - SOMENTE PREÇO, DIFERENÇA %, AVALIAÇÃO %, FAVORITAR E FIXAR
+   ========================================================================== */
+.sxe-eneba-price-badge {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  background: #064e3b !important;
+  border: 1px solid #059669 !important;
+  border-radius: 8px !important;
+  padding: 4px 9px !important;
+  gap: 8px !important;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35) !important;
+  cursor: pointer !important;
+  text-decoration: none !important;
+  transition: all 0.2s ease !important;
+  color: #ffffff !important;
+  width: auto !important;
+  max-width: fit-content !important;
+}
+
+.sxe-eneba-price-badge:hover {
+  background: #065f46 !important;
+  border-color: #10b981 !important;
+  transform: translateY(-1.5px) !important;
+  box-shadow: 0 5px 12px rgba(16, 185, 129, 0.28) !important;
+}
+
+/* Ocultar rigorosamente qualquer elemento secundário antigo */
+.sxe-eneba-price-badge .sxe-eneba-opportunity,
+.sxe-eneba-price-badge .sxe-eneba-confidence,
+.sxe-eneba-price-badge [data-role="detail"] {
+  display: none !important;
+}
+
+.sxe-eneba-clean-left {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sxe-eneba-clean-label {
+  font-weight: 900 !important;
+  font-size: 10.5px !important;
+  letter-spacing: 0.6px !important;
+  color: #ffffff !important;
+  background: transparent !important;
+  padding: 0 !important;
+  text-transform: uppercase !important;
+  font-family: system-ui, -apple-system, sans-serif !important;
+}
+
+.sxe-eneba-clean-divider {
+  width: 1px;
+  height: 24px;
+  background: rgba(255, 255, 255, 0.28);
+  border-radius: 1px;
+}
+
+.sxe-eneba-clean-right {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+}
+
+.sxe-eneba-clean-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+
+.sxe-eneba-clean-price {
+  font-size: 13px !important;
+  font-weight: 900 !important;
+  color: #ffffff !important;
+  line-height: 1.1 !important;
+  letter-spacing: 0.2px !important;
+}
+
+.sxe-eneba-clean-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.sxe-eneba-clean-actions .sxe-steam-card-track,
+.sxe-eneba-clean-actions .sxe-steam-card-pin {
+  position: static !important;
+  display: grid !important;
+  place-items: center !important;
+  width: 16px !important;
+  height: 16px !important;
+  padding: 0 !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  border-radius: 4px !important;
+  background: rgba(0, 0, 0, 0.25) !important;
+  color: #ffffff !important;
+  cursor: pointer !important;
+  font-size: 9px !important;
+  line-height: 1 !important;
+  transition: all 0.2s ease !important;
+}
+
+.sxe-eneba-clean-actions .sxe-steam-card-track:hover,
+.sxe-eneba-clean-actions .sxe-steam-card-pin:hover {
+  background: rgba(255, 255, 255, 0.2) !important;
+  border-color: rgba(255, 255, 255, 0.6) !important;
+  transform: scale(1.08) !important;
+}
+
+.sxe-eneba-clean-actions .sxe-steam-card-track.active {
+  border-color: #facc15 !important;
+  background: rgba(234, 179, 8, 0.3) !important;
+  color: #fde047 !important;
+  box-shadow: 0 0 6px rgba(250, 204, 21, 0.4) !important;
+}
+
+.sxe-eneba-clean-actions .sxe-steam-card-pin.active {
+  border-color: #60a5fa !important;
+  background: rgba(37, 99, 235, 0.35) !important;
+  color: #93c5fd !important;
+  box-shadow: 0 0 6px rgba(96, 165, 250, 0.4) !important;
+}
+
+.sxe-eneba-clean-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 9px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+}
+
+.sxe-eneba-clean-meta .sxe-eneba-discount {
+  color: #6ee7b7 !important;
+  background: transparent !important;
+  padding: 0 !important;
+  font-weight: 800 !important;
+  font-size: 9px !important;
+}
+
+.sxe-eneba-clean-meta .sxe-eneba-review {
+  color: #ffffff !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 9px !important;
+  font-weight: 800 !important;
+}
+
+/* ============================================================================
+   CARD DE ALERTA PREDITIVO - Quedas de Preço Esperadas
+   ============================================================================ */
+
+.sxe-drop-prediction-card {
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.12) 0%, rgba(34, 197, 94, 0.04) 100%);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin: 12px 0;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.sxe-drop-prediction-card.high-confidence {
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.15) 0%, rgba(34, 197, 94, 0.06) 100%);
+  border-color: rgba(34, 197, 94, 0.4);
+}
+
+.sxe-drop-prediction-card.low-data {
+  background: linear-gradient(135deg, rgba(96, 165, 250, 0.12) 0%, rgba(96, 165, 250, 0.04) 100%);
+  border-color: rgba(96, 165, 250, 0.3);
+}
+
+.sxe-drop-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-weight: 700;
+  color: #86efac;
+}
+
+.sxe-drop-icon {
+  font-size: 16px;
+}
+
+.sxe-drop-confidence {
+  display: inline-block;
+  font-size: 8px;
+  font-weight: 800;
+  background: rgba(34, 197, 94, 0.2);
+  color: #86efac;
+  padding: 2px 5px;
+  border-radius: 3px;
+  margin-left: auto;
+}
+
+.sxe-drop-main {
+  font-size: 12px;
+  font-weight: 700;
+  color: #cbd5e1;
+  margin-bottom: 6px;
+}
+
+.sxe-drop-main .days {
+  color: #86efac;
+  font-size: 13px;
+}
+
+.sxe-drop-main .uncertainty {
+  color: #94a3b8;
+  font-size: 10px;
+}
+
+.sxe-drop-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(34, 197, 94, 0.2);
+  color: #94a3b8;
+  font-size: 10px;
+}
+
+.sxe-drop-detail-item {
+  display: flex;
+  justify-content: space-between;
+}
+
+.sxe-drop-detail-label {
+  color: #7f8dab;
+}
+
+.sxe-drop-detail-value {
+  color: #cbd5e1;
+  font-weight: 600;
+}
+
+/* ============================================================================
+   v2.22.1 — Reorganização do painel: Análise de Preço / Alertas e Recomendações /
+   Análise Detalhada como seções claras e hierarquizadas, em vez de blocos
+   soltos inseridos via JS com estilo inline.
+   ============================================================================ */
+#sxe-comparator-panel .sxe-panel-section {
+  margin-top: 16px;
+}
+
+#sxe-comparator-panel .sxe-insights-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+#sxe-comparator-panel .sxe-insights-grid:empty {
+  display: none;
+  margin-bottom: 0;
+}
+
+#sxe-comparator-panel .sxe-insight-card {
+  padding: 9px 10px;
+  border: 1px solid rgba(148, 163, 184, .18);
+  border-radius: 10px;
+  background: rgba(15, 23, 42, .82);
+}
+
+#sxe-comparator-panel .sxe-insight-label {
+  color: #94a3b8;
+  font-size: 9.5px;
+  text-transform: uppercase;
+  letter-spacing: .4px;
+}
+
+#sxe-comparator-panel .sxe-insight-value {
+  margin-top: 3px;
+  font-size: 14px;
+  font-weight: 800;
+  color: #e2e8f0;
+}
+
+#sxe-comparator-panel .sxe-insight-hint {
+  margin-top: 2px;
+  color: #7f8dab;
+  font-size: 9.5px;
+}
+
+#sxe-comparator-panel .sxe-insight-card.good { border-color: rgba(34, 197, 94, .32); }
+#sxe-comparator-panel .sxe-insight-card.good .sxe-insight-value { color: #86efac; }
+#sxe-comparator-panel .sxe-insight-card.info { border-color: rgba(96, 165, 250, .32); }
+#sxe-comparator-panel .sxe-insight-card.info .sxe-insight-value { color: #93c5fd; }
+#sxe-comparator-panel .sxe-insight-card.down .sxe-insight-value { color: #86efac; }
+#sxe-comparator-panel .sxe-insight-card.up .sxe-insight-value { color: #fecaca; }
+
+/* Alertas e recomendações */
+#sxe-comparator-panel #sxe-alerts-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#sxe-comparator-panel .sxe-alert-card {
+  padding: 10px 11px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+#sxe-comparator-panel .sxe-alert-card strong {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 12px;
+}
+
+#sxe-comparator-panel .sxe-alert-card small {
+  display: block;
+  margin-top: 4px;
+  color: #94a3b8;
+  font-size: 10px;
+}
+
+#sxe-comparator-panel .sxe-alert-card.danger {
+  border-color: rgba(239, 68, 68, .35);
+  background: rgba(239, 68, 68, .1);
+  color: #fecaca;
+}
+
+#sxe-comparator-panel .sxe-alert-card.warning {
+  border-color: rgba(245, 158, 11, .35);
+  background: rgba(245, 158, 11, .1);
+  color: #fde68a;
+}
+
+#sxe-comparator-panel .sxe-alert-card.good {
+  border-color: rgba(34, 197, 94, .35);
+  background: rgba(34, 197, 94, .1);
+  color: #86efac;
+}
+
+#sxe-comparator-panel .sxe-alert-card.info {
+  border-color: rgba(96, 165, 250, .35);
+  background: rgba(96, 165, 250, .1);
+  color: #bfdbfe;
+}
+
+/* v2.24.3 — card de previsão de queda como bloco individual e compacto
+   (ícone + dias + confiança numa linha, estatísticas resumidas embaixo),
+   em vez de um parágrafo de texto corrido. */
+#sxe-comparator-panel .sxe-predictive-card {
+  padding: 8px 10px;
+}
+
+#sxe-comparator-panel .sxe-predictive-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+#sxe-comparator-panel .sxe-predictive-icon {
+  flex: 0 0 auto;
+  font-size: 14px;
+  line-height: 1;
+}
+
+#sxe-comparator-panel .sxe-predictive-main {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+#sxe-comparator-panel .sxe-predictive-main strong {
+  display: block;
+  font-size: 12.5px;
+  line-height: 1.3;
+}
+
+#sxe-comparator-panel .sxe-predictive-main small {
+  display: block;
+  margin-top: 0;
+  color: inherit;
+  opacity: .75;
+  font-size: 9.5px;
+}
+
+#sxe-comparator-panel .sxe-predictive-confidence {
+  flex: 0 0 auto;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: rgba(0, 0, 0, .18);
+  font-size: 9.5px;
+  font-weight: 800;
+}
+
+#sxe-comparator-panel .sxe-predictive-stats {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  margin-top: 7px;
+  padding-top: 7px;
+  border-top: 1px solid rgba(255, 255, 255, .12);
+  color: #94a3b8;
+  font-size: 9px;
+  text-align: center;
+}
+
+#sxe-comparator-panel .sxe-predictive-stats b {
+  display: block;
+  color: #cbd5e1;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+
+/* Análise detalhada — seção colapsável, reduz poluição visual por padrão */
+#sxe-comparator-panel details.sxe-section-collapsible {
+  margin-top: 16px;
+  border: 1px solid rgba(148, 163, 184, .16);
+  border-radius: 12px;
+  background: rgba(15, 23, 42, .82);
+  overflow: hidden;
+}
+
+#sxe-comparator-panel details.sxe-section-collapsible > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 11px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .8px;
+  color: #94a3b8;
+  user-select: none;
+}
+
+#sxe-comparator-panel details.sxe-section-collapsible > summary::-webkit-details-marker {
+  display: none;
+}
+
+#sxe-comparator-panel details.sxe-section-collapsible > summary::after {
+  content: "▾";
+  font-size: 11px;
+  color: #7f8dab;
+  transition: transform .15s ease;
+}
+
+#sxe-comparator-panel details.sxe-section-collapsible[open] > summary::after {
+  transform: rotate(180deg);
+}
+
+#sxe-comparator-panel details.sxe-section-collapsible > summary:hover {
+  color: #cbd5e1;
+}
+
+#sxe-comparator-panel .sxe-analysis-body {
+  padding: 0 12px 12px;
+}
+
+#sxe-comparator-panel .sxe-analysis-body:empty {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #sxe-comparator-panel details.sxe-section-collapsible > summary::after {
+    transition: none;
+  }
+}
+
+/* v2.23.0 — controles de zoom dos painéis Steam */
+.sxe-header-actions,
+.sxe-filter-header-actions{display:flex;align-items:center;gap:5px;flex-shrink:0}
+.sxe-zoom-controls{display:flex;align-items:center;gap:2px;flex-shrink:0}
+.sxe-zoom-controls button{display:grid;place-items:center;width:22px;height:22px;padding:0;border:0;border-radius:5px;background:rgba(255,255,255,.12);color:#fff;cursor:pointer;font-family:inherit;font-size:14px;font-weight:900;line-height:1;transition:background .15s}
+.sxe-zoom-controls button:hover{background:rgba(255,255,255,.26)}
+.sxe-zoom-controls button[data-zoom="0"]{min-width:26px;width:auto;padding:0 4px;font-size:10px;letter-spacing:.01em}
+#sxe-comparator-panel .sxe-header-actions .sxe-close{width:30px;height:30px}
+#sxe-steam-filter-panel .sxe-filter-header-actions [data-collapse]{flex:0 0 auto}

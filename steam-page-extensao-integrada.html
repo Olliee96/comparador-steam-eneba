@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Página Steam com extensão Steam x Eneba integrada">
+  <title>Elden Ring - Steam com Extensão Integrada</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-primary: #0a0e16;
+      --bg-secondary: #12161f;
+      --bg-tertiary: #1a1f2a;
+      --text-primary: #e5e7eb;
+      --text-secondary: #94a3b8;
+      --border-color: rgba(255, 255, 255, 0.08);
+      --accent-primary: #93c5fd;
+      --accent-success: #86efac;
+      --accent-warning: #fde68a;
+      --accent-danger: #fecaca;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-primary);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--text-primary);
+      line-height: 1.6;
+    }
+
+    /* HEADER STEAM */
+    header {
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-logo {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--accent-primary);
+    }
+
+    .header-nav {
+      display: flex;
+      gap: 20px;
+      font-size: 13px;
+    }
+
+    .header-nav a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+
+    .header-nav a:hover {
+      color: var(--text-primary);
+    }
+
+    /* MAIN CONTAINER */
+    main {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 24px 20px;
+      display: grid;
+      grid-template-columns: 1fr 350px;
+      gap: 24px;
+    }
+
+    @media (max-width: 1024px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        grid-column: 1;
+      }
+    }
+
+    /* GAME HERO */
+    .game-hero {
+      aspect-ratio: 16/9;
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.2) 0%, rgba(96, 165, 250, 0.1) 100%);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      display: flex;
+      align-items: flex-end;
+      padding: 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .game-hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23000" width="1200" height="600" opacity="0.3"/><circle cx="600" cy="300" r="200" fill="%2386efac" opacity="0.1"/></svg>');
+      background-size: cover;
+      z-index: 1;
+    }
+
+    .game-info {
+      position: relative;
+      z-index: 2;
+    }
+
+    .game-title {
+      font-size: 32px;
+      font-weight: 700;
+      margin: 0 0 8px;
+      color: #fff;
+    }
+
+    .game-meta {
+      font-size: 12px;
+      color: var(--text-secondary);
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* EXTENSION BADGE AREA */
+    .extension-banner {
+      background: linear-gradient(135deg, rgba(96, 165, 250, 0.15) 0%, rgba(96, 165, 250, 0.05) 100%);
+      border: 1px solid rgba(96, 165, 250, 0.3);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+
+    .extension-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .extension-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-primary);
+    }
+
+    .extension-badge-icon {
+      width: 20px;
+      height: 20px;
+      background: rgba(96, 165, 250, 0.2);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+    }
+
+    .price-comparison {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .price-box {
+      background: rgba(0, 0, 0, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .price-label {
+      font-size: 10px;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .price-value {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .price-steam { color: #1e90ff; }
+    .price-eneba { color: var(--accent-success); }
+
+    .price-discount {
+      font-size: 11px;
+      color: var(--accent-warning);
+      font-weight: 600;
+    }
+
+    .comparison-btn {
+      width: 100%;
+      background: rgba(96, 165, 250, 0.2);
+      border: 1px solid rgba(96, 165, 250, 0.3);
+      color: var(--accent-primary);
+      padding: 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .comparison-btn:hover {
+      background: rgba(96, 165, 250, 0.3);
+      border-color: rgba(96, 165, 250, 0.5);
+    }
+
+    /* INSIGHTS CARDS */
+    .insights-section {
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .insights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .insight-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 16px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .insight-card:hover {
+      border-color: rgba(96, 165, 250, 0.5);
+      background: var(--bg-tertiary);
+    }
+
+    .insight-icon {
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+
+    .insight-label {
+      font-size: 11px;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .insight-value {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: #fff;
+    }
+
+    .insight-subtext {
+      font-size: 11px;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    /* ALERT CARDS */
+    .alerts-container {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .alert-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-left: 3px solid;
+      border-radius: 8px;
+      padding: 14px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .alert-card.critical {
+      border-left-color: #ef4444;
+      background: rgba(239, 68, 68, 0.05);
+    }
+
+    .alert-card.warning {
+      border-left-color: #f59e0b;
+      background: rgba(245, 158, 11, 0.05);
+    }
+
+    .alert-card.success {
+      border-left-color: var(--accent-success);
+      background: rgba(34, 197, 94, 0.05);
+    }
+
+    .alert-icon {
+      font-size: 18px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .alert-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .alert-title {
+      font-size: 12px;
+      font-weight: 600;
+      margin: 0 0 4px;
+      color: #fff;
+    }
+
+    .alert-text {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    /* ANALYSIS SECTION */
+    .analysis-section {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .analysis-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+    }
+
+    .analysis-item {
+      background: rgba(0, 0, 0, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .analysis-item-label {
+      font-size: 10px;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .analysis-item-value {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent-primary);
+    }
+
+    /* STEAM GAME INFO */
+    .game-description {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+
+    .game-description h2 {
+      margin: 0 0 12px;
+      font-size: 16px;
+      color: #fff;
+    }
+
+    .game-description p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      position: sticky;
+      top: 80px;
+      height: fit-content;
+    }
+
+    .sidebar-section {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .sidebar-section h3 {
+      margin: 0 0 12px;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .sidebar-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      font-size: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .sidebar-item:last-child {
+      border-bottom: none;
+    }
+
+    .sidebar-label {
+      color: var(--text-secondary);
+    }
+
+    .sidebar-value {
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .action-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .action-btn {
+      padding: 10px 12px;
+      border-radius: 6px;
+      border: 1px solid;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .action-btn.primary {
+      background: rgba(34, 197, 94, 0.2);
+      border-color: rgba(34, 197, 94, 0.3);
+      color: var(--accent-success);
+    }
+
+    .action-btn.primary:hover {
+      background: rgba(34, 197, 94, 0.3);
+      border-color: rgba(34, 197, 94, 0.5);
+    }
+
+    .action-btn.secondary {
+      background: rgba(96, 165, 250, 0.2);
+      border-color: rgba(96, 165, 250, 0.3);
+      color: var(--accent-primary);
+    }
+
+    .action-btn.secondary:hover {
+      background: rgba(96, 165, 250, 0.3);
+      border-color: rgba(96, 165, 250, 0.5);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      main {
+        padding: 16px;
+        gap: 16px;
+      }
+
+      .game-title {
+        font-size: 24px;
+      }
+
+      .insights-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .game-hero {
+        padding: 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      header {
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .header-nav {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .game-title {
+        font-size: 20px;
+      }
+
+      .price-comparison {
+        grid-template-columns: 1fr;
+      }
+
+      .insights-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* TOOLTIP */
+    .tooltip-trigger {
+      cursor: help;
+      border-bottom: 1px dotted rgba(255, 255, 255, 0.3);
+      position: relative;
+    }
+
+    .tooltip-trigger:hover::after {
+      content: attr(data-tooltip);
+      position: absolute;
+      bottom: 100%;
+      left: 0;
+      right: 0;
+      background: rgba(0, 0, 0, 0.8);
+      color: #fff;
+      padding: 8px;
+      border-radius: 4px;
+      font-size: 10px;
+      white-space: nowrap;
+      z-index: 1000;
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- STEAM HEADER -->
+  <header>
+    <div class="header-logo">🎮 STEAM</div>
+    <nav class="header-nav">
+      <a href="#" aria-label="Home">Início</a>
+      <a href="#" aria-label="Library">Biblioteca</a>
+      <a href="#" aria-label="Wishlist">Wishlist</a>
+      <a href="#" aria-label="Community">Comunidade</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- CONTEÚDO PRINCIPAL -->
+    <article>
+      <!-- HERO GAME -->
+      <section class="game-hero">
+        <div class="game-info">
+          <h1 class="game-title">Elden Ring</h1>
+          <div class="game-meta">
+            <span>✨ RPG, Ação</span>
+            <span>FromSoftware</span>
+            <span>2024</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- EXTENSÃO INTEGRADA: COMPARAÇÃO DE PREÇO -->
+      <section class="extension-banner">
+        <div class="extension-header">
+          <div class="extension-title">
+            <div class="extension-badge-icon">⚡</div>
+            Steam x Eneba
+          </div>
+          <div style="font-size: 11px; color: var(--text-secondary);">Comparação em tempo real</div>
+        </div>
+
+        <div class="price-comparison">
+          <div class="price-box">
+            <div class="price-label">Steam</div>
+            <div class="price-value price-steam">R$ 180</div>
+            <div class="price-discount">Preço base</div>
+          </div>
+          <div class="price-box">
+            <div class="price-label">Eneba</div>
+            <div class="price-value price-eneba">R$ 80</div>
+            <div class="price-discount">-55% OFF</div>
+          </div>
+        </div>
+
+        <button class="comparison-btn">🔗 Ir para Eneba (Economiza R$ 100)</button>
+      </section>
+
+      <!-- SEÇÃO: INSIGHTS PRINCIPAIS (O QUE ESTAVA OCULTO NO "MAIS") -->
+      <section class="insights-section">
+        <h2 class="section-title">📊 Análise de Preço</h2>
+        <div class="insights-grid">
+          <div class="insight-card">
+            <div class="insight-icon">🏆</div>
+            <div class="insight-label">Menor Preço Visto</div>
+            <div class="insight-value">R$ 80</div>
+            <div class="insight-subtext">Novo mínimo histórico (3 meses atrás)</div>
+          </div>
+
+          <div class="insight-card">
+            <div class="insight-icon">📉</div>
+            <div class="insight-label">Queda Prevista</div>
+            <div class="insight-value">-10%</div>
+            <div class="insight-subtext">Em ~5 dias (padrão histórico)</div>
+          </div>
+
+          <div class="insight-card">
+            <div class="insight-icon">💰</div>
+            <div class="insight-label">Economia Potencial</div>
+            <div class="insight-value">R$ 200</div>
+            <div class="insight-subtext">Se esperar a próxima queda</div>
+          </div>
+
+          <div class="insight-card">
+            <div class="insight-icon">⏰</div>
+            <div class="insight-label">Padrão Detectado</div>
+            <div class="insight-value">A cada 15 dias</div>
+            <div class="insight-subtext">Desconto médio de -25%</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEÇÃO: ALERTAS E RECOMENDAÇÕES -->
+      <section class="insights-section">
+        <h2 class="section-title">⚠️ Alertas e Recomendações</h2>
+        <div class="alerts-container">
+          <div class="alert-card critical">
+            <div class="alert-icon">🚨</div>
+            <div class="alert-content">
+              <h3 class="alert-title">Preço Anormalmente Baixo</h3>
+              <p class="alert-text">Este preço está 35% abaixo do seu histórico. Pode ser erro de preço. Confira o vendedor antes de comprar.</p>
+            </div>
+          </div>
+
+          <div class="alert-card warning">
+            <div class="alert-icon">💡</div>
+            <div class="alert-content">
+              <h3 class="alert-title">Melhor Comprar em Terça-Feira</h3>
+              <p class="alert-text">Historicamente, os preços neste jogo caem nas terças. Esperar 3 dias pode economizar -15% a mais.</p>
+            </div>
+          </div>
+
+          <div class="alert-card success">
+            <div class="alert-icon">✅</div>
+            <div class="alert-content">
+              <h3 class="alert-title">Vendedor Confiável</h3>
+              <p class="alert-text">Este vendedor tem histórico de 1.2k transações, 98% de aprovação, bem acima da média.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEÇÃO: ANÁLISE DETALHADA -->
+      <section class="insights-section">
+        <h2 class="section-title">📈 Análise Detalhada</h2>
+        <div class="analysis-section">
+          <div class="analysis-grid">
+            <div class="analysis-item">
+              <div class="analysis-item-label">Volatilidade</div>
+              <div class="analysis-item-value">Média</div>
+            </div>
+            <div class="analysis-item">
+              <div class="analysis-item-label">Melhor Dia</div>
+              <div class="analysis-item-value">Terça</div>
+            </div>
+            <div class="analysis-item">
+              <div class="analysis-item-label">Freq. Queda</div>
+              <div class="analysis-item-value">15 dias</div>
+            </div>
+            <div class="analysis-item">
+              <div class="analysis-item-label">Última Queda</div>
+              <div class="analysis-item-value">Há 3 dias</div>
+            </div>
+            <div class="analysis-item">
+              <div class="analysis-item-label">Duração</div>
+              <div class="analysis-item-value">~7 dias</div>
+            </div>
+            <div class="analysis-item">
+              <div class="analysis-item-label">Desconto Médio</div>
+              <div class="analysis-item-value">-25%</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GAME DESCRIPTION (conteúdo normal Steam) -->
+      <section class="game-description">
+        <h2>Sobre este jogo</h2>
+        <p>
+          THE NEW FANTASY EPIC, BROUGHT TO YOU BY THE CREATOR OF THE SOULS SERIES
+          Hidetaka Miyazaki's piercing new fantasy epic, ELDEN RING, is created in collaboration between FromSoftware and George R. R. Martin.
+          The Elden Ring, source of the Erdtree, has been shattered. Demigods maddened by its power squabble endlessly in the Lands Between.
+          Play as an emissary embodied with the Elden Ring and rise to become the Elden Lord in the Lands Between.
+        </p>
+      </section>
+    </article>
+
+    <!-- SIDEBAR DIREITA -->
+    <aside class="sidebar">
+      <!-- RESUMO RÁPIDO -->
+      <section class="sidebar-section">
+        <h3>Resumo</h3>
+        <div class="sidebar-item">
+          <span class="sidebar-label">Plataforma</span>
+          <span class="sidebar-value">PC, PS5</span>
+        </div>
+        <div class="sidebar-item">
+          <span class="sidebar-label">Gênero</span>
+          <span class="sidebar-value">RPG, Ação</span>
+        </div>
+        <div class="sidebar-item">
+          <span class="sidebar-label">Desenvolvedora</span>
+          <span class="sidebar-value">FromSoftware</span>
+        </div>
+        <div class="sidebar-item">
+          <span class="sidebar-label">Avaliação</span>
+          <span class="sidebar-value">⭐ 9.5/10</span>
+        </div>
+      </section>
+
+      <!-- EXTENSÃO: STATUS DO PREÇO -->
+      <section class="sidebar-section">
+        <h3>Status Eneba</h3>
+        <div class="sidebar-item">
+          <span class="sidebar-label">Preço</span>
+          <span class="sidebar-value" style="color: var(--accent-success);">R$ 80</span>
+        </div>
+        <div class="sidebar-item">
+          <span class="sidebar-label">Economia</span>
+          <span class="sidebar-value" style="color: var(--accent-warning);">R$ 100 (-55%)</span>
+        </div>
+        <div class="sidebar-item">
+          <span class="sidebar-label">Status</span>
+          <span class="sidebar-value" style="color: var(--accent-success);">✓ Disponível</span>
+        </div>
+        <div class="sidebar-item">
+          <span class="sidebar-label">Vendedor</span>
+          <span class="sidebar-value">Rank S (98%)</span>
+        </div>
+      </section>
+
+      <!-- AÇÕES -->
+      <section class="sidebar-section">
+        <div class="action-buttons">
+          <a href="#" class="action-btn primary">🛒 Comprar na Eneba</a>
+          <a href="#" class="action-btn secondary">📊 Análise Completa</a>
+          <button class="action-btn secondary">⭐ Favoritar</button>
+        </div>
+      </section>
+
+      <!-- HISTÓRICO -->
+      <section class="sidebar-section">
+        <h3>Seu Histórico</h3>
+        <div class="sidebar-item">
+          <span class="sidebar-label">Visto</span>
+          <span class="sidebar-value">5x</span>
+        </div>
+        <div class="sidebar-item">
+          <span class="sidebar-label">Última vez</span>
+          <span class="sidebar-value">Hoje, 14h</span>
+        </div>
+        <div class="sidebar-item">
+          <span class="sidebar-label">Economizado</span>
+          <span class="sidebar-value" style="color: var(--accent-success);">R$ 100</span>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+</body>
+</html>

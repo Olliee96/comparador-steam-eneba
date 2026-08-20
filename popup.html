@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Steam × Eneba Pro</title>
+  <link rel="stylesheet" href="popup.css">
+  <!-- v2.22.0 — camada de tema compartilhada com os content scripts, carregada
+       depois do popup.css para unificar cores, tipografia e raios. -->
+  <link rel="stylesheet" href="sxe-theme.css">
+</head>
+<body>
+  <div id="commandPalette" class="command-palette" hidden>
+    <div class="command-palette-box" role="dialog" aria-modal="true" aria-label="Barra de comando">
+      <input type="text" id="commandPaletteInput" placeholder="Digite uma ação… (Ctrl+K)">
+      <div id="commandPaletteList" class="command-palette-list"></div>
+    </div>
+  </div>
+  <header class="app-header">
+    <div><strong>Steam × Eneba Pro</strong><span>v2.22.1 • Histórico corrigido</span></div>
+    <div class="header-right">
+      <div class="zoom-controls" aria-label="Zoom do popup">
+        <button type="button" id="zoomOut" title="Diminuir zoom (−5%)">−</button>
+        <button type="button" id="zoomReset" title="Redefinir zoom (100%)">A</button>
+        <button type="button" id="zoomIn" title="Aumentar zoom (+5%)">+</button>
+      </div>
+      <small id="headerHealth">Carregando…</small>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Seções">
+    <button type="button" data-tab="summary" class="active">Resumo</button>
+    <button type="button" data-tab="opportunities">Oportunidades</button>
+    <button type="button" data-tab="favorites">Acompanhados</button>
+    <button type="button" data-tab="purchases">Compras</button>
+    <button type="button" data-tab="mappings">Vínculos</button>
+    <button type="button" data-tab="ignored">Ignorados</button>
+    <button type="button" data-tab="reviews">Revisões</button>
+    <button type="button" data-tab="plan">Plano</button>
+    <button type="button" data-tab="help">Ajuda</button>
+    <button type="button" data-tab="settings">Ajustes</button>
+    <button type="button" data-tab="data">Dados</button>
+    <button type="button" data-tab="diagnostics">Diagnóstico</button>
+  </nav>
+
+  <main>
+    <div id="onboardingBanner" class="onboarding-banner" hidden>
+      <strong>Bem-vindo(a) à Steam × Eneba Pro!</strong>
+      <p>Resumo mostra o essencial, Oportunidades diz o que comprar agora, Compras guarda sua retrospectiva e Ajuda tem glossário e central de disputas. Ctrl+K abre a busca de ações a qualquer momento.</p>
+      <button type="button" id="dismissOnboarding">Entendi</button>
+    </div>
+    <div id="tabTip" class="tab-tip" hidden>
+      <p id="tabTipText"></p>
+      <button type="button" id="dismissTabTip">×</button>
+    </div>
+    <section data-panel="summary" class="panel active">
+      <div class="stats">
+        <article><strong id="statFavorites">0</strong><span>acompanhados</span></article>
+        <article><strong id="statMappings">0</strong><span>vínculos</span></article>
+        <article><strong id="statHistory">0</strong><span>históricos</span></article>
+        <article><strong id="statRecords">0</strong><span>registros</span></article>
+      </div>
+      <div class="info-card">
+        <strong>Modo atual</strong>
+        <p id="modeSummary">—</p>
+      </div>
+      <div class="thermometer-card" id="budgetCard" hidden>
+        <strong>Orçamento do mês</strong>
+        <div class="thermometer-bar"><i id="budgetFill"></i></div>
+        <p id="budgetText">—</p>
+      </div>
+      <div class="info-grid">
+        <div><span>Produtos ignorados</span><strong id="statIgnored">0</strong></div>
+        <div><span>Comparações para revisar</span><strong id="statReports">0</strong></div>
+        <div><span>Armazenamento</span><strong id="statStorage">0 KB</strong></div>
+        <div><span>Esquema de dados</span><strong id="statSchema">—</strong></div>
+      </div>
+      <div class="trust-card">
+        <strong>Proteção de compra</strong>
+        <p><b id="statSafeMatches">0</b> acompanhados com correspondência segura. Jogo-base, DLC, pacote e edição diferente não podem compartilhar o mesmo preço.</p>
+      </div>
+      <div class="info-card" id="nextSaleCard">
+        <strong>Próxima promoção Steam</strong>
+        <p id="nextSaleSummary">—</p>
+      </div>
+      <button type="button" id="openOpportunities" class="opportunity-summary">
+        <span><strong>Central de Oportunidades</strong><small>Recomendação baseada em preço, meta, histórico e segurança</small></span>
+        <em><b id="statBuyOpportunities">0</b> para comprar</em>
+      </button>
+      <div class="button-grid">
+        <button type="button" id="checkFavorites">Atualizar acompanhados agora</button>
+        <button type="button" id="refreshCache" class="secondary">Atualizar buscas da Steam</button>
+      </div>
+      <button type="button" id="listenSummary" class="secondary">🔊 Ouvir resumo em áudio</button>
+      <p class="tip">Na Eneba, use Alt+1 para mostrar todos, Alt+2 para ofertas, Alt+F para buscar e Alt+P para pausar (remapeável em Ajustes).</p>
+    </section>
+
+    <section data-panel="opportunities" class="panel">
+      <div class="opportunity-hero">
+        <span>DECISÃO DE COMPRA</span>
+        <strong>O que vale a pena agora?</strong>
+        <p>A extensão cruza melhor preço, queda, meta, menor histórico e segurança da correspondência antes de recomendar.</p>
+      </div>
+      <div class="value-proof">
+        <article>
+          <span>ECONOMIA POTENCIAL</span>
+          <strong id="valuePotentialSavings">R$ 0,00</strong>
+          <small>ao escolher a melhor loja nos jogos acompanhados</small>
+        </article>
+        <article>
+          <span>RETORNO DO PRO</span>
+          <strong id="valuePlanReturn">0×</strong>
+          <small>comparado ao valor mensal planejado</small>
+        </article>
+        <article>
+          <span>METAS INTELIGENTES</span>
+          <strong id="valueSmartTargets">0</strong>
+          <small>sugestões prontas para aplicar</small>
+        </article>
+      </div>
+      <div class="opportunity-stats">
+        <article><strong id="oppBuyCount">0</strong><span>comprar</span></article>
+        <article><strong id="oppDropCount">0</strong><span>baixaram</span></article>
+        <article><strong id="oppTargetCount">0</strong><span>metas</span></article>
+        <article><strong id="oppLowCount">0</strong><span>menor histórico</span></article>
+      </div>
+      <div class="opportunity-filters" aria-label="Filtrar oportunidades">
+        <button type="button" data-opportunity-filter="all" class="active">Todas</button>
+        <button type="button" data-opportunity-filter="buy">Comprar</button>
+        <button type="button" data-opportunity-filter="dropped">Queda</button>
+        <button type="button" data-opportunity-filter="target">Meta</button>
+        <button type="button" data-opportunity-filter="low">Menor histórico</button>
+        <button type="button" data-opportunity-filter="review">Revisar</button>
+      </div>
+      <div id="demoModeBanner" class="demo-mode-banner" hidden>Modo demonstração — estes são jogos de exemplo, não dados reais.</div>
+      <div id="opportunityList" class="opportunity-list"></div>
+      <p class="opportunity-disclaimer">A recomendação usa os dados disponíveis neste navegador. Confirme preço final, região, ativação e edição antes de comprar.</p>
+      <div class="genre-heatmap-card">
+        <strong>Mapa de calor por gênero</strong>
+        <p class="section-help">Quando cada gênero dos seus acompanhados historicamente fica mais barato, com base no histórico local salvo neste navegador.</p>
+        <div id="genreHeatmapList" class="genre-heatmap-list"></div>
+      </div>
+    </section>
+
+    <section data-panel="favorites" class="panel">
+      <div class="toolbar">
+        <input type="search" id="favoriteSearch" placeholder="Buscar jogo acompanhado…">
+        <select id="favoriteGroup"><option value="">Todos os grupos</option></select>
+      </div>
+      <div class="confront-card">
+        <strong>Modo confronto</strong>
+        <div class="confront-pickers">
+          <select id="confrontA"><option value="">Escolha o 1º jogo…</option></select>
+          <select id="confrontB"><option value="">Escolha o 2º jogo…</option></select>
+        </div>
+        <div id="confrontResult" class="confront-result"></div>
+        <button type="button" id="exportConfrontImage" class="secondary small" hidden>Exportar como imagem</button>
+      </div>
+      <div id="favoriteList" class="item-list"></div>
+    </section>
+
+    <section data-panel="purchases" class="panel">
+      <div class="retrospective-card">
+        <strong>Retrospectiva</strong>
+        <div class="retrospective-grid">
+          <div><span>Total economizado</span><strong id="retroTotalSaved">R$ 0,00</strong></div>
+          <div><span>Total gasto</span><strong id="retroTotalSpent">R$ 0,00</strong></div>
+          <div><span>Melhor achado</span><strong id="retroBestFind">—</strong></div>
+          <div><span>Meses com compra</span><strong id="retroMonths">0</strong></div>
+        </div>
+      </div>
+      <div class="thermometer-card">
+        <strong>Termômetro de gasto do mês</strong>
+        <div class="thermometer-bar"><i id="thermometerFill"></i></div>
+        <p id="thermometerText">—</p>
+      </div>
+      <div class="savings-tree-card">
+        <strong>Árvore de economia</strong>
+        <div id="savingsTreeIcon" class="savings-tree-icon">🌱</div>
+        <p id="savingsTreeText">Marque compras para começar a crescer sua árvore.</p>
+      </div>
+      <div class="add-purchase-card">
+        <strong>Marcar compra manual</strong>
+        <div class="form-grid">
+          <label>Jogo<input id="purchaseTitle" type="text" placeholder="Nome do jogo"></label>
+          <label>Loja<select id="purchaseStore"><option value="Steam">Steam</option><option value="Eneba">Eneba</option></select></label>
+          <label>Preço pago (R$)<input id="purchasePrice" type="number" min="0" step="0.01"></label>
+          <label>Preço na outra loja (R$)<input id="purchaseOtherPrice" type="number" min="0" step="0.01"></label>
+        </div>
+        <button type="button" id="addPurchase" class="secondary">Registrar compra</button>
+      </div>
+      <p class="section-help">Linha do tempo de compras</p>
+      <div id="purchaseList" class="item-list"></div>
+    </section>
+
+    <section data-panel="mappings" class="panel">
+      <p class="section-help">Vínculos confirmados entre um produto da Eneba e o produto correto da Steam.</p>
+      <input type="search" id="mappingSearch" placeholder="Buscar vínculo…">
+      <div id="mappingList" class="item-list"></div>
+    </section>
+
+    <section data-panel="ignored" class="panel">
+      <p class="section-help">Produtos ignorados não são consultados automaticamente.</p>
+      <input type="search" id="ignoredSearch" placeholder="Buscar produto ignorado…">
+      <div id="ignoredList" class="item-list"></div>
+    </section>
+
+    <section data-panel="reviews" class="panel">
+      <p class="section-help">Comparações denunciadas ficam bloqueadas até você revisar. O preço suspeito da Eneba deixa de participar da escolha da melhor loja.</p>
+      <div id="reportList" class="item-list"></div>
+    </section>
+
+    <section data-panel="plan" class="panel">
+      <div class="plan-hero">
+        <div>
+          <span id="planEyebrow">ACESSO ATUAL</span>
+          <strong id="planName">Modo Fundador</strong>
+          <p id="planDescription">Todos os recursos atuais permanecem liberados durante a preparação comercial.</p>
+        </div>
+        <em id="planStatus">ATIVO</em>
+      </div>
+
+      <div class="plan-usage">
+        <div>
+          <span>Jogos acompanhados</span>
+          <strong><b id="planUsage">0</b><small id="planLimit"> / ilimitado</small></strong>
+        </div>
+        <div class="plan-progress" aria-hidden="true"><i id="planProgress"></i></div>
+        <p id="planUsageHelp">Seu acesso de fundador não limita a lista.</p>
+      </div>
+
+      <div class="plan-pricing">
+        <span>Preço de lançamento planejado</span>
+        <strong>R$ 9,90 <small>/ mês</small></strong>
+        <p>ou R$ 89,90 por ano. Nenhuma cobrança está ativa nesta versão.</p>
+      </div>
+
+      <div class="plan-value">
+        <div>
+          <span>VALOR GERADO AGORA</span>
+          <strong id="planPotentialSavings">R$ 0,00</strong>
+        </div>
+        <em id="planReturnBadge">0× o plano</em>
+        <p id="planValueMessage">Acompanhe jogos para medir quanto a comparação pode evitar de gasto.</p>
+      </div>
+
+      <div class="plan-grid">
+        <article>
+          <header><strong>Gratuito</strong><span>Para começar</span></header>
+          <ul>
+            <li>Comparação Steam × Eneba</li>
+            <li>Até 5 jogos acompanhados</li>
+            <li>Histórico local de preços</li>
+            <li>Proteção contra DLC e edição errada</li>
+          </ul>
+        </article>
+        <article class="featured">
+          <header><strong>Pro</strong><span>Planejado</span></header>
+          <ul>
+            <li>Acompanhamentos ilimitados</li>
+            <li>Alertas e metas avançadas</li>
+            <li>Meta Inteligente por histórico</li>
+            <li>Painel de retorno e economia</li>
+            <li>Histórico e análises completas</li>
+            <li>Sincronização entre dispositivos</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="plan-safety">
+        <strong>Ativação comercial segura</strong>
+        <p>O botão de assinatura só será liberado depois da integração com um servidor de licenças e confirmação real de pagamento. O plano não entra no backup e não pode ser ativado por um arquivo importado.</p>
+      </div>
+      <button type="button" id="subscribePlan" disabled>Assinatura em preparação</button>
+    </section>
+
+    <section data-panel="help" class="panel">
+      <div class="dispute-card">
+        <strong>Central de disputas — chave que não funciona</strong>
+        <p class="section-help">Passo a passo para quando uma chave comprada na Eneba não ativa. Siga em ordem antes de abrir uma disputa formal.</p>
+        <ol class="dispute-steps">
+          <li>Confirme a região e a plataforma da chave (PC/Steam, região correta) na página do produto antes de ativar.</li>
+          <li>Tente ativar novamente em <code>store.steampowered.com/account/registerkey</code> — chaves às vezes falham por instabilidade temporária.</li>
+          <li>Tire um print da mensagem de erro exata da Steam.</li>
+          <li>Abra uma disputa pelo pedido na Eneba dentro do prazo de garantia, anexando o print.</li>
+          <li>Use um dos modelos de mensagem abaixo — copie e ajuste os campos entre colchetes.</li>
+        </ol>
+        <div class="dispute-templates">
+          <article>
+            <strong>Chave inválida ou já usada</strong>
+            <p id="disputeTemplate1">Olá, comprei a chave do pedido [NÚMERO DO PEDIDO] para o jogo [NOME DO JOGO] e ao tentar ativar na Steam recebo a mensagem "[MENSAGEM DE ERRO]". Já confirmei que a região e a plataforma estão corretas. Anexei um print do erro. Poderiam verificar e enviar uma chave válida ou reembolsar a compra?</p>
+            <button type="button" data-copy-template="disputeTemplate1" class="secondary small">Copiar mensagem</button>
+          </article>
+          <article>
+            <strong>Chave de região incorreta</strong>
+            <p id="disputeTemplate2">Olá, a chave do pedido [NÚMERO DO PEDIDO] para o jogo [NOME DO JOGO] está me pedindo ativação fora da minha região ([SUA REGIÃO]), embora o anúncio indicasse compatibilidade. Poderiam confirmar a região correta da chave ou processar o reembolso, conforme a política de garantia?</p>
+            <button type="button" data-copy-template="disputeTemplate2" class="secondary small">Copiar mensagem</button>
+          </article>
+          <article>
+            <strong>Produto diferente do anunciado</strong>
+            <p id="disputeTemplate3">Olá, comprei o pedido [NÚMERO DO PEDIDO] esperando receber [NOME DO JOGO/EDIÇÃO ANUNCIADA], mas a chave recebida corresponde a [NOME DO PRODUTO RECEBIDO]. Poderiam corrigir o envio ou reembolsar integralmente a compra?</p>
+            <button type="button" data-copy-template="disputeTemplate3" class="secondary small">Copiar mensagem</button>
+          </article>
+        </div>
+      </div>
+
+      <div class="glossary-card">
+        <strong>Glossário</strong>
+        <dl class="glossary-list">
+          <dt>DLC</dt><dd>Conteúdo extra vendido separadamente do jogo-base (mapas, personagens, missões).</dd>
+          <dt>Steam Key</dt><dd>Código de ativação que você digita direto na sua conta Steam.</dd>
+          <dt>Steam Gift</dt><dd>Um presente enviado por outro perfil Steam — pode ter restrições de região diferentes de uma chave comum.</dd>
+          <dt>Ativação por conta</dt><dd>Exige acesso a uma conta de terceiros para jogar — o risco mais alto, evite se possível.</dd>
+          <dt>Região</dt><dd>Onde a chave pode ser ativada. Uma chave de região errada pode simplesmente não funcionar.</dd>
+          <dt>Score / nota</dt><dd>Nota de 0 a 100 que resume o quanto aquela oferta vale a pena, juntando economia, desconto e confiança.</dd>
+        </dl>
+      </div>
+
+      <div class="glossary-card">
+        <strong>O que significam os números</strong>
+        <dl class="glossary-list">
+          <dt>Confiança / compatibilidade</dt><dd>O quanto a extensão tem certeza de que o produto da Eneba é exatamente o mesmo jogo, edição e tipo de conteúdo da Steam.</dd>
+          <dt>Risco</dt><dd>Combina tipo de ativação, região e confiança da correspondência num único nível: baixo, médio ou alto.</dd>
+          <dt>Desconto real vs. anunciado</dt><dd>Compara o desconto anunciado com a média de preço dos últimos 90 dias — um desconto "de verdade" reduz o preço frente a essa média, não só frente a um preço "de tabela" inflado.</dd>
+          <dt>Índice de urgência</dt><dd>Combina o histórico de quedas de preço com o desconto atual para sugerir se vale comprar agora ou esperar.</dd>
+        </dl>
+      </div>
+
+      <div class="glossary-card">
+        <strong>Checklist de acessibilidade</strong>
+        <p class="section-help">Ative o que fizer sentido pra você — tudo fica em Ajustes.</p>
+        <ul class="checklist-list">
+          <li><b>Baixa visão:</b> alto contraste extremo, texto ampliado e paleta segura para daltonismo.</li>
+          <li><b>Navega só com teclado:</b> atalhos remapeáveis e a barra de comando (Ctrl+K).</li>
+          <li><b>Usa leitor de tela:</b> narração completa e leitura simplificada.</li>
+          <li><b>Sensível a movimento:</b> sem animações, independente do sistema.</li>
+          <li><b>Prefere menos estímulo:</b> modo menos é mais e sem pressão de tempo.</li>
+        </ul>
+      </div>
+
+      <div class="glossary-card">
+        <strong>Histórico de decisões</strong>
+        <p class="section-help">Compras registradas e jogos que você decidiu pausar para esperar um preço melhor.</p>
+        <div id="decisionLogList" class="decision-log-list"></div>
+      </div>
+    </section>
+
+    <section data-panel="settings" class="panel">
+      <div class="form-grid">
+        <label>Taxa estimada Eneba (%)<input id="feePercent" type="number" min="0" max="40" step="0.1"></label>
+        <label>Base da comparação<select id="compareMode"><option value="estimated">Preço estimado</option><option value="advertised">Preço anunciado</option></select></label>
+        <label>Economia mínima (R$)<input id="minSavings" type="number" min="0" step="1"></label>
+        <label>Desconto Steam mínimo (%)<input id="minSteamDiscount" type="number" min="0" max="100" step="1"></label>
+        <label>Preço mínimo (R$)<input id="minPrice" type="number" min="0" step="1"></label>
+        <label>Preço máximo (R$, 0 sem limite)<input id="maxPrice" type="number" min="0" step="1"></label>
+        <label>Orçamento mensal (R$, 0 desativa)<input id="monthlyBudget" type="number" min="0" step="1"></label>
+        <label>Taxa Pix na Eneba (%, pode ser negativo)<input id="paymentFeePix" type="number" min="-50" max="50" step="0.5"></label>
+        <label>Taxa Cartão na Eneba (%)<input id="paymentFeeCartao" type="number" min="-50" max="50" step="0.5"></label>
+        <label>Taxa Boleto na Eneba (%)<input id="paymentFeeBoleto" type="number" min="-50" max="50" step="0.5"></label>
+        <label>Detalhe dos cards<select id="badgeMode"><option value="compact">Compacto</option><option value="normal">Normal</option><option value="detailed">Detalhado</option></select></label>
+        <label>Densidade do popup<select id="popupDensity"><option value="comfortable">Confortável</option><option value="compact">Compacta</option></select></label>
+        <label>Layout das oportunidades<select id="cardLayout"><option value="grid">Grade</option><option value="list">Lista</option></select></label>
+        <label>Tema do popup<select id="colorScheme"><option value="dark">Escuro</option><option value="light">Claro</option><option value="auto">Seguir o sistema</option></select></label>
+        <label>Cor de destaque<input id="accentColor" type="color" value="#22c55e"></label>
+        <label class="advanced-setting">Verificar alertas a cada<select id="alertIntervalHours"><option value="1">1 hora</option><option value="3">3 horas</option><option value="6">6 horas</option><option value="12">12 horas</option><option value="24">24 horas</option></select></label>
+        <label class="advanced-setting">Intervalo entre alertas (h)<input id="notificationCooldownHours" type="number" min="1" max="168" step="1"></label>
+        <label class="advanced-setting">Máximo do histórico local<input id="maxHistory" type="number" min="10" max="365" step="10"></label>
+        <label class="advanced-setting">Histórico externo<select id="itadEnabled"><option value="true">Ativado</option><option value="false">Desativado</option></select></label>
+        <label class="advanced-setting">Período do histórico<select id="itadMonths"><option value="3">3 meses</option><option value="6">6 meses</option><option value="12">1 ano</option><option value="24">2 anos</option><option value="60">5 anos</option><option value="120">10 anos</option></select></label>
+        <label class="wide-field advanced-setting">Chave da API IsThereAnyDeal<input id="itadApiKey" type="password" autocomplete="off" placeholder="Cole a chave da sua aplicação"></label>
+        <label class="advanced-setting">Silêncio começa<select id="quietStart"></select></label>
+        <label class="advanced-setting">Silêncio termina<select id="quietEnd"></select></label>
+      </div>
+      <div class="checks">
+        <label><input id="autoCompare" type="checkbox"> Comparar automaticamente</label>
+        <label><input id="visibleOnly" type="checkbox"> Priorizar cards próximos; na Steam, completar o restante gradualmente</label>
+        <label><input id="historyEnabled" type="checkbox"> Salvar histórico local</label>
+        <label><input id="alertsEnabled" type="checkbox"> Ativar notificações</label>
+        <label><input id="quietHoursEnabled" type="checkbox"> Respeitar horário silencioso</label>
+        <label><input id="hideUnavailable" type="checkbox"> Ocultar produtos sem preço</label>
+        <label><input id="hideRisky" type="checkbox"> Ocultar ofertas de risco médio/alto</label>
+        <label><input id="scepticMode" type="checkbox"> Modo cético — mostrar só ofertas com risco zero e confiança máxima</label>
+        <label><input id="colorblindSafe" type="checkbox"> Paleta segura para daltonismo — troca verde/vermelho por azul/laranja</label>
+        <label><input id="readableMode" type="checkbox"> Leitura simplificada — frases mais curtas e diretas nas recomendações</label>
+        <label><input id="fullNarrationMode" type="checkbox"> Narração completa — anuncia continuamente a melhor oferta na Eneba para leitor de tela</label>
+        <label><input id="saleCalendarRemindersEnabled" type="checkbox"> Avisar sobre promoções sazonais da Steam chegando</label>
+        <label><input id="highContrastMode" type="checkbox"> Alto contraste extremo</label>
+        <label><input id="largeTextMode" type="checkbox"> Texto e cards ampliados</label>
+        <label><input id="textOnlyMode" type="checkbox"> Modo texto puro — sem imagens de capa</label>
+        <label><input id="keyboardOnlyMode" type="checkbox"> Modo somente teclado — setas pulam entre cards da extensão</label>
+        <label><input id="hapticFeedback" type="checkbox"> Feedback tátil ao atingir uma meta (se o dispositivo suportar)</label>
+        <label><input id="reduceMotion" type="checkbox"> Sem animações, independente do sistema</label>
+        <label><input id="minimalMode" type="checkbox"> Menos é mais — esconde detalhes secundários</label>
+        <label><input id="shapeIndicators" type="checkbox"> Indicadores por forma, não só cor</label>
+        <label><input id="hideUrgencyMode" type="checkbox"> Sem pressão de tempo — esconde sinais de urgência</label>
+        <label><input id="beginnerMode" type="checkbox"> Modo iniciante — esconde ajustes avançados</label>
+        <label><input id="viewedDimming" type="checkbox"> Marcar oportunidades já abertas como "já visto"</label>
+        <label><input id="iconBadgeEnabled" type="checkbox"> Mostrar oportunidades no ícone da extensão</label>
+        <label><input id="dyslexiaFont" type="checkbox"> Fonte mais legível para dislexia (aproximação)</label>
+        <label><input id="demoMode" type="checkbox"> Modo demonstração — mostra dados de exemplo</label>
+        <label><input id="diagnosticsEnabled" type="checkbox"> Manter diagnóstico técnico</label>
+      </div>
+      <p class="section-help">A chave da API fica somente neste navegador e não entra no backup. Cadastre uma aplicação no IsThereAnyDeal para carregar o histórico anterior; sem chave, a linha do tempo usa apenas os preços registrados localmente.</p>
+      <a class="external-config-link" href="https://isthereanydeal.com/apps/" target="_blank" rel="noopener noreferrer">Criar/consultar chave da API</a>
+
+      <div class="advanced-setting">
+        <p class="section-help"><strong>Atalhos de teclado (Eneba, sempre com Alt)</strong></p>
+        <div class="form-grid">
+          <label>Mostrar todos<input id="shortcutFilterAll" type="text" maxlength="1"></label>
+          <label>Excelentes<input id="shortcutFilterExcellent" type="text" maxlength="1"></label>
+          <label>Boas<input id="shortcutFilterGood" type="text" maxlength="1"></label>
+          <label>Regulares<input id="shortcutFilterRegular" type="text" maxlength="1"></label>
+          <label>Revisar<input id="shortcutFilterReview" type="text" maxlength="1"></label>
+          <label>Buscar<input id="shortcutFocusSearch" type="text" maxlength="1"></label>
+          <label>Pausar<input id="shortcutTogglePause" type="text" maxlength="1"></label>
+          <label>Melhor oferta<input id="shortcutJumpToBestDeal" type="text" maxlength="1"></label>
+        </div>
+        <p class="section-help">Cada campo aceita uma letra ou número.</p>
+      </div>
+
+      <button type="button" id="saveSettings">Salvar configurações</button>
+    </section>
+
+    <section data-panel="data" class="panel">
+      <div class="transparency-card">
+        <strong>Transparência comercial</strong>
+        <p>Esta versão não injeta códigos afiliados nem altera links silenciosamente. Uma parceria futura deverá aparecer identificada antes do clique do usuário.</p>
+      </div>
+      <div class="button-grid three">
+        <button type="button" id="exportJson">Backup JSON</button>
+        <button type="button" id="exportCsv" class="secondary">Acompanhados CSV</button>
+        <button type="button" id="exportHtml" class="secondary">Relatório HTML</button>
+      </div>
+      <div class="import-box">
+        <label>Restaurar backup JSON<input id="importFile" type="file" accept="application/json,.json"></label>
+        <label class="inline"><input id="replaceExisting" type="checkbox"> Substituir dados existentes</label>
+        <button type="button" id="importJson" class="secondary">Importar arquivo selecionado</button>
+      </div>
+      <div class="danger-zone">
+        <strong>Limpeza seletiva</strong>
+        <div class="button-grid two">
+          <button type="button" id="clearHistory" class="danger">Apagar histórico</button>
+          <button type="button" id="clearFavorites" class="danger">Apagar acompanhados</button>
+          <button type="button" id="clearMappings" class="danger">Apagar vínculos</button>
+          <button type="button" id="clearDiagnostics" class="danger">Apagar diagnóstico</button>
+          <button type="button" id="clearEnebaCache" class="danger">Apagar preços salvos da Eneba</button>
+        </div>
+      </div>
+    </section>
+
+    <section data-panel="diagnostics" class="panel">
+      <div class="diagnostic-head">
+        <p id="diagnosticSummary">Nenhum diagnóstico carregado.</p>
+        <button type="button" id="exportDiagnostics" class="secondary small">Exportar logs</button>
+      </div>
+      <div id="diagnosticList" class="diagnostic-list"></div>
+    </section>
+  </main>
+
+  <footer id="status" aria-live="polite"></footer>
+  <script src="popup.js"></script>
+</body>
+</html>
