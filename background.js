@@ -131,7 +131,12 @@ const DEFAULT_SETTINGS = Object.freeze({
   demoMode: false,
   keyboardOnlyMode: false,
   paymentMethodFees: { pix: 0, cartao: 0, boleto: 0 },
-  hapticFeedback: false
+  hapticFeedback: false,
+  // v2.23.0 — a extensão não age sozinha ao abrir a página; o usuário dá play.
+  // manualStartScope: "tab" = um play vale para a aba inteira;
+  //                   "page" = pede play a cada página aberta.
+  manualStart: true,
+  manualStartScope: "tab"
 });
 const DEFAULT_PLAN_ACCESS = Object.freeze({
   plan: "founder",
@@ -1164,7 +1169,9 @@ function sanitizeSettings(value = {}) {
       cartao: numberInRange(value.paymentMethodFees?.cartao, DEFAULT_SETTINGS.paymentMethodFees.cartao, -50, 50),
       boleto: numberInRange(value.paymentMethodFees?.boleto, DEFAULT_SETTINGS.paymentMethodFees.boleto, -50, 50)
     },
-    hapticFeedback: value.hapticFeedback === true
+    hapticFeedback: value.hapticFeedback === true,
+    manualStart: value.manualStart !== false,
+    manualStartScope: value.manualStartScope === "page" ? "page" : "tab"
   };
 }
 

@@ -3208,6 +3208,10 @@
 
   async function initialize() {
     if (!extensionContextAvailable()) return;
+    // v2.23.0 — nada roda ao abrir a página: espera o play do usuário.
+    // Se a opção "Exigir play" estiver desligada, ready() resolve na hora.
+    if (globalThis.SXEActivation && !(await globalThis.SXEActivation.ready())) return;
+    if (!extensionContextAvailable()) return;
     globalThis.SXETrackedUI?.subscribe(() => {
       updateTrackedButtons();
       applySteamFilters();

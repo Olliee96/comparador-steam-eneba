@@ -1,3 +1,16 @@
+# 2.23.0
+
+## Início manual (play)
+
+- **A extensão não age mais sozinha ao abrir a página.** Antes, assim que a Steam ou a Eneba carregava, o content script já lia os cards, montava painéis e disparava consultas de preço. Agora aparece apenas um botão **▶ Comparar preços** no canto inferior direito, e nada acontece até o clique.
+- Novo `activation.js` (+ `activation.css`) faz esse controle. `steam.js` e `eneba.js` esperam `SXEActivation.ready()` logo no início de `initialize()`; tudo o que vem depois — varredura de cards, observers, painel do jogo, backfill, `SXETrackedUI.init()` — só roda depois do play.
+- **Abas de consulta da Eneba continuam automáticas.** As abas que a própria extensão abre para ler preços (`sxe_lookup=1`) nunca esperam clique: elas são invisíveis para o usuário e travá-las quebraria a busca inteira. O gate na Eneba fica depois do bloco de `IS_LOOKUP_WORKER`, justamente por isso.
+- Depois do play, o botão vira uma pílula discreta **"Comparador ativo"**; clicar nela para a comparação e recarrega a página (a única forma honesta de desmontar tudo o que já foi injetado).
+- Novas configurações em Ajustes:
+  - **Exigir play** (`manualStart`, ligado por padrão) — desmarcar volta ao comportamento automático de antes.
+  - **Quando pedir o play** (`manualStartScope`): *uma vez por aba* (padrão, o play vale para toda a navegação daquela aba) ou *a cada página aberta*.
+  - Botão **▶ Iniciar na aba atual** no popup, para quem não quiser procurar o botão flutuante em telas cheias da Steam.
+
 # 2.22.1
 
 - **Histórico externo voltou a carregar.** A chave da API do IsThereAnyDeal era enviada apenas no cabeçalho `ITAD-API-Key`, mas a API autentica pelo parâmetro de query `key`. Toda chamada voltava vazia, o erro era engolido em `externalError` e a timeline seguia só com 1 ou 2 pontos locais — sem dados suficientes para desenhar o gráfico. A chave passa a ir na query (e o cabeçalho continua, por segurança).

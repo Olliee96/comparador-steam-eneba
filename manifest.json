@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Comparador Steam x Eneba Pro 2.22.2",
-  "version": "2.22.2",
-  "description": "Painel do jogo na Steam alinhado ao da Eneba: sinais de mercado sempre visiveis, secoes que explicam falhas em vez de ficarem vazias e arquivo restaurado.",
+  "name": "Comparador Steam x Eneba Pro 2.23.0",
+  "version": "2.23.0",
+  "description": "Comparador com início manual: nada roda ao abrir a Steam ou a Eneba, a varredura só começa quando você clica no botão de play na página.",
   "permissions": [
     "storage",
     "tabs",
@@ -34,11 +34,13 @@
         "https://store.steampowered.com/*"
       ],
       "js": [
+        "activation.js",
         "tracked-ui.js",
         "predictive-alerts-listing.js",
         "steam.js"
       ],
       "css": [
+        "activation.css",
         "styles.css",
         "tracked-ui.css",
         "readability.css",
@@ -51,11 +53,13 @@
         "https://www.eneba.com/br/*"
       ],
       "js": [
+        "activation.js",
         "tracked-ui.js",
         "predictive-alerts-listing.js",
         "eneba.js"
       ],
       "css": [
+        "activation.css",
         "eneba.css",
         "styles.css",
         "tracked-ui.css",

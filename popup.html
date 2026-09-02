@@ -346,7 +346,13 @@
     </section>
 
     <section data-panel="settings" class="panel">
+      <div class="glossary-card">
+        <strong>Início da comparação</strong>
+        <p class="section-help">Por padrão a extensão não faz nada ao abrir a Steam ou a Eneba: aparece um botão &quot;▶ Comparar preços&quot; no canto da página e a varredura só começa quando você clicar nele.</p>
+        <button type="button" id="startOnActiveTab">▶ Iniciar na aba atual</button>
+      </div>
       <div class="form-grid">
+        <label>Quando pedir o play<select id="manualStartScope"><option value="tab">Uma vez por aba</option><option value="page">A cada página aberta</option></select></label>
         <label>Taxa estimada Eneba (%)<input id="feePercent" type="number" min="0" max="40" step="0.1"></label>
         <label>Base da comparação<select id="compareMode"><option value="estimated">Preço estimado</option><option value="advertised">Preço anunciado</option></select></label>
         <label>Economia mínima (R$)<input id="minSavings" type="number" min="0" step="1"></label>
@@ -372,6 +378,7 @@
         <label class="advanced-setting">Silêncio termina<select id="quietEnd"></select></label>
       </div>
       <div class="checks">
+        <label><input id="manualStart" type="checkbox"> Exigir play — a extensão só age depois que você clicar no botão da página</label>
         <label><input id="autoCompare" type="checkbox"> Comparar automaticamente</label>
         <label><input id="visibleOnly" type="checkbox"> Priorizar cards próximos; na Steam, completar o restante gradualmente</label>
         <label><input id="historyEnabled" type="checkbox"> Salvar histórico local</label>

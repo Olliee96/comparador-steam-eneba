@@ -3959,6 +3959,10 @@
       scheduleLookupWorkerScan(0);
       return;
     }
+    // v2.23.0 — página normal da Eneba não roda sozinha: espera o play do
+    // usuário. Abas de consulta (bloco acima) já retornaram e nunca esperam.
+    if (globalThis.SXEActivation && !(await globalThis.SXEActivation.ready())) return;
+    if (!extensionContextAvailable()) return;
     let stored = {};
     try {
       const response = await chrome.runtime.sendMessage({ type: "GET_SETTINGS" });

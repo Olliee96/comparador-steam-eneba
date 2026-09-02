@@ -355,7 +355,10 @@ test("E3 · CSS do tema tem chaves balanceadas", () => {
 });
 
 test("E4 · manifest carrega o tema por último nos dois sites", () => {
-  assert.ok(/^2\.22\./.test(manifest.version), `versão inesperada: ${manifest.version}`);
+  // O que este teste garante é a ORDEM do CSS, não a versão exata; travar em
+  // 2.22.x fazia o arquivo falhar a cada bump seguinte.
+  const [maior, menor] = manifest.version.split(".").map(Number);
+  assert.ok(maior > 2 || (maior === 2 && menor >= 22), `versão inesperada: ${manifest.version}`);
   for (const script of manifest.content_scripts) {
     assert.equal(script.css[script.css.length - 1], "sxe-theme.css",
       "o tema precisa ser o último CSS para vencer a cascata do CSS legado");

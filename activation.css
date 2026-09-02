@@ -1,0 +1,118 @@
+/* =====================================================================
+   activation.css — Botao de "play" da extensao (v2.23.0)
+   Nada da extensao roda sozinho ao abrir a pagina: o usuario clica aqui.
+   Estilos isolados com prefixo .sxe-activation- para nao brigar com o
+   CSS gigante da Steam/Eneba nem com styles.css da propria extensao.
+   ===================================================================== */
+
+.sxe-activation-fab {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 2147483000;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  pointer-events: none;
+}
+
+.sxe-activation-fab * {
+  box-sizing: border-box;
+}
+
+.sxe-activation-btn {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border: 1px solid rgba(34, 197, 94, 0.55);
+  border-radius: 999px;
+  background: linear-gradient(135deg, #16261c 0%, #10202a 100%);
+  color: #e8f5ee;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.sxe-activation-btn:hover {
+  transform: translateY(-2px);
+  border-color: rgba(34, 197, 94, 0.9);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+}
+
+.sxe-activation-btn:focus-visible {
+  outline: 3px solid #22c55e;
+  outline-offset: 3px;
+}
+
+.sxe-activation-btn:disabled {
+  cursor: progress;
+  opacity: 0.8;
+}
+
+.sxe-activation-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #22c55e;
+  color: #06231a;
+  font-size: 13px;
+  flex: 0 0 auto;
+}
+
+.sxe-activation-text {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 3px;
+  text-align: left;
+}
+
+.sxe-activation-hint {
+  font-size: 11px;
+  font-weight: 500;
+  opacity: 0.75;
+}
+
+/* Estado "rodando": vira uma pilula discreta com o botao de parar. */
+.sxe-activation-fab[data-state="running"] .sxe-activation-btn {
+  padding: 8px 14px;
+  font-size: 12px;
+  border-color: rgba(148, 163, 184, 0.4);
+  background: rgba(15, 23, 42, 0.92);
+  color: #cbd5f5;
+}
+
+.sxe-activation-fab[data-state="running"] .sxe-activation-icon {
+  width: 18px;
+  height: 18px;
+  font-size: 10px;
+  background: #64748b;
+  color: #0f172a;
+}
+
+.sxe-activation-fab[data-state="running"] .sxe-activation-hint {
+  display: none;
+}
+
+/* Respeita quem pediu menos animacao no sistema ou nas configuracoes. */
+@media (prefers-reduced-motion: reduce) {
+  .sxe-activation-btn {
+    transition: none;
+  }
+  .sxe-activation-btn:hover {
+    transform: none;
+  }
+}
+
+.sxe-reduce-motion .sxe-activation-btn,
+.sxe-no-motion .sxe-activation-btn {
+  transition: none;
+}

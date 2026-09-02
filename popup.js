@@ -807,14 +807,14 @@ const SHORTCUT_FIELDS = {
 };
 
 function setForm(settings) {
-  const values = ["feePercent", "compareMode", "minSavings", "minPrice", "maxPrice", "minSteamDiscount", "badgeMode", "alertIntervalHours", "maxHistory", "quietStart", "quietEnd", "notificationCooldownHours", "popupDensity", "cardLayout", "colorScheme"];
+  const values = ["feePercent", "compareMode", "minSavings", "minPrice", "maxPrice", "minSteamDiscount", "badgeMode", "alertIntervalHours", "maxHistory", "quietStart", "quietEnd", "notificationCooldownHours", "popupDensity", "cardLayout", "colorScheme", "manualStartScope"];
   values.forEach((key) => { const element = $(`#${key}`); if (element) element.value = String(settings[key] ?? ""); });
   $("#monthlyBudget").value = Number(settings.monthlyBudgetCents || 0) > 0 ? String(Number(settings.monthlyBudgetCents) / 100) : "";
   $("#accentColor").value = /^#[0-9a-fA-F]{6}$/.test(settings.accentColor || "") ? settings.accentColor : "#22c55e";
   $("#paymentFeePix").value = String(Number(settings.paymentMethodFees?.pix || 0));
   $("#paymentFeeCartao").value = String(Number(settings.paymentMethodFees?.cartao || 0));
   $("#paymentFeeBoleto").value = String(Number(settings.paymentMethodFees?.boleto || 0));
-  ["autoCompare", "visibleOnly", "historyEnabled", "alertsEnabled", "quietHoursEnabled", "hideUnavailable", "hideRisky", "scepticMode", "colorblindSafe", "readableMode", "fullNarrationMode", "saleCalendarRemindersEnabled", "highContrastMode", "largeTextMode", "textOnlyMode", "reduceMotion", "minimalMode", "shapeIndicators", "hideUrgencyMode", "beginnerMode", "viewedDimming", "iconBadgeEnabled", "dyslexiaFont", "demoMode", "keyboardOnlyMode", "hapticFeedback", "diagnosticsEnabled"].forEach((key) => { const element = $(`#${key}`); if (element) element.checked = settings[key] === true; });
+  ["manualStart", "autoCompare", "visibleOnly", "historyEnabled", "alertsEnabled", "quietHoursEnabled", "hideUnavailable", "hideRisky", "scepticMode", "colorblindSafe", "readableMode", "fullNarrationMode", "saleCalendarRemindersEnabled", "highContrastMode", "largeTextMode", "textOnlyMode", "reduceMotion", "minimalMode", "shapeIndicators", "hideUrgencyMode", "beginnerMode", "viewedDimming", "iconBadgeEnabled", "dyslexiaFont", "demoMode", "keyboardOnlyMode", "hapticFeedback", "diagnosticsEnabled"].forEach((key) => { const element = $(`#${key}`); if (element) element.checked = settings[key] === true; });
   Object.entries(SHORTCUT_FIELDS).forEach(([fieldId, shortcutKey]) => {
     const element = $(`#${fieldId}`);
     if (element) element.value = String(settings.shortcuts?.[shortcutKey] ?? "");
@@ -1000,6 +1000,7 @@ function getSettingsFromForm() {
     badgeMode: $("#badgeMode").value, alertIntervalHours: number("alertIntervalHours"), maxHistory: number("maxHistory"),
     popupDensity: $("#popupDensity").value, cardLayout: $("#cardLayout").value, colorScheme: $("#colorScheme").value,
     quietStart: number("quietStart"), quietEnd: number("quietEnd"), notificationCooldownHours: number("notificationCooldownHours"),
+    manualStart: $("#manualStart").checked, manualStartScope: $("#manualStartScope").value,
     autoCompare: $("#autoCompare").checked, visibleOnly: $("#visibleOnly").checked, historyEnabled: $("#historyEnabled").checked,
     alertsEnabled: $("#alertsEnabled").checked, quietHoursEnabled: $("#quietHoursEnabled").checked,
     hideUnavailable: $("#hideUnavailable").checked, hideRisky: $("#hideRisky").checked, scepticMode: $("#scepticMode").checked,
@@ -1172,6 +1173,21 @@ function bindEvents() {
     ]);
     return { settingsResponse, itadResponse };
   }, "Configurações e histórico salvos."));
+  // v2.23.0 — dispara o "play" na aba aberta sem precisar procurar o botão
+  // flutuante na página (útil em telas cheias da Steam).
+  $("#startOnActiveTab")?.addEventListener("click", async () => {
+    try {
+      const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+      if (!tab?.id || !/^https:\/\/(store\.steampowered\.com|www\.eneba\.com)\//.test(tab.url || "")) {
+        setStatus("Abra uma página da Steam ou da Eneba nesta aba primeiro.", true);
+        return;
+      }
+      await chrome.tabs.sendMessage(tab.id, { type: "SXE_ACTIVATION_START" });
+      setStatus("Comparação iniciada na aba atual.");
+    } catch (_) {
+      setStatus("Não foi possível iniciar. Recarregue a página e tente de novo.", true);
+    }
+  });
   $("#checkFavorites").addEventListener("click", () => runAction("Atualizando acompanhados…", () => send({ type: "REFRESH_TRACKED_GAMES", force: true }), (response) => `${response.checked || 0} jogos atualizados.`));
   $("#dismissOnboarding").addEventListener("click", async () => {
     $("#onboardingBanner").hidden = true;
